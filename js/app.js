@@ -214,7 +214,23 @@
   }
 
   function homePage() {
-    return `<section class="hero" style="background-image:url('${esc(window.HERO)}')">
+    const poster = "images/ad/solenne-ad-poster.jpg";
+    return `<section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img class="hero-poster" src="${esc(poster)}" alt="" decoding="async">
+        <video
+          id="heroSea"
+          class="hero-video"
+          poster="${esc(poster)}"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        >
+          <source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero-inner">
         <p class="kicker">${te("hero_kicker")}</p>
         <h1>${te("hero_title")}</h1>
@@ -452,6 +468,31 @@
     if (theme) theme.setAttribute("content", parseRoute().name === "home" ? "#10211e" : "#f3eee4");
   }
 
+  function setupHeroVideo() {
+    const video = document.getElementById("heroSea");
+    if (!video) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.classList.remove("is-ready");
+      return;
+    }
+    const markReady = () => video.classList.add("is-ready");
+    video.addEventListener("loadeddata", markReady, { once: true });
+    video.addEventListener("canplay", markReady, { once: true });
+    video.addEventListener("error", () => {
+      video.classList.remove("is-ready");
+      video.removeAttribute("src");
+      video.load();
+    }, { once: true });
+    const tryPlay = () => {
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    tryPlay();
+  }
+
   function render() {
     const route = parseRoute();
     const app = document.getElementById("app");
@@ -462,6 +503,7 @@
     app.innerHTML = `${topbar(dark)}<main id="main" class="${dark ? "home" : "page"}">${page(route)}</main>${tabbar(route.name)}${state.sheet === "lang" ? langSheet() : ""}`;
     document.body.classList.toggle("lock", state.sheet === "lang");
     applyDir();
+    if (route.name === "home") setupHeroVideo();
     if (route.key !== state.lastKey) {
       window.scrollTo(0, 0);
       state.lastKey = route.key;
