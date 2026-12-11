@@ -52,7 +52,12 @@ window.__EXTRA = (function () {
     date_ph: "YYYY-MM-DD",
     stat_coasts: "20 coasts",
     stat_yachts: "15 yachts",
-    fleet_sub: "Fifteen luxury private yachts, 28 to 70 metres, for 10 to 30 guests, crew included."
+    fleet_sub: "Fifteen luxury private yachts, 28 to 70 metres, for 10 to 30 guests, crew included.",
+    ad_kicker: "Private charter",
+    ad_title: "A week on the water, arranged properly.",
+    ad_sub: "Crewed luxury yachts. You choose the coast. We arrange the rest.",
+    ad_cta: "Enter",
+    ad_loading: "Opening"
   };
 
   const pack = {
@@ -1259,6 +1264,272 @@ window.__EXTRA = (function () {
     if (!pack[lang].date_ph) pack[lang].date_ph = base.date_ph;
     if (!pack[lang].per_day) pack[lang].per_day = base.per_day;
   });
+
+  const adCopy = {
+    en: {
+      ad_kicker: "Private charter",
+      ad_title: "A week on the water, arranged properly.",
+      ad_sub: "Crewed luxury yachts. You choose the coast. We arrange the rest.",
+      ad_cta: "Enter",
+      ad_loading: "Opening"
+    },
+    zh: {
+      ad_kicker: "私人包船",
+      ad_title: "在海上度过一周，安排妥当。",
+      ad_sub: "配备船员的豪华游艇。你选海岸，其余我们来安排。",
+      ad_cta: "进入",
+      ad_loading: "正在打开"
+    },
+    "zh-TW": {
+      ad_kicker: "私人包船",
+      ad_title: "在海上度過一週，安排妥當。",
+      ad_sub: "配備船員的豪華遊艇。你選海岸，其餘我們來安排。",
+      ad_cta: "進入",
+      ad_loading: "正在開啟"
+    },
+    ja: {
+      ad_kicker: "プライベートチャーター",
+      ad_title: "海の上で過ごす一週間を、きちんと整えます。",
+      ad_sub: "乗組員付きのラグジュアリーヨット。海岸を選び、あとはお任せください。",
+      ad_cta: "入る",
+      ad_loading: "読み込み中"
+    },
+    ko: {
+      ad_kicker: "프라이빗 전세",
+      ad_title: "바다 위 일주일을, 제대로 준비합니다.",
+      ad_sub: "승무원이 있는 럭셔리 요트. 해안을 고르시면 나머지는 저희가 맡습니다.",
+      ad_cta: "입장",
+      ad_loading: "여는 중"
+    },
+    es: {
+      ad_kicker: "Chárter privado",
+      ad_title: "Una semana en el agua, bien organizada.",
+      ad_sub: "Yates de lujo con tripulación. Tú eliges la costa. Nosotros el resto.",
+      ad_cta: "Entrar",
+      ad_loading: "Abriendo"
+    },
+    fr: {
+      ad_kicker: "Charter privé",
+      ad_title: "Une semaine sur l'eau, bien arrangée.",
+      ad_sub: "Yachts de luxe avec équipage. Vous choisissez la côte. Nous réglons le reste.",
+      ad_cta: "Entrer",
+      ad_loading: "Ouverture"
+    },
+    de: {
+      ad_kicker: "Private Charter",
+      ad_title: "Eine Woche auf dem Wasser, ordentlich geplant.",
+      ad_sub: "Luxusyachten mit Crew. Sie wählen die Küste. Wir kümmern uns um den Rest.",
+      ad_cta: "Eintreten",
+      ad_loading: "Wird geöffnet"
+    },
+    it: {
+      ad_kicker: "Charter privato",
+      ad_title: "Una settimana in mare, organizzata come si deve.",
+      ad_sub: "Yacht di lusso con equipaggio. Scegli la costa. Al resto pensiamo noi.",
+      ad_cta: "Entra",
+      ad_loading: "Apertura"
+    },
+    pt: {
+      ad_kicker: "Charter privado",
+      ad_title: "Uma semana na água, bem organizada.",
+      ad_sub: "Iates de luxo com tripulação. Você escolhe a costa. Nós tratamos do resto.",
+      ad_cta: "Entrar",
+      ad_loading: "A abrir"
+    },
+    ru: {
+      ad_kicker: "Частный чартер",
+      ad_title: "Неделя на воде — всё устроено как надо.",
+      ad_sub: "Роскошные яхты с экипажем. Вы выбираете побережье. Остальное — за нами.",
+      ad_cta: "Войти",
+      ad_loading: "Открываем"
+    },
+    ar: {
+      ad_kicker: "تأجير خاص",
+      ad_title: "أسبوع على الماء، مُرتَّب بعناية.",
+      ad_sub: "يخوت فاخرة بطاقم. أنت تختار الساحل. ونحن نرتّب الباقي.",
+      ad_cta: "دخول",
+      ad_loading: "جاري الفتح"
+    },
+    ms: {
+      ad_kicker: "Sewa persendirian",
+      ad_title: "Seminggu di laut, diatur dengan sempurna.",
+      ad_sub: "Yat mewah dengan anak kapal. Anda pilih pantai. Kami uruskan selebihnya.",
+      ad_cta: "Masuk",
+      ad_loading: "Membuka"
+    },
+    id: {
+      ad_kicker: "Sewa pribadi",
+      ad_title: "Seminggu di laut, diatur dengan baik.",
+      ad_sub: "Yacht mewah berawak. Anda pilih pantai. Kami urus sisanya.",
+      ad_cta: "Masuk",
+      ad_loading: "Membuka"
+    },
+    hi: {
+      ad_kicker: "निजी चार्टर",
+      ad_title: "पानी पर एक सप्ताह, सही तरीके से व्यवस्थित।",
+      ad_sub: "क्रू सहित लक्ज़री यॉट। आप तट चुनें। बाकी हम संभालेंगे।",
+      ad_cta: "प्रवेश",
+      ad_loading: "खोल रहे हैं"
+    },
+    tr: {
+      ad_kicker: "Özel charter",
+      ad_title: "Denizde bir hafta, düzgünce ayarlanmış.",
+      ad_sub: "Mürettebatlı lüks yatlar. Sahili siz seçin. Gerisini biz ayarlarız.",
+      ad_cta: "Gir",
+      ad_loading: "Açılıyor"
+    },
+    nl: {
+      ad_kicker: "Privé charter",
+      ad_title: "Een week op het water, goed geregeld.",
+      ad_sub: "Luxe jachten met bemanning. U kiest de kust. Wij regelen de rest.",
+      ad_cta: "Binnenkomen",
+      ad_loading: "Openen"
+    },
+    pl: {
+      ad_kicker: "Prywatny czarter",
+      ad_title: "Tydzień na wodzie, starannie zorganizowany.",
+      ad_sub: "Luksusowe jachty z załogą. Ty wybierasz wybrzeże. My zajmiemy się resztą.",
+      ad_cta: "Wejdź",
+      ad_loading: "Otwieranie"
+    },
+    sv: {
+      ad_kicker: "Privat charter",
+      ad_title: "En vecka på vattnet, ordentligt arrangerad.",
+      ad_sub: "Lyxyachter med besättning. Du väljer kusten. Vi ordnar resten.",
+      ad_cta: "Gå in",
+      ad_loading: "Öppnar"
+    },
+    da: {
+      ad_kicker: "Privat charter",
+      ad_title: "En uge på vandet, ordentligt arrangeret.",
+      ad_sub: "Luksusyachter med besætning. Du vælger kysten. Vi klarer resten.",
+      ad_cta: "Gå ind",
+      ad_loading: "Åbner"
+    },
+    no: {
+      ad_kicker: "Privat charter",
+      ad_title: "En uke på vannet, ordentlig arrangert.",
+      ad_sub: "Luksusyachter med mannskap. Du velger kysten. Vi ordner resten.",
+      ad_cta: "Gå inn",
+      ad_loading: "Åpner"
+    },
+    fi: {
+      ad_kicker: "Yksityinen charter",
+      ad_title: "Viikko merellä, huolella järjestettynä.",
+      ad_sub: "Luksusjahteja miehistöineen. Valitse rannikko. Me hoidamme loput.",
+      ad_cta: "Astu sisään",
+      ad_loading: "Avataan"
+    },
+    el: {
+      ad_kicker: "Ιδιωτικό charter",
+      ad_title: "Μια εβδομάδα στο νερό, σωστά οργανωμένη.",
+      ad_sub: "Πολυτελή γιοτ με πλήρωμα. Εσείς διαλέγετε την ακτή. Εμείς τα υπόλοιπα.",
+      ad_cta: "Είσοδος",
+      ad_loading: "Άνοιγμα"
+    },
+    cs: {
+      ad_kicker: "Soukromý charter",
+      ad_title: "Týden na vodě, pořádně zařízený.",
+      ad_sub: "Luxusní jachty s posádkou. Vyberte pobřeží. Zbytek zařídíme my.",
+      ad_cta: "Vstoupit",
+      ad_loading: "Otevíráme"
+    },
+    hu: {
+      ad_kicker: "Privát charter",
+      ad_title: "Egy hét a vízen, rendesen megszervezve.",
+      ad_sub: "Luxusjachtok személyzettel. Ön választja a partot. A többit mi intézzük.",
+      ad_cta: "Belépés",
+      ad_loading: "Megnyitás"
+    },
+    ro: {
+      ad_kicker: "Charter privat",
+      ad_title: "O săptămână pe apă, aranjată cum trebuie.",
+      ad_sub: "Iahturi de lux cu echipaj. Tu alegi coasta. Noi ne ocupăm de rest.",
+      ad_cta: "Intră",
+      ad_loading: "Se deschide"
+    },
+    th: {
+      ad_kicker: "เช่าเหมาลำส่วนตัว",
+      ad_title: "หนึ่งสัปดาห์บนน้ำ จัดอย่างเรียบร้อย",
+      ad_sub: "เรือยอชต์หรูพร้อมลูกเรือ คุณเลือกชายฝั่ง ที่เหลือเราจัดการ",
+      ad_cta: "เข้าสู่",
+      ad_loading: "กำลังเปิด"
+    },
+    vi: {
+      ad_kicker: "Thuê riêng",
+      ad_title: "Một tuần trên mặt nước, sắp xếp chu đáo.",
+      ad_sub: "Du thuyền sang trọng có thủy thủ đoàn. Bạn chọn bờ biển. Phần còn lại chúng tôi lo.",
+      ad_cta: "Vào",
+      ad_loading: "Đang mở"
+    },
+    he: {
+      ad_kicker: "צ'ארטר פרטי",
+      ad_title: "שבוע על המים, מסודר כמו שצריך.",
+      ad_sub: "יאכטות יוקרה עם צוות. אתם בוחרים את החוף. אנחנו דואגים לשאר.",
+      ad_cta: "כניסה",
+      ad_loading: "פותחים"
+    },
+    uk: {
+      ad_kicker: "Приватний чартер",
+      ad_title: "Тиждень на воді — все влаштовано як слід.",
+      ad_sub: "Розкішні яхти з екіпажем. Ви обираєте узбережжя. Решту беремо на себе.",
+      ad_cta: "Увійти",
+      ad_loading: "Відкриваємо"
+    },
+    fa: {
+      ad_kicker: "چارتر خصوصی",
+      ad_title: "یک هفته روی آب، درست و مرتب.",
+      ad_sub: "قایق‌های لوکس با خدمه. شما ساحل را انتخاب کنید. بقیه با ما.",
+      ad_cta: "ورود",
+      ad_loading: "در حال باز شدن"
+    },
+    bn: {
+      ad_kicker: "প্রাইভেট চার্টার",
+      ad_title: "পানিতে এক সপ্তাহ, ঠিকমতো সাজানো।",
+      ad_sub: "ক্রুসহ বিলাসবহুল ইয়ট। আপনি উপকূল বেছে নিন। বাকিটা আমরা সাজাব।",
+      ad_cta: "প্রবেশ",
+      ad_loading: "খোলা হচ্ছে"
+    },
+    ur: {
+      ad_kicker: "نجی چارٹر",
+      ad_title: "پانی پر ایک ہفتہ، صحیح طور پر ترتیب دیا گیا۔",
+      ad_sub: "عملے کے ساتھ لگژری یاٹ۔ آپ ساحل چنیں۔ باقی ہم سنبھالیں گے۔",
+      ad_cta: "داخل ہوں",
+      ad_loading: "کھولا جا رہا ہے"
+    },
+    tl: {
+      ad_kicker: "Pribadong charter",
+      ad_title: "Isang linggo sa tubig, maayos na inayos.",
+      ad_sub: "Luxury yacht na may crew. Ikaw ang pumili ng baybayin. Kami ang bahala sa iba.",
+      ad_cta: "Pumasok",
+      ad_loading: "Binubuksan"
+    },
+    hr: {
+      ad_kicker: "Privatni charter",
+      ad_title: "Tjedan na vodi, uredno organiziran.",
+      ad_sub: "Luksuzne jahte s posadom. Vi birate obalu. Mi se brinemo za ostalo.",
+      ad_cta: "Uđi",
+      ad_loading: "Otvaranje"
+    },
+    bg: {
+      ad_kicker: "Частен чартър",
+      ad_title: "Седмица на вода, подредена както трябва.",
+      ad_sub: "Луксозни яхти с екипаж. Вие избирате крайбрежието. Ние се грижим за останалото.",
+      ad_cta: "Вход",
+      ad_loading: "Отваряне"
+    }
+  };
+
+  Object.keys(adCopy).forEach((lang) => {
+    if (!pack[lang]) pack[lang] = Object.assign({}, base);
+    Object.assign(pack[lang], adCopy[lang]);
+  });
+  Object.keys(pack).forEach((lang) => {
+    ["ad_kicker", "ad_title", "ad_sub", "ad_cta", "ad_loading"].forEach((key) => {
+      if (!pack[lang][key]) pack[lang][key] = base[key];
+    });
+  });
+
   return pack;
 })();
 

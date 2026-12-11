@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1f24">
+  <meta name="description" content="SOLENNE — private yacht charter. A week on the water.">
+  <title>SOLENNE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23143f3b' width='32' height='32' rx='8'/%3E%3Cpath d='M5 19c4-4 6.2-3.2 11-.8 3.4 1.7 6 1.6 11-2.2' fill='none' stroke='%23f4efe6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&family=Noto+Sans:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+TC:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Naskh+Arabic:wght@500;600&family=Noto+Sans+Hebrew:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Thai:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ad.css?v=9">
+</head>
+<body>
+  <div class="ad-stage" id="stage">
+    <div class="ad-media" aria-hidden="true">
+      <video
+        id="seaVideo"
+        class="ad-video"
+        poster="images/ad/solenne-ad-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      >
+        <source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">
+      </video>
+      <img class="ad-poster" id="seaPoster" src="images/ad/solenne-ad-poster.jpg" alt="">
+      <canvas class="ad-waves" id="waveCanvas"></canvas>
+      <div class="ad-haze"></div>
+      <div class="ad-vignette"></div>
+    </div>
+
+    <main class="ad-copy" id="copy">
+      <p class="ad-brand">SOLENNE</p>
+      <p class="ad-kicker" data-i18n="ad_kicker"></p>
+      <h1 class="ad-title" data-i18n="ad_title"></h1>
+      <p class="ad-sub" data-i18n="ad_sub"></p>
+
+      <div class="ad-actions">
+        <button type="button" class="ad-enter" id="enterBtn" data-i18n="ad_cta"></button>
+        <div class="ad-progress" id="progressWrap" hidden>
+          <div class="ad-bar" aria-hidden="true"><span id="progressFill"></span></div>
+          <p class="ad-pct" id="progressPct" aria-live="polite">0%</p>
+          <p class="ad-load-label" data-i18n="ad_loading"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <noscript><p class="ad-noscript">SOLENNE needs JavaScript for language detection.</p></noscript>
+  <script src="js/d1.js?v=9"></script>
+  <script src="js/d2.js?v=9"></script>
+  <script src="js/d3.js?v=9"></script>
+  <script src="js/d4.js?v=9"></script>
+  <script src="js/d5.js?v=9"></script>
+  <script src="js/d6.js?v=9"></script>
+  <script src="js/d7.js?v=9"></script>
+  <script src="js/i18n.js?v=9"></script>
+  <script src="js/ad.js?v=9"></script>
+</body>
+</html>

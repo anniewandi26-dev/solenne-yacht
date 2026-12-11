@@ -1,0 +1,242 @@
+:root {
+  --ad-ink: #f6f1e8;
+  --ad-muted: rgba(246, 241, 232, 0.78);
+  --ad-sea: #0c2c30;
+  --ad-accent: #d8c4a2;
+  color-scheme: dark;
+  font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #071416;
+  color: var(--ad-ink);
+  -webkit-text-size-adjust: 100%;
+}
+[hidden] { display: none !important; }
+
+.ad-stage {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ad-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #0a1f24 center / cover no-repeat;
+  background-image: url("../images/ad/solenne-ad-poster.jpg");
+}
+
+.ad-video,
+.ad-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.ad-video {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.ad-video.is-ready { opacity: 1; }
+
+.ad-poster {
+  z-index: 0;
+  animation: adDrift 28s ease-in-out infinite alternate;
+  transform-origin: 55% 45%;
+}
+
+.ad-waves {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+}
+
+.ad-haze {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(4, 16, 18, 0.55) 0%, rgba(4, 16, 18, 0.18) 38%, rgba(4, 16, 18, 0.28) 62%, rgba(4, 16, 18, 0.72) 100%),
+    radial-gradient(ellipse 80% 55% at 70% 40%, rgba(20, 90, 100, 0.18), transparent 70%);
+  pointer-events: none;
+}
+
+.ad-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.ad-copy {
+  position: relative;
+  z-index: 5;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(28px + env(safe-area-inset-top)) 24px calc(36px + env(safe-area-inset-bottom));
+  max-width: 720px;
+  width: min(100%, 720px);
+}
+
+html[dir="rtl"] .ad-copy {
+  margin-inline-start: auto;
+}
+
+.ad-brand {
+  margin: 0 0 18px;
+  font-family: Fraunces, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  font-weight: 640;
+  letter-spacing: 0.08em;
+  line-height: 0.95;
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  animation: adRise 1.1s ease both;
+}
+
+.ad-kicker {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ad-accent);
+  animation: adRise 1.15s ease 0.08s both;
+}
+
+.ad-title {
+  margin: 0 0 12px;
+  max-width: 14ch;
+  font-family: Fraunces, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 4.8vw, 2.35rem);
+  font-weight: 560;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  animation: adRise 1.2s ease 0.14s both;
+}
+
+.ad-sub {
+  margin: 0 0 28px;
+  max-width: 34ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ad-muted);
+  animation: adRise 1.25s ease 0.2s both;
+}
+
+.ad-actions {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  min-height: 74px;
+  animation: adRise 1.3s ease 0.28s both;
+}
+
+.ad-enter {
+  appearance: none;
+  border: 1px solid rgba(246, 241, 232, 0.42);
+  background: rgba(246, 241, 232, 0.1);
+  color: var(--ad-ink);
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+.ad-enter:hover {
+  background: rgba(246, 241, 232, 0.18);
+  border-color: rgba(246, 241, 232, 0.7);
+}
+.ad-enter:active { transform: scale(0.98); }
+.ad-enter:focus-visible {
+  outline: 2px solid var(--ad-accent);
+  outline-offset: 3px;
+}
+
+.ad-progress {
+  width: min(240px, 72vw);
+}
+.ad-bar {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(246, 241, 232, 0.18);
+  overflow: hidden;
+}
+.ad-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #cbb892, #f2ead8);
+  transition: width 0.05s linear;
+}
+.ad-pct {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+.ad-load-label {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ad-muted);
+}
+
+.ad-noscript {
+  margin: 24px;
+  color: #f6f1e8;
+}
+
+@keyframes adRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes adDrift {
+  from { transform: scale(1.04) translate3d(-1.2%, 0.6%, 0); }
+  to { transform: scale(1.1) translate3d(1.4%, -0.8%, 0); }
+}
+
+@media (min-width: 900px) {
+  .ad-copy {
+    justify-content: center;
+    padding-inline: 56px;
+  }
+  .ad-brand { margin-bottom: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-poster,
+  .ad-brand,
+  .ad-kicker,
+  .ad-title,
+  .ad-sub,
+  .ad-actions {
+    animation: none;
+  }
+  .ad-video { transition: none; }
+}
