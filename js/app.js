@@ -24,7 +24,7 @@
     sheet: null,
     langQuery: "",
     filters: { region: "all", guests: 0 },
-    form: { name: "", email: "", phone: "", start: "", end: "", guests: "4", yacht: "", note: "" },
+    form: { name: "", email: "", phone: "", start: "", end: "", guests: "12", yacht: "", note: "" },
     error: "",
     sent: false,
     lastKey: ""
@@ -168,7 +168,7 @@
   }
 
   function guestFilterOptions(current) {
-    return [0, 2, 4, 6, 8, 10, 12].map((n) => {
+    return [0, 10, 12, 16, 20, 24, 30].map((n) => {
       const label = n === 0 ? t("any_guests") : n + " " + t("guests_unit");
       return `<option value="${n}"${Number(current) === n ? " selected" : ""}>${esc(label)}</option>`;
     }).join("");
@@ -176,7 +176,7 @@
 
   function guestCountOptions(current) {
     let html = "";
-    for (let n = 1; n <= 12; n++) {
+    for (let n = 10; n <= 30; n++) {
       html += `<option value="${n}"${String(current) === String(n) ? " selected" : ""}>${n}</option>`;
     }
     return html;
@@ -301,7 +301,7 @@
     if (!y) {
       return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/fleet">${te("back")}</a></p></header>`;
     }
-    const photos = (y.imgs && y.imgs.length ? y.imgs : [y.img]).slice(0, 10);
+    const photos = (y.imgs && y.imgs.length ? y.imgs : [y.img]).slice(0, 15);
     const modelLine = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
     return `<div class="yacht-gallery" aria-label="${esc(y.name)}">
         <div class="yacht-shots">

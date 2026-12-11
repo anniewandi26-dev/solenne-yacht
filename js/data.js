@@ -1,5 +1,5 @@
 (function () {
-  // Cover shots: 15 distinct small private yacht exteriors (not cruise ships).
+  // 15 distinct luxury private motor yacht exteriors (not dayboats, not cruise ships).
   const COVERS = [
     "images/fleet/yacht-01.jpg",
     "images/fleet/yacht-02.jpg",
@@ -18,66 +18,66 @@
     "images/fleet/yacht-15.jpg"
   ];
 
-  // Luxury yacht equipment only (helm, nav, deck, galley, cockpit) — no home living-room shots.
-  const GEAR = [
+  // 15-shot galleries: exterior is cover; remaining are rooms, baths, decks, helm, dining.
+  const FACILITIES = [
+    "images/gear/gear-suite-01.jpg",
+    "images/gear/gear-twin-01.jpg",
+    "images/gear/gear-stateroom-01.jpg",
+    "images/gear/gear-cabin.jpg",
+    "images/gear/gear-bath-01.jpg",
+    "images/gear/gear-bath-02.jpg",
+    "images/gear/gear-bath-03.jpg",
+    "images/gear/gear-dining-01.jpg",
+    "images/gear/gear-skylounge-01.jpg",
+    "images/gear/gear-jacuzzi-01.jpg",
+    "images/gear/gear-sundeck.jpg",
+    "images/gear/gear-wetbar-01.jpg",
+    "images/gear/gear-galley-01.jpg",
     "images/gear/gear-helm-lux-01.jpg",
     "images/gear/gear-nav-01.jpg",
-    "images/gear/helm-01.jpg",
-    "images/gear/helm-02.jpg",
-    "images/gear/helm-03.jpg",
-    "images/gear/helm-04.jpg",
-    "images/gear/helm-05.jpg",
     "images/gear/salon-01.jpg",
     "images/gear/salon-03.jpg",
     "images/gear/gear-cockpit-01.jpg",
-    "images/gear/gear-wetbar-01.jpg",
-    "images/gear/gear-galley-01.jpg",
     "images/gear/gear-bow-01.jpg",
     "images/gear/gear-platform-01.jpg",
-    "images/gear/gear-sundeck.jpg",
-    "images/gear/gear-stateroom-01.jpg",
-    "images/gear/gear-cabin.jpg",
-    "images/gear/cabin-01.jpg",
-    "images/gear/deck-01.jpg",
-    "images/gear/deck-02.jpg",
-    "images/gear/deck-03.jpg",
+    "images/gear/helm-04.jpg",
     "images/gear/pass-01.jpg",
-    "images/gear/pass-02.jpg",
-    "images/gear/pass-03.jpg"
+    "images/gear/pass-03.jpg",
+    "images/gear/deck-02.jpg"
   ];
 
-  function gearGallery(seed) {
-    const out = [];
-    for (let i = 0; i < 10; i++) out.push(GEAR[(seed + i * 2) % GEAR.length]);
+  function gallery(cover, seed) {
+    const out = [cover];
+    for (let i = 0; i < 14; i++) out.push(FACILITIES[(seed + i * 3) % FACILITIES.length]);
     return out;
   }
 
   window.HERO = COVERS[0];
   window.BOAT_POOL = COVERS;
 
-  // 15 different small-yacht models (about 10–24 m).
+  // Luxury charter models, 10–30 guests, weekly EUR rates in market range.
   const specs = [
-    { id: "amberline", name: "Amberline", model: "Flybridge 18", m: 18, guests: 8, cabins: 3, crew: 2, price: 22000, region: "med", desc: "y1" },
-    { id: "northglass", name: "Northglass", model: "Express 14", m: 14, guests: 6, cabins: 2, crew: 2, price: 14000, region: "indian", desc: "y2" },
-    { id: "paper-kite", name: "Paper Kite", model: "Sloop 16", m: 16, guests: 4, cabins: 2, crew: 2, price: 11000, region: "med", desc: "y3" },
-    { id: "coral-circlet", name: "Coral Circlet", model: "Cruiser 20", m: 20, guests: 8, cabins: 3, crew: 3, price: 28000, region: "caribbean", desc: "y4" },
-    { id: "windward-reed", name: "Windward Reed", model: "Carbon 22", m: 22, guests: 8, cabins: 3, crew: 3, price: 32000, region: "pacific", desc: "y5" },
-    { id: "adria-lane", name: "Adria Lane", model: "Catamaran 18", m: 18, guests: 8, cabins: 4, crew: 2, price: 24000, region: "adriatic", desc: "y6" },
-    { id: "silver-reach", name: "Silver Reach", model: "Sportfish 12", m: 12, guests: 6, cabins: 1, crew: 1, price: 9000, region: "med", desc: "y7" },
-    { id: "lagoon-mirror", name: "Lagoon Mirror", model: "Flybridge 24", m: 24, guests: 10, cabins: 4, crew: 3, price: 36000, region: "indian", desc: "y8" },
-    { id: "tradewind", name: "Tradewind", model: "Ketch 13", m: 13, guests: 4, cabins: 2, crew: 1, price: 8500, region: "caribbean", desc: "y9" },
-    { id: "stone-harbour", name: "Stone Harbour", model: "Bowrider 10", m: 10, guests: 4, cabins: 1, crew: 1, price: 6500, region: "adriatic", desc: "y10" },
-    { id: "reef-ledger", name: "Reef Ledger", model: "Cabin 12", m: 12, guests: 5, cabins: 2, crew: 1, price: 8000, region: "sea", desc: "y11" },
-    { id: "blue-passage", name: "Blue Passage", model: "Daycruiser 13", m: 13, guests: 6, cabins: 2, crew: 1, price: 9500, region: "sea", desc: "y12" },
-    { id: "opal-sound", name: "Opal Sound", model: "Open 11", m: 11, guests: 4, cabins: 1, crew: 1, price: 7000, region: "pacific", desc: "y13" },
-    { id: "citrine-wake", name: "Citrine Wake", model: "Sail 15", m: 15, guests: 6, cabins: 2, crew: 2, price: 12000, region: "med", desc: "y14" },
-    { id: "harbour-kite", name: "Harbour Kite", model: "Center Console 11", m: 11, guests: 6, cabins: 1, crew: 1, price: 7500, region: "adriatic", desc: "y15" }
+    { id: "amberline", name: "Amberline", model: "Flybridge 35", m: 35, guests: 12, cabins: 6, crew: 7, price: 75000, region: "med", desc: "y1" },
+    { id: "northglass", name: "Northglass", model: "Motor 42", m: 42, guests: 12, cabins: 6, crew: 8, price: 110000, region: "indian", desc: "y2" },
+    { id: "paper-kite", name: "Paper Kite", model: "Tri-Deck 48", m: 48, guests: 14, cabins: 7, crew: 10, price: 145000, region: "caribbean", desc: "y3" },
+    { id: "coral-circlet", name: "Coral Circlet", model: "Flagship 55", m: 55, guests: 16, cabins: 8, crew: 12, price: 185000, region: "caribbean", desc: "y4" },
+    { id: "windward-reed", name: "Windward Reed", model: "Explorer 60", m: 60, guests: 18, cabins: 9, crew: 14, price: 220000, region: "pacific", desc: "y5" },
+    { id: "adria-lane", name: "Adria Lane", model: "Motor 40", m: 40, guests: 12, cabins: 6, crew: 8, price: 98000, region: "adriatic", desc: "y6" },
+    { id: "silver-reach", name: "Silver Reach", model: "Express 32", m: 32, guests: 10, cabins: 5, crew: 5, price: 52000, region: "med", desc: "y7" },
+    { id: "lagoon-mirror", name: "Lagoon Mirror", model: "Beach Club 45", m: 45, guests: 14, cabins: 7, crew: 9, price: 135000, region: "indian", desc: "y8" },
+    { id: "tradewind", name: "Tradewind", model: "Motor 50", m: 50, guests: 16, cabins: 8, crew: 11, price: 165000, region: "caribbean", desc: "y9" },
+    { id: "stone-harbour", name: "Stone Harbour", model: "Motor 38", m: 38, guests: 12, cabins: 6, crew: 7, price: 88000, region: "adriatic", desc: "y10" },
+    { id: "reef-ledger", name: "Reef Ledger", model: "Motor 28", m: 28, guests: 10, cabins: 5, crew: 5, price: 45000, region: "sea", desc: "y11" },
+    { id: "blue-passage", name: "Blue Passage", model: "Tri-Deck 65", m: 65, guests: 24, cabins: 10, crew: 16, price: 280000, region: "sea", desc: "y12" },
+    { id: "opal-sound", name: "Opal Sound", model: "Motor 36", m: 36, guests: 12, cabins: 6, crew: 6, price: 78000, region: "pacific", desc: "y13" },
+    { id: "citrine-wake", name: "Citrine Wake", model: "Flagship 58", m: 58, guests: 20, cabins: 9, crew: 13, price: 240000, region: "med", desc: "y14" },
+    { id: "harbour-kite", name: "Harbour Kite", model: "Motor 70", m: 70, guests: 30, cabins: 12, crew: 18, price: 380000, region: "adriatic", desc: "y15" }
   ];
 
   window.YACHTS = specs.map((y, index) =>
     Object.assign({}, y, {
       img: COVERS[index],
-      imgs: gearGallery(index * 3)
+      imgs: gallery(COVERS[index], index * 5)
     })
   );
 
@@ -99,5 +99,5 @@
     { id: "bora", region: "pacific", img: "images/20.jpg", name: "dest15_n", desc: "dest15_d" }
   ];
 
-  window.GALLERY = GEAR.slice(0, 12).map((img, i) => ({ img: img, cap: "g" + ((i % 8) + 1) }));
+  window.GALLERY = FACILITIES.slice(0, 12).map((img, i) => ({ img: img, cap: "g" + ((i % 8) + 1) }));
 })();
