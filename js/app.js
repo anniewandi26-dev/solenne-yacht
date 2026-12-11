@@ -190,6 +190,11 @@
     });
   }
 
+  function priceLine(y) {
+    const day = y.day != null ? y.day : Math.round(y.price / 7 / 100) * 100;
+    return `${te("from")} ${esc(money(y.price))} / ${te("per_week")} · ${esc(money(day))} / ${te("per_day")}`;
+  }
+
   function yachtCard(y) {
     const cover = y.img || (y.imgs && y.imgs[0]);
     const model = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
@@ -199,7 +204,7 @@
         <h3>${esc(y.name)}</h3>
         ${model}
         <p class="meta">${y.m} m · ${te("region_" + y.region)} · ${y.guests} ${te("guests_unit")}</p>
-        <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
+        <p class="price">${priceLine(y)}</p>
       </div>
     </a>`;
   }
@@ -301,19 +306,21 @@
     if (!y) {
       return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/fleet">${te("back")}</a></p></header>`;
     }
-    const photos = (y.imgs && y.imgs.length ? y.imgs : [y.img]).slice(0, 15);
+    const photos = y.imgs && y.imgs.length ? y.imgs : [y.img];
     const modelLine = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
     return `<div class="yacht-gallery" aria-label="${esc(y.name)}">
-        <div class="yacht-shots">
+        <div class="yacht-shots" data-gallery-shots>
           ${photos.map((src, i) => `<figure class="shot">${imgTag(src, y.name + " " + (i + 1), "cover")}<figcaption>${i + 1} / ${photos.length}</figcaption></figure>`).join("")}
         </div>
+        <button type="button" class="gal-nav prev" data-act="gal-prev" aria-label="${te("back")}">‹</button>
+        <button type="button" class="gal-nav next" data-act="gal-next" aria-label="${te("see_all")}">›</button>
       </div>
       <div class="detail">
         <a class="back" href="#/fleet">${te("back")}</a>
         <h1>${esc(y.name)}</h1>
         ${modelLine}
         <p class="meta">${te("region_" + y.region)} · ${photos.length} ${te("photos")}</p>
-        <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
+        <p class="price">${priceLine(y)}</p>
         <div class="specs">
           <div class="spec"><b>${y.m} m</b><span>${te("length")}</span></div>
           <div class="spec"><b>${y.guests}</b><span>${te("guests_unit")}</span></div>
@@ -541,6 +548,16 @@
       const shots = document.querySelector(".yacht-shots");
       const index = Number(el.dataset.index || 0);
       if (shots) shots.scrollTo({ left: shots.clientWidth * index, behavior: "smooth" });
+    } else if (el.dataset.act === "gal-prev" || el.dataset.act === "gal-next") {
+      const shots = document.querySelector(".yacht-shots");
+      if (!shots) return;
+      const w = shots.clientWidth || 1;
+      const cur = Math.round(shots.scrollLeft / w);
+      const max = Math.max(0, shots.querySelectorAll(".shot").length - 1);
+      const next = el.dataset.act === "gal-next"
+        ? Math.min(max, cur + 1)
+        : Math.max(0, cur - 1);
+      shots.scrollTo({ left: w * next, behavior: "smooth" });
     }
   });
 

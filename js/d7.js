@@ -23,6 +23,17 @@ window.__EXTRA = (function () {
     dest14_d: "Reef passes and village harbours across a wide island group.",
     dest15_n: "Bora Bora",
     dest15_d: "A lagoon inside the reef, with Motu days and calm overnight stays.",
+    dest16_n: "Mykonos",
+    dest16_d: "Whitewashed harbours, windy channels, and short hops to quiet coves.",
+    dest17_n: "Split",
+    dest17_d: "A Roman harbour town with island hops across clear Adriatic water.",
+    dest18_n: "Phuket",
+    dest18_d: "Andaman bays, limestone cliffs, and easy overnight anchorages nearby.",
+    dest19_n: "St. Barths",
+    dest19_d: "Caribbean hills above turquoise water, with short runs between beaches.",
+    dest20_n: "Raiatea",
+    dest20_d: "A Society Islands base for lagoon sails and Motu nights at anchor.",
+    per_day: "day",
     y4: "A Caribbean motor yacht for sound-hopping weeks and long beach afternoons.",
     y5: "A Pacific sailing yacht for reef passes and quiet nights at anchor.",
     y6: "An Adriatic motor yacht for island chains and stone harbour towns.",
@@ -39,7 +50,7 @@ window.__EXTRA = (function () {
     g7: "Yacht at anchor",
     g8: "Boats in clear water",
     date_ph: "YYYY-MM-DD",
-    stat_coasts: "15 coasts",
+    stat_coasts: "20 coasts",
     stat_yachts: "15 yachts",
     fleet_sub: "Fifteen luxury private yachts, 28 to 70 metres, for 10 to 30 guests, crew included."
   };
@@ -70,6 +81,17 @@ window.__EXTRA = (function () {
       dest14_d: "宽阔岛群里的礁门与村落港口。",
       dest15_n: "波拉波拉",
       dest15_d: "礁环内的潟湖，适合小岛日游与安静过夜。",
+      dest16_n: "米科诺斯",
+      dest16_d: "白墙港口、多风航道，以及通往安静海湾的短途航行。",
+      dest17_n: "斯普利特",
+      dest17_d: "罗马港口小镇，可在清澈的亚得里亚海跳岛。",
+      dest18_n: "普吉",
+      dest18_d: "安达曼海湾、石灰岩悬崖，附近易于过夜锚泊。",
+      dest19_n: "圣巴泰勒米",
+      dest19_d: "加勒比山丘俯瞰碧水，沙滩之间航程很短。",
+      dest20_n: "赖阿特阿",
+      dest20_d: "社会群岛基地，适合潟湖航行与小岛过夜。",
+      per_day: "天",
       y4: "加勒比机动游艇，适合在海峡间往来，以及漫长的沙滩下午。",
       y5: "太平洋帆船，适合过礁门，以及安静的锚泊之夜。",
       y6: "亚得里亚海机动游艇，适合岛链与石砌港口小镇。",
@@ -85,7 +107,7 @@ window.__EXTRA = (function () {
       photos: "张照片",
       g7: "游艇抛锚",
       g8: "清澈水面上的船",
-      stat_coasts: "15 处海岸",
+      stat_coasts: "20 处海岸",
       stat_yachts: "15 艘游艇",
       fleet_sub: "十五艘私人游艇，10 米至 24 米，船员随船。"
     },
@@ -113,12 +135,23 @@ window.__EXTRA = (function () {
       dest14_d: "寬闊島群裡的礁門與村落港口。",
       dest15_n: "波拉波拉",
       dest15_d: "礁環內的潟湖，適合小島日遊與安靜過夜。",
+      dest16_n: "米科諾斯",
+      dest16_d: "白牆港口、多風航道，以及通往安靜海灣的短途航行。",
+      dest17_n: "史普利特",
+      dest17_d: "羅馬港口小鎮，可在清澈的亞得里亞海跳島。",
+      dest18_n: "普吉",
+      dest18_d: "安達曼海灣、石灰岩懸崖，附近易於過夜錨泊。",
+      dest19_n: "聖巴泰勒米",
+      dest19_d: "加勒比山丘俯瞰碧水，沙灘之間航程很短。",
+      dest20_n: "賴阿特阿",
+      dest20_d: "社會群島基地，適合潟湖航行與小島過夜。",
+      per_day: "天",
       y4: "加勒比機動遊艇，適合在海峽間往來，以及漫長的沙灘下午。",
       y5: "太平洋帆船，適合過礁門，以及安靜的錨泊之夜。",
       y6: "亞得里亞海機動遊艇，適合島鏈與石砌港口小鎮。",
       g7: "淺色沙灘的早晨",
       g8: "開闊的加勒比海岸",
-      stat_coasts: "15 處海岸",
+      stat_coasts: "20 處海岸",
       stat_yachts: "15 yachts",
       fleet_sub: "十五艘私人遊艇，10 公尺至 24 公尺，船員隨船。"
     },
@@ -443,12 +476,23 @@ window.__EXTRA = (function () {
       dest14_d: "Laluan terumbu dan pelabuhan kampung merentasi kumpulan pulau yang luas.",
       dest15_n: "Bora Bora",
       dest15_d: "Lagun dalam terumbu, dengan hari Motu dan bermalam yang tenang.",
+      dest16_n: "Mykonos",
+      dest16_d: "Pelabuhan putih, saluran berangin, dan hop singkat ke teluk tenang.",
+      dest17_n: "Split",
+      dest17_d: "Bandar pelabuhan Rom dengan hop pulau di air Adriatik yang jernih.",
+      dest18_n: "Phuket",
+      dest18_d: "Teluk Andaman, tebing batu kapur, dan sauh bermalam yang mudah.",
+      dest19_n: "St. Barths",
+      dest19_d: "Bukit Caribbean di atas air biru kehijauan, dengan larian pendek antara pantai.",
+      dest20_n: "Raiatea",
+      dest20_d: "Pangkalan Society Islands untuk layar lagun dan malam Motu di sauh.",
+      per_day: "hari",
       y4: "Yat motor Caribbean untuk minggu merentas selat dan petang pantai yang panjang.",
       y5: "Yat layar Pasifik untuk laluan terumbu dan malam tenang di sauh.",
       y6: "Yat motor Adriatik untuk rantaian pulau dan bandar pelabuhan batu.",
       g7: "Pagi di pantai pucat",
       g8: "Pantai Caribbean yang terbuka",
-      stat_coasts: "15 pantai",
+      stat_coasts: "20 pantai",
       stat_yachts: "15 yachts",
       fleet_sub: "Enam yat persendirian, 10 hingga 24 meter, anak kapal disertakan."
     }
@@ -1173,7 +1217,9 @@ window.__EXTRA = (function () {
   Object.keys(pack).forEach((lang) => {
     const row = pack[lang];
     const en = pack.en;
-    ["photos", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "fleet_sub", "stat_yachts"].forEach((key) => {
+    ["photos", "per_day", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "fleet_sub", "stat_yachts",
+      "dest16_n", "dest16_d", "dest17_n", "dest17_d", "dest18_n", "dest18_d", "dest19_n", "dest19_d", "dest20_n", "dest20_d"
+    ].forEach((key) => {
       if (!row[key]) row[key] = en[key];
     });
     if (/50|۵۰|৫০|24|小型|kecil|10 to 24|10 a 24|10 hingga 24|10 米至 24/.test(String(row.fleet_sub || ""))) {
@@ -1182,25 +1228,36 @@ window.__EXTRA = (function () {
     if (/^[0-9]*\s*yachts?$/i.test(String(row.stat_yachts || "")) || /6\s/.test(String(row.stat_yachts || ""))) {
       if (lang === "en" || String(row.stat_yachts).toLowerCase().includes("yacht")) row.stat_yachts = en.stat_yachts;
     }
+    if (/\b15\b/.test(String(row.stat_coasts || "")) || /\b5\b/.test(String(row.stat_coasts || ""))) {
+      row.stat_coasts = String(row.stat_coasts).replace(/\b15\b/, "20").replace(/\b5\b/, "20");
+    }
+    if (!row.stat_coasts) row.stat_coasts = en.stat_coasts;
   });
   pack.zh.stat_yachts = "15 艘游艇";
+  pack.zh.stat_coasts = "20 处海岸";
   pack.zh.fleet_sub = "十五艘豪华私人游艇，28 米至 70 米，可接待 10 至 30 位客人，船员随船。";
   pack.zh.photos = "张照片";
+  pack.zh.per_day = "天";
   pack.zh.date_ph = "YYYY-MM-DD";
   if (pack["zh-TW"]) {
     pack["zh-TW"].stat_yachts = "15 艘遊艇";
+    pack["zh-TW"].stat_coasts = "20 處海岸";
     pack["zh-TW"].fleet_sub = "十五艘豪華私人遊艇，28 公尺至 70 公尺，可接待 10 至 30 位客人，船員隨船。";
     pack["zh-TW"].photos = "張照片";
+    pack["zh-TW"].per_day = "天";
     pack["zh-TW"].date_ph = "YYYY-MM-DD";
   }
   if (pack.ms) {
     pack.ms.stat_yachts = "15 yat";
+    pack.ms.stat_coasts = "20 pantai";
     pack.ms.fleet_sub = "Lima belas yat mewah persendirian, 28 hingga 70 meter, untuk 10 hingga 30 tetamu, anak kapal disertakan.";
     pack.ms.photos = "foto";
+    pack.ms.per_day = "hari";
     pack.ms.date_ph = "YYYY-MM-DD";
   }
   Object.keys(pack).forEach((lang) => {
     if (!pack[lang].date_ph) pack[lang].date_ph = base.date_ph;
+    if (!pack[lang].per_day) pack[lang].per_day = base.per_day;
   });
   return pack;
 })();
