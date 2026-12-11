@@ -232,22 +232,26 @@
         </video>
       </div>
       <div class="hero-inner">
-        <p class="kicker">${te("hero_kicker")}</p>
-        <h1>${te("hero_title")}</h1>
-        <p class="lede">${te("hero_sub")}</p>
-        <div class="cta-row">
-          <a class="btn solid" href="#/book">${te("cta_book")}</a>
-          <a class="btn ghost" href="#/fleet">${te("cta_fleet")}</a>
+        <div class="hero-copy">
+          <p class="kicker">${te("hero_kicker")}</p>
+          <h1>${te("hero_title")}</h1>
+          <p class="lede">${te("hero_sub")}</p>
         </div>
-        <form class="finder" data-act="search">
-          <label>${te("field_coast")}
-            <select name="region">${regionOptions(state.filters.region)}</select>
-          </label>
-          <label>${te("field_guests")}
-            <select name="guests">${guestFilterOptions(state.filters.guests)}</select>
-          </label>
-          <button class="btn dark" type="submit">${te("search")}</button>
-        </form>
+        <div class="hero-actions">
+          <div class="cta-row">
+            <a class="btn solid" href="#/book">${te("cta_book")}</a>
+            <a class="btn ghost" href="#/fleet">${te("cta_fleet")}</a>
+          </div>
+          <form class="finder" data-act="search">
+            <label>${te("field_coast")}
+              <select name="region">${regionOptions(state.filters.region)}</select>
+            </label>
+            <label>${te("field_guests")}
+              <select name="guests">${guestFilterOptions(state.filters.guests)}</select>
+            </label>
+            <button class="btn dark" type="submit">${te("search")}</button>
+          </form>
+        </div>
       </div>
     </section>
     <section class="block">
