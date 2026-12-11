@@ -1,0 +1,624 @@
+(function () {
+  const RTL = new Set(["ar", "he", "fa", "ur"]);
+  const LOCALE = {
+    en: "en-GB", zh: "zh-CN", "zh-TW": "zh-TW", ja: "ja-JP", ko: "ko-KR",
+    es: "es-ES", fr: "fr-FR", de: "de-DE", it: "it-IT", pt: "pt-PT",
+    ru: "ru-RU", ar: "ar", hi: "hi-IN", tr: "tr-TR", nl: "nl-NL", pl: "pl-PL",
+    sv: "sv-SE", da: "da-DK", no: "nb-NO", fi: "fi-FI", el: "el-GR", cs: "cs-CZ",
+    hu: "hu-HU", ro: "ro-RO", th: "th-TH", vi: "vi-VN", id: "id-ID", ms: "ms-MY",
+    he: "he-IL", uk: "uk-UA", fa: "fa-IR", bn: "bn-BD", ur: "ur-PK", tl: "fil-PH",
+    hr: "hr-HR", bg: "bg-BG"
+  };
+
+  const COUNTRY = {};
+  (window.LANGS || []).forEach((lang) => {
+    (lang.countries || []).forEach((code) => { COUNTRY[code] = lang.id; });
+  });
+
+  const state = {
+    lang: "en",
+    mode: "auto",
+    geoStatus: "pending",
+    countryCode: "",
+    countryName: "",
+    sheet: null,
+    langQuery: "",
+    filters: { region: "all", guests: 0 },
+    form: { name: "", email: "", phone: "", start: "", end: "", guests: "4", yacht: "", note: "" },
+    error: "",
+    sent: false,
+    lastKey: ""
+  };
+
+  function svg(body) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  }
+  const ICON = {
+    mark: svg('<circle cx="12" cy="12" r="8.2"/><path d="M4.6 14.6c2.3-2.3 4.4-2 7.4-.5 3.1 1.5 5.3 1.4 7.4-.9"/>'),
+    home: svg('<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/>'),
+    fleet: svg('<path d="M4 15.5 12 12l8 3.5"/><path d="M5 16.2 12 20l7-3.8"/><path d="M12 12V4.5"/><path d="M12 4.5 16.5 8"/>'),
+    pin: svg('<path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="1.7"/>'),
+    image: svg('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m8 15 2.2-2.2a1 1 0 0 1 1.4 0L14 15"/><circle cx="9" cy="9" r="1"/>'),
+    book: svg('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>')
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+  function t(key, vars) {
+    const pack = (window.I18N && window.I18N[state.lang]) || {};
+    const en = (window.I18N && window.I18N.en) || {};
+    let s = pack[key] || en[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach((k) => {
+        s = s.split("{" + k + "}").join(String(vars[k]));
+      });
+    }
+    return s;
+  }
+  function te(key, vars) { return esc(t(key, vars)); }
+
+  function money(n) {
+    try {
+      return new Intl.NumberFormat(LOCALE[state.lang] || "en-GB", {
+        style: "currency", currency: "EUR", maximumFractionDigits: 0
+      }).format(n);
+    } catch (e) {
+      return "EUR " + n;
+    }
+  }
+
+  function langMeta() {
+    return (window.LANGS || []).find((l) => l.id === state.lang) || { id: "en", native: "English", short: "EN" };
+  }
+
+  function placeLabel() {
+    if (state.countryCode) {
+      try {
+        const name = new Intl.DisplayNames([LOCALE[state.lang] || state.lang], { type: "region" }).of(state.countryCode);
+        if (name && name !== state.countryCode) return name;
+      } catch (e) { /* use the API name */ }
+    }
+    return state.countryName || "";
+  }
+
+  function fromNavigator() {
+    const list = navigator.languages || [navigator.language || "en"];
+    for (const raw of list) {
+      const tag = String(raw || "").toLowerCase();
+      if (tag.startsWith("zh-tw") || tag.startsWith("zh-hk") || tag.startsWith("zh-mo") || tag === "zh-hant") return "zh-TW";
+      if (tag.startsWith("zh")) return "zh";
+      const primary = tag.split("-")[0];
+      if (primary === "nb" || primary === "nn") return "no";
+      if (window.I18N[primary]) return primary;
+    }
+    return "en";
+  }
+
+  function langFromCountry(code) {
+    if (!code) return null;
+    return COUNTRY[String(code).toUpperCase()] || null;
+  }
+
+  function applyGeo(geo) {
+    state.geoStatus = "ok";
+    state.countryCode = geo.code || "";
+    state.countryName = geo.place || "";
+    state.lang = langFromCountry(geo.code) || fromNavigator();
+  }
+
+  function abortAfter(ms) {
+    const c = new AbortController();
+    setTimeout(() => c.abort(), ms);
+    return c.signal;
+  }
+
+  async function detectCountry() {
+    const jobs = [
+      async () => {
+        const r = await fetch("https://ipwho.is/", { signal: abortAfter(3500) });
+        const d = await r.json();
+        if (!d || d.success === false || !d.country_code) throw new Error("no");
+        return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
+      },
+      async () => {
+        const r = await fetch("https://api.country.is/", { signal: abortAfter(3500) });
+        const d = await r.json();
+        if (!d || !d.country) throw new Error("no");
+        return { code: String(d.country).toUpperCase(), place: "" };
+      },
+      async () => {
+        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(3500) });
+        const d = await r.json();
+        if (!d || !d.country_code) throw new Error("no");
+        return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
+      }
+    ];
+    for (const job of jobs) {
+      try { return await job(); } catch (e) { /* try the next lookup */ }
+    }
+    return null;
+  }
+
+  function parseRoute() {
+    const parts = (location.hash || "#/").replace(/^#/, "").split("/").filter(Boolean);
+    if (!parts.length) return { name: "home", key: "home" };
+    if (parts[0] === "yacht" && parts[1]) {
+      const id = decodeURIComponent(parts[1]);
+      return { name: "yacht", id: id, key: "yacht:" + id };
+    }
+    if (["fleet", "places", "gallery", "book"].includes(parts[0])) return { name: parts[0], key: parts[0] };
+    return { name: "home", key: "home" };
+  }
+
+  function imgTag(src, alt, cls) {
+    return `<img class="${cls || ""}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.classList.add('bad')">`;
+  }
+
+  function regionOptions(current) {
+    const have = new Set(window.YACHTS.map((y) => y.region).concat(window.DESTS.map((d) => d.region)));
+    const opts = [`<option value="all"${current === "all" ? " selected" : ""}>${te("all")}</option>`];
+    ["med", "adriatic", "caribbean", "indian", "sea", "pacific"].forEach((r) => {
+      if (!have.has(r)) return;
+      opts.push(`<option value="${r}"${current === r ? " selected" : ""}>${te("region_" + r)}</option>`);
+    });
+    return opts.join("");
+  }
+
+  function guestFilterOptions(current) {
+    return [0, 2, 4, 6, 8, 10, 12].map((n) => {
+      const label = n === 0 ? t("any_guests") : n + " " + t("guests_unit");
+      return `<option value="${n}"${Number(current) === n ? " selected" : ""}>${esc(label)}</option>`;
+    }).join("");
+  }
+
+  function guestCountOptions(current) {
+    let html = "";
+    for (let n = 1; n <= 12; n++) {
+      html += `<option value="${n}"${String(current) === String(n) ? " selected" : ""}>${n}</option>`;
+    }
+    return html;
+  }
+
+  function filteredYachts() {
+    return window.YACHTS.filter((y) => {
+      if (state.filters.region !== "all" && y.region !== state.filters.region) return false;
+      if (state.filters.guests && y.guests < state.filters.guests) return false;
+      return true;
+    });
+  }
+
+  function yachtCard(y) {
+    const cover = (y.imgs && y.imgs[0]) || y.img;
+    return `<a class="ycard" href="#/yacht/${encodeURIComponent(y.id)}">
+      ${imgTag(cover, y.name)}
+      <div class="pad">
+        <h3>${esc(y.name)}</h3>
+        <p class="meta">${y.m} m · ${te("region_" + y.region)} · ${y.guests} ${te("guests_unit")}</p>
+        <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
+      </div>
+    </a>`;
+  }
+
+  function footer() {
+    return `<footer class="foot"><p>${te("footer")}</p><p>${te("photo_by")}</p></footer>`;
+  }
+
+  function homePage() {
+    return `<section class="hero" style="background-image:url('${esc(window.HERO)}')">
+      <div class="hero-inner">
+        <p class="kicker">${te("hero_kicker")}</p>
+        <h1>${te("hero_title")}</h1>
+        <p class="lede">${te("hero_sub")}</p>
+        <div class="cta-row">
+          <a class="btn solid" href="#/book">${te("cta_book")}</a>
+          <a class="btn ghost" href="#/fleet">${te("cta_fleet")}</a>
+        </div>
+        <form class="finder" data-act="search">
+          <label>${te("field_coast")}
+            <select name="region">${regionOptions(state.filters.region)}</select>
+          </label>
+          <label>${te("field_guests")}
+            <select name="guests">${guestFilterOptions(state.filters.guests)}</select>
+          </label>
+          <button class="btn dark" type="submit">${te("search")}</button>
+        </form>
+      </div>
+    </section>
+    <section class="block">
+      <div class="stats">
+        <div><strong>${te("stat_yachts")}</strong></div>
+        <div><strong>${te("stat_coasts")}</strong></div>
+        <div><strong>${te("stat_crew")}</strong></div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="sec-h"><h2>${te("fleet_title")}</h2><a href="#/fleet">${te("see_all")}</a></div>
+      <p class="subhead">${te("fleet_sub")}</p>
+      <div class="scroller">${window.YACHTS.slice(0, 8).map(yachtCard).join("")}</div>
+    </section>
+    <section class="block">
+      <div class="sec-h"><h2>${te("places_title")}</h2><a href="#/places">${te("see_all")}</a></div>
+      <p class="subhead">${te("places_sub")}</p>
+      ${window.DESTS.slice(0, 5).map((d) => `<a class="place" href="#/fleet" data-region="${d.region}">
+        ${imgTag(d.img, t(d.name))}
+        <div>
+          <span class="pill">${te("region_" + d.region)}</span>
+          <h3>${te(d.name)}</h3>
+          <p>${te(d.desc)}</p>
+        </div>
+      </a>`).join("")}
+    </section>
+    <section class="block">
+      <div class="sec-h"><h2>${te("why_title")}</h2></div>
+      <div class="why">
+        <article><h3>${te("why1_t")}</h3><p>${te("why1_d")}</p></article>
+        <article><h3>${te("why2_t")}</h3><p>${te("why2_d")}</p></article>
+        <article><h3>${te("why3_t")}</h3><p>${te("why3_d")}</p></article>
+      </div>
+    </section>
+    ${footer()}`;
+  }
+
+  function fleetPage() {
+    const list = filteredYachts();
+    return `<header class="page-h"><h1>${te("fleet_title")}</h1><p>${te("fleet_sub")}</p></header>
+      <div class="filters">
+        <select data-filter="region" aria-label="${te("field_coast")}">${regionOptions(state.filters.region)}</select>
+        <select data-filter="guests" aria-label="${te("field_guests")}">${guestFilterOptions(state.filters.guests)}</select>
+      </div>
+      ${list.length ? `<div class="ylist">${list.map(yachtCard).join("")}</div>` : `<p class="empty">${te("no_results")}</p>`}
+      ${footer()}`;
+  }
+
+  function placesPage() {
+    return `<header class="page-h"><h1>${te("places_title")}</h1><p>${te("places_sub")}</p></header>
+      ${window.DESTS.map((d) => `<a class="place" href="#/fleet" data-region="${d.region}">
+        ${imgTag(d.img, t(d.name))}
+        <div>
+          <span class="pill">${te("region_" + d.region)}</span>
+          <h3>${te(d.name)}</h3>
+          <p>${te(d.desc)}</p>
+        </div>
+      </a>`).join("")}
+      ${footer()}`;
+  }
+
+  function galleryPage() {
+    return `<header class="page-h"><h1>${te("gallery_title")}</h1><p>${te("gallery_sub")}</p></header>
+      <div class="mosaic">
+        ${window.GALLERY.map((g) => `<figure>${imgTag(g.img, t(g.cap))}<figcaption>${te(g.cap)}</figcaption></figure>`).join("")}
+      </div>
+      ${footer()}`;
+  }
+
+  function yachtPage(id) {
+    const y = window.YACHTS.find((item) => item.id === id);
+    if (!y) {
+      return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/fleet">${te("back")}</a></p></header>`;
+    }
+    const photos = (y.imgs && y.imgs.length ? y.imgs : [y.img]).slice(0, 10);
+    return `<div class="yacht-gallery" aria-label="${esc(y.name)}">
+        <div class="yacht-shots">
+          ${photos.map((src, i) => `<figure class="shot">${imgTag(src, y.name + " " + (i + 1), "cover")}<figcaption>${i + 1} / ${photos.length}</figcaption></figure>`).join("")}
+        </div>
+      </div>
+      <div class="detail">
+        <a class="back" href="#/fleet">${te("back")}</a>
+        <h1>${esc(y.name)}</h1>
+        <p class="meta">${te("region_" + y.region)} · ${photos.length} ${te("photos")}</p>
+        <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
+        <div class="specs">
+          <div class="spec"><b>${y.m} m</b><span>${te("length")}</span></div>
+          <div class="spec"><b>${y.guests}</b><span>${te("guests_unit")}</span></div>
+          <div class="spec"><b>${y.cabins}</b><span>${te("cabins_unit")}</span></div>
+          <div class="spec"><b>${y.crew}</b><span>${te("crew_unit")}</span></div>
+        </div>
+        <p class="prose">${te(y.desc)}</p>
+        <div class="thumb-row">
+          ${photos.map((src, i) => `<button type="button" class="thumb" data-act="shot" data-index="${i}" aria-label="${i + 1}">${imgTag(src, y.name + " " + (i + 1))}</button>`).join("")}
+        </div>
+        <a class="btn coral" href="#/book" data-yacht="${esc(y.id)}">${te("ask_yacht")}</a>
+      </div>
+      ${footer()}`;
+  }
+
+  function bookPage() {
+    if (state.sent) {
+      return `<div class="sent"><h1>${te("sent_title")}</h1><p>${te("sent_body")}</p>
+        <button class="btn dark" type="button" data-act="again">${te("again")}</button></div>${footer()}`;
+    }
+    const f = state.form;
+    return `<header class="page-h"><h1>${te("book_title")}</h1><p>${te("book_sub")}</p></header>
+      <form class="form" data-act="book">
+        ${state.error ? `<p class="err" role="alert">${esc(state.error)}</p>` : ""}
+        <label class="field">${te("label_name")}
+          <input data-field="name" name="name" autocomplete="name" required value="${esc(f.name)}">
+        </label>
+        <label class="field">${te("label_email")}
+          <input data-field="email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(f.email)}">
+        </label>
+        <label class="field">${te("label_phone")}
+          <input data-field="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(f.phone)}">
+        </label>
+        <label class="field">${te("label_start")}
+          <input data-field="start" name="start" type="date" required value="${esc(f.start)}">
+        </label>
+        <label class="field">${te("label_end")}
+          <input data-field="end" name="end" type="date" required value="${esc(f.end)}">
+        </label>
+        <label class="field">${te("label_guests")}
+          <select data-field="guests" name="guests">${guestCountOptions(f.guests)}</select>
+        </label>
+        <label class="field">${te("label_yacht")}
+          <select data-field="yacht" name="yacht">
+            <option value=""${f.yacht ? "" : " selected"}>${te("any_yacht")}</option>
+            ${window.YACHTS.map((y) => `<option value="${esc(y.id)}"${f.yacht === y.id ? " selected" : ""}>${esc(y.name)}</option>`).join("")}
+          </select>
+        </label>
+        <label class="field">${te("label_note")}
+          <textarea data-field="note" name="note" rows="4" placeholder="${te("ph_note")}">${esc(f.note)}</textarea>
+        </label>
+        <button class="btn coral" type="submit">${te("send")}</button>
+      </form>
+      ${footer()}`;
+  }
+
+  function page(route) {
+    if (route.name === "fleet") return fleetPage();
+    if (route.name === "places") return placesPage();
+    if (route.name === "gallery") return galleryPage();
+    if (route.name === "yacht") return yachtPage(route.id);
+    if (route.name === "book") return bookPage();
+    return homePage();
+  }
+
+  function langStatus() {
+    const meta = langMeta();
+    if (state.mode === "manual") return te("lang_manual");
+    const place = placeLabel();
+    if (state.geoStatus === "ok" && place) return te("lang_ip", { lang: meta.native, place: place });
+    return te("lang_fail");
+  }
+
+  function langItems() {
+    const q = state.langQuery.trim().toLowerCase();
+    return (window.LANGS || []).filter((l) => {
+      if (!q) return true;
+      return l.native.toLowerCase().includes(q) || l.id.toLowerCase().includes(q) || String(l.short).toLowerCase().includes(q);
+    }).map((l) => `<button type="button" data-act="pick" data-lang="${l.id}" class="${l.id === state.lang ? "on" : ""}">${esc(l.native)}</button>`).join("");
+  }
+
+  function langSheet() {
+    return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+      <div class="sheet-h">
+        <h2 id="langTitle">${te("lang_title")}</h2>
+        <button class="iconbtn" type="button" data-act="close-sheet" aria-label="${te("close")}">×</button>
+      </div>
+      <input id="langq" type="search" placeholder="${te("lang_search")}" value="${esc(state.langQuery)}" autocomplete="off">
+      <div class="langlist" id="langList">${langItems()}</div>
+    </div>`;
+  }
+
+  function topbar(dark) {
+    const meta = langMeta();
+    return `<header class="top ${dark ? "on-dark" : "on-light"}">
+      <a class="brand" href="#/">${ICON.mark}<span>SOLENNE</span></a>
+      <button class="langbtn" type="button" data-act="lang">
+        <b>${esc(meta.native)}</b>
+      </button>
+    </header>`;
+  }
+
+  function tabbar(name) {
+    const current = name === "yacht" ? "fleet" : name;
+    const items = [
+      ["home", "nav_home", "#/", ICON.home],
+      ["fleet", "nav_fleet", "#/fleet", ICON.fleet],
+      ["places", "nav_places", "#/places", ICON.pin],
+      ["gallery", "nav_gallery", "#/gallery", ICON.image],
+      ["book", "nav_book", "#/book", ICON.book]
+    ];
+    return `<nav class="tab">${items.map(([id, key, href, icon]) => {
+      const on = current === id ? ' aria-current="page"' : "";
+      return `<a href="${href}"${on}>${icon}<span>${te(key)}</span></a>`;
+    }).join("")}</nav>`;
+  }
+
+  function applyDir() {
+    document.documentElement.lang = state.lang === "zh-TW" ? "zh-Hant" : state.lang;
+    document.documentElement.dir = RTL.has(state.lang) ? "rtl" : "ltr";
+    document.title = "SOLENNE · " + t("tagline");
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.setAttribute("content", parseRoute().name === "home" ? "#10211e" : "#f3eee4");
+  }
+
+  function render() {
+    const route = parseRoute();
+    const app = document.getElementById("app");
+    const boot = document.getElementById("boot");
+    app.hidden = false;
+    if (boot) boot.hidden = true;
+    const dark = route.name === "home";
+    app.innerHTML = `${topbar(dark)}<main id="main" class="${dark ? "home" : "page"}">${page(route)}</main>${tabbar(route.name)}${state.sheet === "lang" ? langSheet() : ""}`;
+    document.body.classList.toggle("lock", state.sheet === "lang");
+    applyDir();
+    if (route.key !== state.lastKey) {
+      window.scrollTo(0, 0);
+      state.lastKey = route.key;
+    }
+  }
+
+  function readForm(form) {
+    const data = new FormData(form);
+    ["name", "email", "phone", "start", "end", "guests", "yacht", "note"].forEach((key) => {
+      if (data.has(key)) state.form[key] = String(data.get(key) || "");
+    });
+  }
+
+  function submitBook(form) {
+    readForm(form);
+    const f = state.form;
+    const email = f.email.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!f.name.trim() || !email || !f.start || !f.end) state.error = t("err_required");
+    else if (!emailOk) state.error = t("err_email");
+    else if (f.end < f.start) state.error = t("err_dates");
+    else {
+      state.error = "";
+      state.sent = true;
+    }
+    render();
+  }
+
+  function setManual(lang) {
+    if (!window.I18N[lang]) return;
+    state.mode = "manual";
+    state.lang = lang;
+    state.sheet = null;
+    state.langQuery = "";
+    localStorage.setItem("solenne-lang", lang);
+    render();
+  }
+
+  function setAuto() {
+    state.mode = "auto";
+    state.sheet = null;
+    state.langQuery = "";
+    localStorage.setItem("solenne-lang", "auto");
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem("solenne-geo") || "null"); } catch (e) { cached = null; }
+    if (cached && cached.code) applyGeo(cached);
+    else state.lang = fromNavigator();
+    render();
+  }
+
+  document.body.addEventListener("click", (e) => {
+    const yachtLink = e.target.closest("[data-yacht]");
+    if (yachtLink) state.form.yacht = yachtLink.getAttribute("data-yacht") || "";
+    const regionLink = e.target.closest("[data-region]");
+    if (regionLink) state.filters.region = regionLink.getAttribute("data-region") || "all";
+    const el = e.target.closest("[data-act]");
+    if (!el || el.dataset.act === "search" || el.dataset.act === "book") return;
+    if (el.dataset.act === "lang") {
+      state.sheet = "lang";
+      state.langQuery = "";
+      render();
+      const q = document.getElementById("langq");
+      if (q) q.focus();
+    } else if (el.dataset.act === "close-sheet") {
+      state.sheet = null;
+      render();
+    } else if (el.dataset.act === "pick") {
+      setManual(el.dataset.lang);
+    } else if (el.dataset.act === "auto") {
+      setAuto();
+    } else if (el.dataset.act === "again") {
+      state.sent = false;
+      state.error = "";
+      render();
+    } else if (el.dataset.act === "shot") {
+      const shots = document.querySelector(".yacht-shots");
+      const index = Number(el.dataset.index || 0);
+      if (shots) shots.scrollTo({ left: shots.clientWidth * index, behavior: "smooth" });
+    }
+  });
+
+  document.body.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    if (form.dataset.act === "search") {
+      e.preventDefault();
+      const data = new FormData(form);
+      state.filters.region = String(data.get("region") || "all");
+      state.filters.guests = Number(data.get("guests") || 0);
+      if (parseRoute().name === "fleet") render();
+      else location.hash = "#/fleet";
+    } else if (form.dataset.act === "book") {
+      e.preventDefault();
+      submitBook(form);
+    }
+  });
+
+  document.body.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.id === "langq") {
+      state.langQuery = el.value;
+      const list = document.getElementById("langList");
+      if (list) list.innerHTML = langItems();
+    } else if (el.dataset && el.dataset.field) {
+      state.form[el.dataset.field] = el.value;
+    }
+  });
+
+  document.body.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.dataset && el.dataset.filter) {
+      state.filters[el.dataset.filter] = el.dataset.filter === "guests" ? Number(el.value) : el.value;
+      render();
+    } else if (el.dataset && el.dataset.field) {
+      state.form[el.dataset.field] = el.value;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && state.sheet) {
+      state.sheet = null;
+      render();
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    state.sheet = null;
+    state.error = "";
+    if (parseRoute().name !== "book") state.sent = false;
+    render();
+  });
+
+  async function boot() {
+    if (!window.I18N || !window.I18N.en) {
+      const bootEl = document.getElementById("boot");
+      if (bootEl) bootEl.insertAdjacentHTML("beforeend", "<p>Translations did not load.</p>");
+      return;
+    }
+    const pref = localStorage.getItem("solenne-lang");
+    if (pref && pref !== "auto" && window.I18N[pref]) {
+      state.mode = "manual";
+      state.lang = pref;
+      render();
+      return;
+    }
+    state.mode = "auto";
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem("solenne-geo") || "null"); } catch (e) { cached = null; }
+    if (cached && cached.code) {
+      applyGeo(cached);
+      render();
+      return;
+    }
+    const geo = await Promise.race([
+      detectCountry(),
+      new Promise((resolve) => setTimeout(() => resolve(null), 3200))
+    ]);
+    if (state.mode !== "auto") return;
+    if (geo) {
+      sessionStorage.setItem("solenne-geo", JSON.stringify(geo));
+      applyGeo(geo);
+    } else {
+      state.geoStatus = "fail";
+      state.lang = fromNavigator();
+      detectCountry().then((late) => {
+        if (late && state.mode === "auto" && state.geoStatus === "fail") {
+          sessionStorage.setItem("solenne-geo", JSON.stringify(late));
+          applyGeo(late);
+          render();
+        }
+      });
+    }
+    render();
+  }
+
+  boot();
+})();
