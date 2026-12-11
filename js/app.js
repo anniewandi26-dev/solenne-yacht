@@ -329,6 +329,16 @@
       ${footer()}`;
   }
 
+  function dateField(field, labelKey, value) {
+    // Native type=date follows the OS locale (e.g. 年/月/日 on Chinese Windows),
+    // so we use text inputs with site-language placeholders instead.
+    return `<label class="field">${te(labelKey)}
+      <input data-field="${field}" name="${field}" type="text" inputmode="numeric" autocomplete="off"
+        required placeholder="${te("date_ph")}" pattern="\\d{4}-\\d{2}-\\d{2}" maxlength="10"
+        title="${te("date_ph")}" value="${esc(value)}">
+    </label>`;
+  }
+
   function bookPage() {
     if (state.sent) {
       return `<div class="sent"><h1>${te("sent_title")}</h1><p>${te("sent_body")}</p>
@@ -347,12 +357,8 @@
         <label class="field">${te("label_phone")}
           <input data-field="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(f.phone)}">
         </label>
-        <label class="field">${te("label_start")}
-          <input data-field="start" name="start" type="date" required value="${esc(f.start)}">
-        </label>
-        <label class="field">${te("label_end")}
-          <input data-field="end" name="end" type="date" required value="${esc(f.end)}">
-        </label>
+        ${dateField("start", "label_start", f.start)}
+        ${dateField("end", "label_end", f.end)}
         <label class="field">${te("label_guests")}
           <select data-field="guests" name="guests">${guestCountOptions(f.guests)}</select>
         </label>
@@ -462,6 +468,13 @@
     });
   }
 
+  function isoDateOk(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    const [y, m, d] = s.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
   function submitBook(form) {
     readForm(form);
     const f = state.form;
@@ -469,6 +482,7 @@
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!f.name.trim() || !email || !f.start || !f.end) state.error = t("err_required");
     else if (!emailOk) state.error = t("err_email");
+    else if (!isoDateOk(f.start) || !isoDateOk(f.end)) state.error = t("err_dates");
     else if (f.end < f.start) state.error = t("err_dates");
     else {
       state.error = "";

@@ -38,6 +38,7 @@ window.__EXTRA = (function () {
     photos: "photos",
     g7: "Yacht at anchor",
     g8: "Boats in clear water",
+    date_ph: "YYYY-MM-DD",
     stat_coasts: "15 coasts",
     stat_yachts: "15 yachts",
     fleet_sub: "Fifteen private yachts, 10 to 24 metres, crew included."
@@ -1183,16 +1184,22 @@ window.__EXTRA = (function () {
   pack.zh.stat_yachts = "15 艘游艇";
   pack.zh.fleet_sub = "十五艘私人小型游艇，10 米至 24 米，船员随船。";
   pack.zh.photos = "张照片";
+  pack.zh.date_ph = "YYYY-MM-DD";
   if (pack["zh-TW"]) {
     pack["zh-TW"].stat_yachts = "15 艘遊艇";
     pack["zh-TW"].fleet_sub = "十五艘私人小型遊艇，10 公尺至 24 公尺，船員隨船。";
     pack["zh-TW"].photos = "張照片";
+    pack["zh-TW"].date_ph = "YYYY-MM-DD";
   }
   if (pack.ms) {
     pack.ms.stat_yachts = "15 yat";
     pack.ms.fleet_sub = "Lima belas yat persendirian kecil, 10 hingga 24 meter, anak kapal disertakan.";
     pack.ms.photos = "foto";
+    pack.ms.date_ph = "YYYY-MM-DD";
   }
+  Object.keys(pack).forEach((lang) => {
+    if (!pack[lang].date_ph) pack[lang].date_ph = base.date_ph;
+  });
   return pack;
 })();
 
