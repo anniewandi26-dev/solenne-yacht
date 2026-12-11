@@ -191,11 +191,13 @@
   }
 
   function yachtCard(y) {
-    const cover = (y.imgs && y.imgs[0]) || y.img;
+    const cover = y.img || (y.imgs && y.imgs[0]);
+    const model = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
     return `<a class="ycard" href="#/yacht/${encodeURIComponent(y.id)}">
       ${imgTag(cover, y.name)}
       <div class="pad">
         <h3>${esc(y.name)}</h3>
+        ${model}
         <p class="meta">${y.m} m · ${te("region_" + y.region)} · ${y.guests} ${te("guests_unit")}</p>
         <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
       </div>
@@ -300,6 +302,7 @@
       return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/fleet">${te("back")}</a></p></header>`;
     }
     const photos = (y.imgs && y.imgs.length ? y.imgs : [y.img]).slice(0, 10);
+    const modelLine = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
     return `<div class="yacht-gallery" aria-label="${esc(y.name)}">
         <div class="yacht-shots">
           ${photos.map((src, i) => `<figure class="shot">${imgTag(src, y.name + " " + (i + 1), "cover")}<figcaption>${i + 1} / ${photos.length}</figcaption></figure>`).join("")}
@@ -308,6 +311,7 @@
       <div class="detail">
         <a class="back" href="#/fleet">${te("back")}</a>
         <h1>${esc(y.name)}</h1>
+        ${modelLine}
         <p class="meta">${te("region_" + y.region)} · ${photos.length} ${te("photos")}</p>
         <p class="price">${te("from")} ${esc(money(y.price))} / ${te("per_week")}</p>
         <div class="specs">
