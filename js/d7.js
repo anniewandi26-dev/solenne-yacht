@@ -40,7 +40,7 @@ window.__EXTRA = (function () {
     g8: "Boats in clear water",
     stat_coasts: "15 coasts",
     stat_yachts: "15 yachts",
-    fleet_sub: "Fifteen private yachts, 15 to 50 metres, crew included."
+    fleet_sub: "Fifteen private yachts, 10 to 24 metres, crew included."
   };
 
   const pack = {
@@ -86,7 +86,7 @@ window.__EXTRA = (function () {
       g8: "清澈水面上的船",
       stat_coasts: "15 处海岸",
       stat_yachts: "15 艘游艇",
-      fleet_sub: "十五艘私人游艇，15 米至 50 米，船员随船。"
+      fleet_sub: "十五艘私人游艇，10 米至 24 米，船员随船。"
     },
     "zh-TW": {
       region_adriatic: "亞得里亞海",
@@ -119,7 +119,7 @@ window.__EXTRA = (function () {
       g8: "開闊的加勒比海岸",
       stat_coasts: "15 處海岸",
       stat_yachts: "15 yachts",
-      fleet_sub: "十五艘私人遊艇，15 公尺至 50 公尺，船員隨船。"
+      fleet_sub: "十五艘私人遊艇，10 公尺至 24 公尺，船員隨船。"
     },
     ja: {
       region_adriatic: "アドリア海",
@@ -218,7 +218,7 @@ window.__EXTRA = (function () {
       g8: "Una costa caribeña abierta",
       stat_coasts: "15 costas",
       stat_yachts: "15 yates",
-      fleet_sub: "Quince yates privados, de 15 a 50 metros, con tripulación."
+      fleet_sub: "Quince yates privados, de 10 a 24 metros, con tripulación."
     },
     fr: {
       region_adriatic: "Adriatique",
@@ -350,7 +350,7 @@ window.__EXTRA = (function () {
       g8: "Uma costa caribenha aberta",
       stat_coasts: "15 costas",
       stat_yachts: "15 iates",
-      fleet_sub: "Quinze iates privados, de 15 a 50 metros, com tripulação."
+      fleet_sub: "Quinze iates privados, de 10 a 24 metros, com tripulação."
     },
     ru: {
       region_adriatic: "Адриатика",
@@ -449,7 +449,7 @@ window.__EXTRA = (function () {
       g8: "Pantai Caribbean yang terbuka",
       stat_coasts: "15 pantai",
       stat_yachts: "15 yachts",
-      fleet_sub: "Enam yat persendirian, 16 hingga 50 meter, anak kapal disertakan."
+      fleet_sub: "Enam yat persendirian, 10 hingga 24 meter, anak kapal disertakan."
     }
   };
 
@@ -495,7 +495,7 @@ window.__EXTRA = (function () {
     g8: "Pantai Karibia yang terbuka",
     stat_coasts: "15 pantai",
     stat_yachts: "15 yachts",
-    fleet_sub: "Enam yacht pribadi, 16 sampai 50 meter, awak termasuk."
+    fleet_sub: "Enam yacht pribadi, 10 sampai 24 meter, awak termasuk."
   });
 
   Object.assign(pack.th, {
@@ -1175,22 +1175,22 @@ window.__EXTRA = (function () {
     ["photos", "y7", "y8", "y9", "y10", "y11", "y12", "y13", "y14", "y15", "fleet_sub", "stat_yachts"].forEach((key) => {
       if (!row[key]) row[key] = en[key];
     });
+    if (/50|۵۰|৫০/.test(String(row.fleet_sub || ""))) row.fleet_sub = en.fleet_sub;
     if (/^[0-9]*\s*yachts?$/i.test(String(row.stat_yachts || "")) || /6\s/.test(String(row.stat_yachts || ""))) {
-      // Keep localized labels when possible; force 15 for English-like leftovers.
       if (lang === "en" || String(row.stat_yachts).toLowerCase().includes("yacht")) row.stat_yachts = en.stat_yachts;
     }
   });
   pack.zh.stat_yachts = "15 艘游艇";
-  pack.zh.fleet_sub = "十五艘私人游艇，15 米至 50 米，船员随船。";
+  pack.zh.fleet_sub = "十五艘私人小型游艇，10 米至 24 米，船员随船。";
   pack.zh.photos = "张照片";
   if (pack["zh-TW"]) {
     pack["zh-TW"].stat_yachts = "15 艘遊艇";
-    pack["zh-TW"].fleet_sub = "十五艘私人遊艇，15 公尺至 50 公尺，船員隨船。";
+    pack["zh-TW"].fleet_sub = "十五艘私人小型遊艇，10 公尺至 24 公尺，船員隨船。";
     pack["zh-TW"].photos = "張照片";
   }
   if (pack.ms) {
     pack.ms.stat_yachts = "15 yat";
-    pack.ms.fleet_sub = "Lima belas yat persendirian, 15 hingga 50 meter, anak kapal disertakan.";
+    pack.ms.fleet_sub = "Lima belas yat persendirian kecil, 10 hingga 24 meter, anak kapal disertakan.";
     pack.ms.photos = "foto";
   }
   return pack;
