@@ -18,28 +18,32 @@
     "images/fleet/yacht-15.jpg"
   ];
 
-  // Equipment / facility shots only (helm, salon, cabin, deck gear).
+  // Luxury yacht equipment only (helm, nav, deck, galley, cockpit) — no home living-room shots.
   const GEAR = [
+    "images/gear/gear-helm-lux-01.jpg",
+    "images/gear/gear-nav-01.jpg",
     "images/gear/helm-01.jpg",
     "images/gear/helm-02.jpg",
     "images/gear/helm-03.jpg",
     "images/gear/helm-04.jpg",
     "images/gear/helm-05.jpg",
     "images/gear/salon-01.jpg",
-    "images/gear/salon-02.jpg",
     "images/gear/salon-03.jpg",
-    "images/gear/salon-04.jpg",
-    "images/gear/salon-05.jpg",
-    "images/gear/cabin-01.jpg",
-    "images/gear/cabin-02.jpg",
+    "images/gear/gear-cockpit-01.jpg",
+    "images/gear/gear-wetbar-01.jpg",
+    "images/gear/gear-galley-01.jpg",
+    "images/gear/gear-bow-01.jpg",
+    "images/gear/gear-platform-01.jpg",
+    "images/gear/gear-sundeck.jpg",
+    "images/gear/gear-stateroom-01.jpg",
     "images/gear/gear-cabin.jpg",
+    "images/gear/cabin-01.jpg",
     "images/gear/deck-01.jpg",
     "images/gear/deck-02.jpg",
     "images/gear/deck-03.jpg",
     "images/gear/pass-01.jpg",
     "images/gear/pass-02.jpg",
-    "images/gear/pass-03.jpg",
-    "images/gear/gear-sundeck.jpg"
+    "images/gear/pass-03.jpg"
   ];
 
   function gearGallery(seed) {
