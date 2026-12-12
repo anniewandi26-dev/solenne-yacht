@@ -79,8 +79,8 @@ window.__EXTRA = (function () {
     ph_note: "Pace, cuisine, celebrations, or a bay you want to see.",
     send: "Send inquiry",
     sent_title: "Inquiry received",
-    sent_body: "This demo does not send mail yet. On a live site, the charter desk would confirm your week from the address below.",
-    footer: "Solenne Charter · charter@solenne.com. An original demo, not affiliated with any other yacht brand. Prices are samples, not a live offer."
+    sent_body: "Thank you. Please also email the desk below with your dates so we can confirm the week—we reply within a day.",
+    footer: "Solenne Charter · charter@solenne.com · inquiries replied within a day"
   };
 
   const pack = {
@@ -159,8 +159,8 @@ window.__EXTRA = (function () {
       ph_note: "节奏、餐饮、庆祝活动，或想去的海湾。",
       send: "发送询价",
       sent_title: "已收到询价",
-      sent_body: "演示站暂不发送邮件。正式上线后，包船柜台会通过下方邮箱确认你的行程周。",
-      footer: "Solenne Charter · charter@solenne.com。原创演示站，与其他游艇品牌无关。价格仅为示例，不是实时报价。"
+      sent_body: "感谢你的询价。请同时将行程日期发至下方邮箱，包船柜台会确认你的行程周——通常一日内回复。",
+      footer: "Solenne Charter · charter@solenne.com · 询价通常于一日内回复"
     },
     "zh-TW": {
       region_adriatic: "亞得里亞海",
@@ -226,8 +226,8 @@ window.__EXTRA = (function () {
       ph_note: "節奏、餐飲、慶祝活動，或想去的海灣。",
       send: "送出洽詢",
       sent_title: "已收到洽詢",
-      sent_body: "演示站暫不寄送郵件。正式上線後，包船櫃檯會透過下方信箱確認你的行程週。",
-      footer: "Solenne Charter · charter@solenne.com。原創演示站，與其他遊艇品牌無關。價格僅為範例，不是即時報價。"
+      sent_body: "感謝你的洽詢。請同時將行程日期寄至下方信箱，包船櫃檯會確認你的行程週——通常一日內回覆。",
+      footer: "Solenne Charter · charter@solenne.com · 洽詢通常於一日內回覆"
     },
     ja: {
       region_adriatic: "アドリア海",
@@ -590,8 +590,8 @@ window.__EXTRA = (function () {
       ph_note: "Rentak, masakan, perayaan, atau teluk yang ingin dilihat.",
       send: "Hantar pertanyaan",
       sent_title: "Pertanyaan diterima",
-      sent_body: "Demo ini belum menghantar e-mel. Di laman sebenar, meja carter akan mengesahkan minggu anda dari alamat di bawah.",
-      footer: "Solenne Charter · charter@solenne.com. Demo asli, tidak berkaitan dengan jenama yat lain. Harga ialah contoh, bukan tawaran langsung."
+      sent_body: "Terima kasih. Sila juga e-mel meja di bawah dengan tarikh anda supaya kami dapat mengesahkan minggu itu—kami membalas dalam sehari.",
+      footer: "Solenne Charter · charter@solenne.com · pertanyaan dibalas dalam sehari"
     }
   };
 
@@ -1353,8 +1353,17 @@ window.__EXTRA = (function () {
     pack.ms.date_ph = "YYYY-MM-DD";
   }
   Object.keys(pack).forEach((lang) => {
-    if (!pack[lang].date_ph) pack[lang].date_ph = base.date_ph;
-    if (!pack[lang].per_day) pack[lang].per_day = base.per_day;
+    const row = pack[lang];
+    if (!row.date_ph) row.date_ph = base.date_ph;
+    if (!row.per_day) row.per_day = base.per_day;
+    // Live-desk copy: langs without local overrides fall back to English EXTRA
+    if (!row.footer) row.footer = base.footer;
+    if (!row.sent_body) row.sent_body = base.sent_body;
+    if (!row.book_note) row.book_note = base.book_note;
+    if (!row.book_sub) row.book_sub = base.book_sub;
+    if (!row.book_title) row.book_title = base.book_title;
+    if (!row.send) row.send = base.send;
+    if (!row.sent_title) row.sent_title = base.sent_title;
   });
 
   const adCopy = {
