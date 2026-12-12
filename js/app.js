@@ -213,8 +213,14 @@
     </a>`;
   }
 
+  const CHARTER_EMAIL = "charter@solenne.com";
+
   function footer() {
-    return `<footer class="foot"><p>${te("footer")}</p><p>${te("photo_by")}</p></footer>`;
+    return `<footer class="foot">
+      <p class="foot-mail"><a href="mailto:${CHARTER_EMAIL}">${CHARTER_EMAIL}</a></p>
+      <p>${te("footer")}</p>
+      <p>${te("photo_by")}</p>
+    </footer>`;
   }
 
   function homePage() {
@@ -406,37 +412,64 @@
 
   function bookPage() {
     if (state.sent) {
-      return `<div class="sent"><h1>${te("sent_title")}</h1><p>${te("sent_body")}</p>
-        <button class="btn dark" type="button" data-act="again">${te("again")}</button></div>${footer()}`;
+      return `<div class="sent">
+        <h1>${te("sent_title")}</h1>
+        <p>${te("sent_body")}</p>
+        <p class="sent-mail">${te("book_contact_reply")} <a href="mailto:${CHARTER_EMAIL}">${CHARTER_EMAIL}</a></p>
+        <button class="btn dark" type="button" data-act="again">${te("again")}</button>
+      </div>${footer()}`;
     }
     const f = state.form;
-    return `<header class="page-h"><h1>${te("book_title")}</h1><p>${te("book_sub")}</p></header>
-      <form class="form" data-act="book">
+    return `<header class="page-h">
+        <p class="page-kicker">${te("book_kicker")}</p>
+        <h1>${te("book_title")}</h1>
+        <p>${te("book_sub")}</p>
+      </header>
+      <aside class="book-contact" aria-label="${te("book_contact_title")}">
+        <div class="book-contact-copy">
+          <p class="book-contact-title">${te("book_contact_title")}</p>
+          <p class="book-contact-body">${te("book_contact_body")}</p>
+        </div>
+        <a class="book-contact-mail" href="mailto:${CHARTER_EMAIL}">${CHARTER_EMAIL}</a>
+      </aside>
+      <form class="form book-form" data-act="book">
         ${state.error ? `<p class="err" role="alert">${esc(state.error)}</p>` : ""}
-        <label class="field">${te("label_name")}
-          <input data-field="name" name="name" autocomplete="name" required value="${esc(f.name)}">
-        </label>
-        <label class="field">${te("label_email")}
-          <input data-field="email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(f.email)}">
-        </label>
-        <label class="field">${te("label_phone")}
-          <input data-field="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(f.phone)}">
-        </label>
-        ${dateField("start", "label_start", f.start)}
-        ${dateField("end", "label_end", f.end)}
-        <label class="field">${te("label_guests")}
-          <select data-field="guests" name="guests">${guestCountOptions(f.guests)}</select>
-        </label>
-        <label class="field">${te("label_yacht")}
-          <select data-field="yacht" name="yacht">
-            <option value=""${f.yacht ? "" : " selected"}>${te("any_yacht")}</option>
-            ${window.YACHTS.map((y) => `<option value="${esc(y.id)}"${f.yacht === y.id ? " selected" : ""}>${esc(y.name)}</option>`).join("")}
-          </select>
-        </label>
-        <label class="field">${te("label_note")}
-          <textarea data-field="note" name="note" rows="4" placeholder="${te("ph_note")}">${esc(f.note)}</textarea>
-        </label>
-        <button class="btn coral" type="submit">${te("send")}</button>
+        <fieldset class="form-sec">
+          <legend>${te("book_sec_you")}</legend>
+          <label class="field">${te("label_name")}
+            <input data-field="name" name="name" autocomplete="name" required value="${esc(f.name)}">
+          </label>
+          <label class="field">${te("label_email")}
+            <input data-field="email" name="email" type="email" autocomplete="email" inputmode="email" required value="${esc(f.email)}">
+          </label>
+          <label class="field">${te("label_phone")}
+            <input data-field="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(f.phone)}">
+          </label>
+        </fieldset>
+        <fieldset class="form-sec">
+          <legend>${te("book_sec_trip")}</legend>
+          <div class="date-row">
+            ${dateField("start", "label_start", f.start)}
+            ${dateField("end", "label_end", f.end)}
+          </div>
+          <label class="field">${te("label_guests")}
+            <select data-field="guests" name="guests">${guestCountOptions(f.guests)}</select>
+          </label>
+          <label class="field">${te("label_yacht")}
+            <select data-field="yacht" name="yacht">
+              <option value=""${f.yacht ? "" : " selected"}>${te("any_yacht")}</option>
+              ${window.YACHTS.map((y) => `<option value="${esc(y.id)}"${f.yacht === y.id ? " selected" : ""}>${esc(y.name)}</option>`).join("")}
+            </select>
+          </label>
+        </fieldset>
+        <fieldset class="form-sec">
+          <legend>${te("book_sec_notes")}</legend>
+          <label class="field">${te("label_note")}
+            <textarea data-field="note" name="note" rows="4" placeholder="${te("ph_note")}">${esc(f.note)}</textarea>
+          </label>
+        </fieldset>
+        <p class="form-note">${te("book_note")}</p>
+        <button class="btn dark" type="submit">${te("send")}</button>
       </form>
       ${footer()}`;
   }
