@@ -171,12 +171,17 @@ html[dir="rtl"] .ad-copy {
 }
 
 .ad-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
   display: grid;
   gap: 12px;
   justify-items: center;
-  margin-top: auto;
+  margin: 0;
   min-height: 0;
-  animation: adRise 1.3s ease 0.28s both;
+  transform: translateY(-50%);
+  animation: adRiseMid 1.3s ease 0.28s both;
 }
 
 /* Small circular Enter — kept compact on phone */
@@ -250,6 +255,11 @@ html[dir="rtl"] .ad-copy {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes adRiseMid {
+  from { opacity: 0; transform: translateY(calc(-50% + 14px)); }
+  to { opacity: 1; transform: translateY(-50%); }
+}
+
 @keyframes adDrift {
   from { transform: scale(1.05) translate3d(-0.8%, 0.4%, 0); }
   to { transform: scale(1.1) translate3d(1%, -0.6%, 0); }
@@ -263,6 +273,9 @@ html[dir="rtl"] .ad-copy {
   .ad-sub,
   .ad-actions {
     animation: none;
+  }
+  .ad-actions {
+    transform: translateY(-50%);
   }
   .ad-video { transition: none; }
 }
