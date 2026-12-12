@@ -37,7 +37,7 @@ window.__EXTRA = (function () {
     y4: "A Caribbean motor yacht for sound-hopping weeks and long beach afternoons.",
     y5: "A Pacific sailing yacht for reef passes and quiet nights at anchor.",
     y6: "An Adriatic motor yacht for island chains and stone harbour towns.",
-    y7: "A large Mediterranean motor yacht with several decks for a long family week.",
+    y7: "A Mediterranean sailing yacht for quiet weeks under sail, with meals in the cockpit.",
     y8: "A compact Indian Ocean yacht for lagoon days and short island hops.",
     y9: "A Caribbean motor yacht built for trade-wind passages and open bays.",
     y10: "An Adriatic yacht for stone harbours and overnight stays between islands.",
@@ -52,7 +52,7 @@ window.__EXTRA = (function () {
     date_ph: "YYYY-MM-DD",
     stat_coasts: "20 coasts",
     stat_yachts: "15 yachts",
-    fleet_sub: "Fifteen luxury private yachts, 28 to 70 metres, for 10 to 30 guests, crew included.",
+    fleet_sub: "Fifteen luxury private yachts, 32 to 70 metres, for 8 to 12 guests, crew included.",
     ad_kicker: "Private charter",
     ad_title: "A week on the water, arranged properly.",
     ad_sub: "Crewed luxury yachts. You choose the coast. We arrange the rest.",
@@ -100,7 +100,7 @@ window.__EXTRA = (function () {
       y4: "加勒比机动游艇，适合在海峡间往来，以及漫长的沙滩下午。",
       y5: "太平洋帆船，适合过礁门，以及安静的锚泊之夜。",
       y6: "亚得里亚海机动游艇，适合岛链与石砌港口小镇。",
-      y7: "地中海大型机动游艇，多层甲板，适合一家人过一整周。",
+      y7: "地中海帆船，适合安静的一周，用餐就在座舱里。",
       y8: "印度洋小型游艇，适合潟湖日游与短途跳岛。",
       y9: "加勒比机动游艇，适合信风航段与开阔海湾。",
       y10: "亚得里亚海游艇，适合石砌港口与岛屿间过夜。",
@@ -114,7 +114,7 @@ window.__EXTRA = (function () {
       g8: "清澈水面上的船",
       stat_coasts: "20 处海岸",
       stat_yachts: "15 艘游艇",
-      fleet_sub: "十五艘私人游艇，10 米至 24 米，船员随船。"
+      fleet_sub: "十五艘私人游艇，32 米至 70 米，8 至 12 位客人，船员随船。"
     },
     "zh-TW": {
       region_adriatic: "亞得里亞海",
@@ -158,7 +158,7 @@ window.__EXTRA = (function () {
       g8: "開闊的加勒比海岸",
       stat_coasts: "20 處海岸",
       stat_yachts: "15 yachts",
-      fleet_sub: "十五艘私人遊艇，10 公尺至 24 公尺，船員隨船。"
+      fleet_sub: "十五艘私人遊艇，32 公尺至 70 公尺，8 至 12 位客人，船員隨船。"
     },
     ja: {
       region_adriatic: "アドリア海",
@@ -191,7 +191,7 @@ window.__EXTRA = (function () {
       g8: "開けたカリブの岸",
       stat_coasts: "海岸15か所",
       stat_yachts: "ヨット15隻",
-      fleet_sub: "16メートルから50メートルのプライベートヨット6隻。乗組員付き。"
+      fleet_sub: "32メートルから70メートルのプライベートヨット15隻。ゲスト8〜12名、乗組員付き。"
     },
     ko: {
       region_adriatic: "아드리아해",
@@ -224,7 +224,7 @@ window.__EXTRA = (function () {
       g8: "열린 카리브 해안",
       stat_coasts: "해안 15곳",
       stat_yachts: "요트 15척",
-      fleet_sub: "16미터에서 50미터, 승무원이 함께하는 프라이빗 요트 여섯 척."
+      fleet_sub: "32미터에서 70미터, 게스트 8–12명, 승무원이 함께하는 프라이빗 요트 열다섯 척."
     },
     es: {
       region_adriatic: "Adriático",
@@ -257,7 +257,7 @@ window.__EXTRA = (function () {
       g8: "Una costa caribeña abierta",
       stat_coasts: "15 costas",
       stat_yachts: "15 yates",
-      fleet_sub: "Quince yates privados, de 10 a 24 metros, con tripulación."
+      fleet_sub: "Quince yates privados, de 32 a 70 metros, para 8 a 12 huéspedes, con tripulación."
     },
     fr: {
       region_adriatic: "Adriatique",
@@ -290,7 +290,7 @@ window.__EXTRA = (function () {
       g8: "Une côte caraïbe ouverte",
       stat_coasts: "15 côtes",
       stat_yachts: "15 yachts",
-      fleet_sub: "Six yachts privés, de 16 à 50 mètres, équipage compris."
+      fleet_sub: "Quinze yachts privés, de 32 à 70 mètres, pour 8 à 12 invités, équipage compris."
     },
     de: {
       region_adriatic: "Adria",
@@ -323,7 +323,7 @@ window.__EXTRA = (function () {
       g8: "Eine offene Karibikküste",
       stat_coasts: "15 Küsten",
       stat_yachts: "15 yachts",
-      fleet_sub: "Sechs private Yachten, 16 bis 50 Meter, mit Crew."
+      fleet_sub: "Fünfzehn private Yachten, 32 bis 70 Meter, für 8 bis 12 Gäste, mit Crew."
     },
     it: {
       region_adriatic: "Adriatico",
@@ -356,7 +356,7 @@ window.__EXTRA = (function () {
       g8: "Una costa caraibica aperta",
       stat_coasts: "15 coste",
       stat_yachts: "15 yachts",
-      fleet_sub: "Sei yacht privati, da 16 a 50 metri, equipaggio incluso."
+      fleet_sub: "Quindici yacht privati, da 32 a 70 metri, per 8–12 ospiti, equipaggio incluso."
     },
     pt: {
       region_adriatic: "Adriático",
@@ -389,7 +389,7 @@ window.__EXTRA = (function () {
       g8: "Uma costa caribenha aberta",
       stat_coasts: "15 costas",
       stat_yachts: "15 iates",
-      fleet_sub: "Quinze iates privados, de 10 a 24 metros, com tripulação."
+      fleet_sub: "Quinze iates privados, de 32 a 70 metros, para 8 a 12 hóspedes, com tripulação."
     },
     ru: {
       region_adriatic: "Адриатика",
@@ -422,7 +422,7 @@ window.__EXTRA = (function () {
       g8: "Открытый карибский берег",
       stat_coasts: "15 берегов",
       stat_yachts: "15 yachts",
-      fleet_sub: "Шесть частных яхт, от 16 до 50 метров, с экипажем."
+      fleet_sub: "Пятнадцать частных яхт, от 32 до 70 метров, на 8–12 гостей, с экипажем."
     },
     ar: {
       region_adriatic: "الأدرياتيكي",
@@ -455,7 +455,7 @@ window.__EXTRA = (function () {
       g8: "ساحل كاريبي مفتوح",
       stat_coasts: "15 ساحلًا",
       stat_yachts: "15 yachts",
-      fleet_sub: "ستة يخوت خاصة، من 16 إلى 50 مترًا، مع الطاقم."
+      fleet_sub: "خمسة عشر يختًا خاصًا، من 32 إلى 70 مترًا، لـ8 إلى 12 ضيفًا، مع الطاقم."
     },
     ms: {
       region_adriatic: "Adriatik",
@@ -499,7 +499,7 @@ window.__EXTRA = (function () {
       g8: "Pantai Caribbean yang terbuka",
       stat_coasts: "20 pantai",
       stat_yachts: "15 yachts",
-      fleet_sub: "Enam yat persendirian, 10 hingga 24 meter, anak kapal disertakan."
+      fleet_sub: "Lima belas yat persendirian, 32 hingga 70 meter, untuk 8 hingga 12 tetamu, anak kapal disertakan."
     }
   };
 
@@ -545,7 +545,7 @@ window.__EXTRA = (function () {
     g8: "Pantai Karibia yang terbuka",
     stat_coasts: "15 pantai",
     stat_yachts: "15 yachts",
-    fleet_sub: "Enam yacht pribadi, 10 sampai 24 meter, awak termasuk."
+    fleet_sub: "Lima belas yacht pribadi, 32 sampai 70 meter, untuk 8 sampai 12 tamu, awak termasuk."
   });
 
   Object.assign(pack.th, {
@@ -579,7 +579,7 @@ window.__EXTRA = (function () {
     g8: "ชายฝั่งแคริบเบียนที่เปิดโล่ง",
     stat_coasts: "15 ชายฝั่ง",
     stat_yachts: "เรือ 15 ลำ",
-    fleet_sub: "เรือยอชต์ส่วนตัวหกลำ 16 ถึง 50 เมตร พร้อมลูกเรือ"
+    fleet_sub: "เรือยอชต์ส่วนตัว 15 ลำ 32 ถึง 70 เมตร สำหรับ 8–12 ท่าน พร้อมลูกเรือ"
   });
 
   Object.assign(pack.vi, {
@@ -613,7 +613,7 @@ window.__EXTRA = (function () {
     g8: "Bờ Caribbean mở",
     stat_coasts: "15 bờ biển",
     stat_yachts: "15 yachts",
-    fleet_sub: "Sáu du thuyền riêng, 16 đến 50 mét, có thủy thủ đoàn."
+    fleet_sub: "Mười lăm du thuyền riêng, 32 đến 70 mét, cho 8–12 khách, có thủy thủ đoàn."
   });
 
   Object.assign(pack.tr, {
@@ -647,7 +647,7 @@ window.__EXTRA = (function () {
     g8: "Açık bir Karayip sahili",
     stat_coasts: "15 kıyı",
     stat_yachts: "15 yachts",
-    fleet_sub: "Altı özel yat, 16 ile 50 metre, mürettebat dahil."
+    fleet_sub: "On beş özel yat, 32 ile 70 metre, 8–12 misafir, mürettebat dahil."
   });
 
   Object.assign(pack.nl, {
@@ -681,7 +681,7 @@ window.__EXTRA = (function () {
     g8: "Een open Caraïbische kust",
     stat_coasts: "15 kusten",
     stat_yachts: "15 yachts",
-    fleet_sub: "Zes privéjachten, 16 tot 50 meter, bemanning inbegrepen."
+    fleet_sub: "Vijftien privéjachten, 32 tot 70 meter, voor 8–12 gasten, bemanning inbegrepen."
   });
 
   Object.assign(pack.pl, {
@@ -715,7 +715,7 @@ window.__EXTRA = (function () {
     g8: "Otwarte karaibskie wybrzeże",
     stat_coasts: "15 wybrzeży",
     stat_yachts: "15 yachts",
-    fleet_sub: "Sześć prywatnych jachtów, od 16 do 50 metrów, z załogą."
+    fleet_sub: "Piętnaście prywatnych jachtów, od 32 do 70 metrów, dla 8–12 gości, z załogą."
   });
 
   Object.assign(pack.sv, {
@@ -749,7 +749,7 @@ window.__EXTRA = (function () {
     g8: "En öppen karibisk kust",
     stat_coasts: "15 kuster",
     stat_yachts: "15 yachts",
-    fleet_sub: "Sex privata yachter, 16 till 50 meter, med besättning."
+    fleet_sub: "Femton privata yachter, 32 till 70 meter, för 8–12 gäster, med besättning."
   });
 
   Object.assign(pack.he, {
@@ -783,7 +783,7 @@ window.__EXTRA = (function () {
     g8: "חוף קריבי פתוח",
     stat_coasts: "15 חופים",
     stat_yachts: "15 yachts",
-    fleet_sub: "שש יאכטות פרטיות, 16 עד 50 מטר, עם צוות."
+    fleet_sub: "חמש עשרה יאכטות פרטיות, 32 עד 70 מטר, ל־8–12 אורחים, עם צוות."
   });
 
   Object.assign(pack.hr, {
@@ -817,7 +817,7 @@ window.__EXTRA = (function () {
     g8: "Otvorena karipska obala",
     stat_coasts: "15 obala",
     stat_yachts: "15 yachts",
-    fleet_sub: "Šest privatnih jahti, od 16 do 50 metara, s posadom."
+    fleet_sub: "Petnaest privatnih jahti, od 32 do 70 metara, za 8–12 gostiju, s posadom."
   });
 
   Object.assign(pack.da, pack.sv);
@@ -853,7 +853,7 @@ window.__EXTRA = (function () {
     g8: "Avoin karibialainen ranta",
     stat_coasts: "15 rannikkoa",
     stat_yachts: "15 yachts",
-    fleet_sub: "Kuusi yksityistä jahtia, 16–50 metriä, miehistö mukana."
+    fleet_sub: "Viisitoista yksityistä jahtia, 32–70 metriä, 8–12 vieraalle, miehistö mukana."
   });
   Object.assign(pack.el, {
     region_adriatic: "Αδριατική",
@@ -886,7 +886,7 @@ window.__EXTRA = (function () {
     g8: "Ανοιχτή ακτή της Καραϊβικής",
     stat_coasts: "15 ακτές",
     stat_yachts: "15 yachts",
-    fleet_sub: "Έξι ιδιωτικά γιοτ, 16 έως 50 μέτρα, με πλήρωμα."
+    fleet_sub: "Δεκαπέντε ιδιωτικά γιοτ, 32 έως 70 μέτρα, για 8–12 επισκέπτες, με πλήρωμα."
   });
   Object.assign(pack.cs, {
     region_adriatic: "Jadran",
@@ -919,7 +919,7 @@ window.__EXTRA = (function () {
     g8: "Otevřené karibské pobřeží",
     stat_coasts: "15 pobřeží",
     stat_yachts: "15 yachts",
-    fleet_sub: "Šest soukromých jachet, 16 až 50 metrů, s posádkou."
+    fleet_sub: "Patnáct soukromých jachet, 32 až 70 metrů, pro 8–12 hostů, s posádkou."
   });
   Object.assign(pack.hu, {
     region_adriatic: "Adria",
@@ -952,7 +952,7 @@ window.__EXTRA = (function () {
     g8: "Nyílt karibi part",
     stat_coasts: "15 part",
     stat_yachts: "15 yachts",
-    fleet_sub: "Hat privát jacht, 16-tól 50 méterig, személyzettel."
+    fleet_sub: "Tizenöt privát jacht, 32-től 70 méterig, 8–12 vendégnek, személyzettel."
   });
   Object.assign(pack.ro, {
     region_adriatic: "Adriatica",
@@ -985,7 +985,7 @@ window.__EXTRA = (function () {
     g8: "O coastă caraibiană deschisă",
     stat_coasts: "15 coaste",
     stat_yachts: "15 yachts",
-    fleet_sub: "Șase iahturi private, de la 16 la 50 de metri, cu echipaj."
+    fleet_sub: "Cincisprezece iahturi private, de la 32 la 70 de metri, pentru 8–12 oaspeți, cu echipaj."
   });
   Object.assign(pack.fa, {
     region_adriatic: "آدریاتیک",
@@ -1018,7 +1018,7 @@ window.__EXTRA = (function () {
     g8: "ساحل باز کارائیب",
     stat_coasts: "۱۵ ساحل",
     stat_yachts: "۱۵ قایق",
-    fleet_sub: "شش قایق خصوصی، از ۱۶ تا ۵۰ متر، با خدمه."
+    fleet_sub: "پانزده قایق خصوصی، از ۳۲ تا ۷۰ متر، برای ۸ تا ۱۲ مهمان، با خدمه."
   });
   Object.assign(pack.hi, {
     region_adriatic: "एड्रियाटिक",
@@ -1051,7 +1051,7 @@ window.__EXTRA = (function () {
     g8: "खुला कैरिबियन किनारा",
     stat_coasts: "15 तट",
     stat_yachts: "15 yachts",
-    fleet_sub: "छह निजी याट, 16 से 50 मीटर, चालक दल सहित।"
+    fleet_sub: "पंद्रह निजी याट, 32 से 70 मीटर, 8–12 अतिथियों के लिए, चालक दल सहित।"
   });
   Object.assign(pack.bn, {
     region_adriatic: "অ্যাড্রিয়াটিক",
@@ -1084,7 +1084,7 @@ window.__EXTRA = (function () {
     g8: "খোলা ক্যারিবিয়ান উপকূল",
     stat_coasts: "১৫ উপকূল",
     stat_yachts: "১৫ ইয়ট",
-    fleet_sub: "ছয়টি ব্যক্তিগত ইয়ট, ১৬ থেকে ৫০ মিটার, নাবিকসহ।"
+    fleet_sub: "পনেরোটি ব্যক্তিগত ইয়ট, ৩২ থেকে ৭০ মিটার, ৮–১২ অতিথির জন্য, নাবিকসহ।"
   });
   Object.assign(pack.ur, {
     region_adriatic: "ایڈریاٹک",
@@ -1117,7 +1117,7 @@ window.__EXTRA = (function () {
     g8: "کھلا کیریبین ساحل",
     stat_coasts: "15 ساحل",
     stat_yachts: "15 yachts",
-    fleet_sub: "چھ نجی یاٹ، 16 سے 50 میٹر، عملے سمیت۔"
+    fleet_sub: "پندرہ نجی یاٹ، 32 سے 70 میٹر، 8–12 مہمانوں کے لیے، عملے سمیت۔"
   });
   Object.assign(pack.tl, {
     region_adriatic: "Adriatic",
@@ -1150,7 +1150,7 @@ window.__EXTRA = (function () {
     g8: "Bukas na baybayin ng Caribbean",
     stat_coasts: "15 baybayin",
     stat_yachts: "15 yachts",
-    fleet_sub: "Anim na pribadong yate, 16 hanggang 50 metro, kasama ang tauhan."
+    fleet_sub: "Labinlimang pribadong yate, 32 hanggang 70 metro, para sa 8–12 bisita, kasama ang tauhan."
   });
   Object.assign(pack.uk, {
     region_adriatic: "Адріатика",
@@ -1183,7 +1183,7 @@ window.__EXTRA = (function () {
     g8: "Відкритий карибський берег",
     stat_coasts: "15 берегів",
     stat_yachts: "15 yachts",
-    fleet_sub: "Шість приватних яхт, від 16 до 50 метрів, з екіпажем."
+    fleet_sub: "П'ятнадцять приватних яхт, від 32 до 70 метрів, на 8–12 гостей, з екіпажем."
   });
   Object.assign(pack.bg, {
     region_adriatic: "Адриатика",
@@ -1216,7 +1216,7 @@ window.__EXTRA = (function () {
     g8: "Отворен карибски бряг",
     stat_coasts: "15 брега",
     stat_yachts: "15 yachts",
-    fleet_sub: "Шест частни яхти, от 16 до 50 метра, с екипаж."
+    fleet_sub: "Петнадесет частни яхти, от 32 до 70 метра, за 8–12 гости, с екипаж."
   });
 
   Object.keys(pack).forEach((lang) => {
