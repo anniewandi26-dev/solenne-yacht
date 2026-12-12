@@ -500,6 +500,36 @@ h1, h2, h3 {
 .spec span { color: var(--muted); font-size: 12px; }
 .prose { font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
 
+.coast-hero {
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  max-height: 280px;
+  overflow: hidden;
+  background: #d7cfc2;
+}
+.coast-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pill-row { margin: 10px 0 0; }
+.coast-lede {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.coast-sec { margin: 0 0 18px; }
+.coast-sec h2 {
+  margin: 0 0 6px;
+  font-family: Fraunces, "Noto Sans SC", serif;
+  font-size: 18px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.coast-sec .prose { margin: 0; }
+
 .form { display: grid; gap: 12px; padding: 0 16px 20px; }
 .err {
   color: #8d2d16;

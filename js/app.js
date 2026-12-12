@@ -149,6 +149,10 @@
       const id = decodeURIComponent(parts[1]);
       return { name: "yacht", id: id, key: "yacht:" + id };
     }
+    if ((parts[0] === "place" || parts[0] === "coast") && parts[1]) {
+      const id = decodeURIComponent(parts[1]);
+      return { name: "place", id: id, key: "place:" + id };
+    }
     if (["fleet", "places", "gallery", "book"].includes(parts[0])) return { name: parts[0], key: parts[0] };
     return { name: "home", key: "home" };
   }
@@ -269,14 +273,7 @@
     <section class="block">
       <div class="sec-h"><h2>${te("places_title")}</h2><a href="#/places">${te("see_all")}</a></div>
       <p class="subhead">${te("places_sub")}</p>
-      ${window.DESTS.slice(0, 5).map((d) => `<a class="place" href="#/fleet" data-region="${d.region}">
-        ${imgTag(d.img, t(d.name))}
-        <div>
-          <span class="pill">${te("region_" + d.region)}</span>
-          <h3>${te(d.name)}</h3>
-          <p>${te(d.desc)}</p>
-        </div>
-      </a>`).join("")}
+      ${window.DESTS.slice(0, 5).map(placeCard).join("")}
     </section>
     <section class="block">
       <div class="sec-h"><h2>${te("why_title")}</h2></div>
@@ -300,16 +297,57 @@
       ${footer()}`;
   }
 
+  function placeCard(d) {
+    return `<a class="place" href="#/place/${encodeURIComponent(d.id)}">
+      ${imgTag(d.img, t(d.name))}
+      <div>
+        <span class="pill">${te("region_" + d.region)}</span>
+        <h3>${te(d.name)}</h3>
+        <p>${te(d.desc)}</p>
+      </div>
+    </a>`;
+  }
+
   function placesPage() {
+    // Always list every destination—no region filter on this page.
     return `<header class="page-h"><h1>${te("places_title")}</h1><p>${te("places_sub")}</p></header>
-      ${window.DESTS.map((d) => `<a class="place" href="#/fleet" data-region="${d.region}">
-        ${imgTag(d.img, t(d.name))}
-        <div>
-          <span class="pill">${te("region_" + d.region)}</span>
-          <h3>${te(d.name)}</h3>
-          <p>${te(d.desc)}</p>
-        </div>
-      </a>`).join("")}
+      ${window.DESTS.map(placeCard).join("")}
+      ${footer()}`;
+  }
+
+  function destPrefix(d) {
+    return String(d.name || "").replace(/_n$/, "");
+  }
+
+  function coastSections(d) {
+    const p = destPrefix(d);
+    return [
+      ["coast_scenery", p + "_scenery"],
+      ["coast_harbours", p + "_harbours"],
+      ["coast_sailing", p + "_sailing"],
+      ["coast_season", p + "_season"],
+      ["coast_anchorages", p + "_anchorages"]
+    ].map(([titleKey, bodyKey]) => {
+      const body = t(bodyKey);
+      if (!body || body === bodyKey) return "";
+      return `<section class="coast-sec"><h2>${te(titleKey)}</h2><p class="prose">${esc(body)}</p></section>`;
+    }).join("");
+  }
+
+  function placePage(id) {
+    const d = window.DESTS.find((item) => item.id === id);
+    if (!d) {
+      return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/places">${te("back")}</a></p></header>`;
+    }
+    return `<div class="coast-hero">${imgTag(d.img, t(d.name), "cover")}</div>
+      <div class="detail">
+        <a class="back" href="#/places">${te("back")}</a>
+        <p class="pill-row"><span class="pill">${te("region_" + d.region)}</span></p>
+        <h1>${te(d.name)}</h1>
+        <p class="coast-lede">${te(d.desc)}</p>
+        ${coastSections(d)}
+        <a class="btn coral" href="#/fleet" data-region="${esc(d.region)}">${te("see_yachts_here")}</a>
+      </div>
       ${footer()}`;
   }
 
@@ -406,6 +444,7 @@
   function page(route) {
     if (route.name === "fleet") return fleetPage();
     if (route.name === "places") return placesPage();
+    if (route.name === "place") return placePage(route.id);
     if (route.name === "gallery") return galleryPage();
     if (route.name === "yacht") return yachtPage(route.id);
     if (route.name === "book") return bookPage();
@@ -450,7 +489,7 @@
   }
 
   function tabbar(name) {
-    const current = name === "yacht" ? "fleet" : name;
+    const current = name === "yacht" ? "fleet" : name === "place" ? "places" : name;
     const items = [
       ["home", "nav_home", "#/", ICON.home],
       ["fleet", "nav_fleet", "#/fleet", ICON.fleet],
