@@ -586,8 +586,8 @@ h1, h2, h3 {
   position: absolute;
   top: calc(var(--top-h) + 2px);
   inset-inline-end: 12px;
-  width: min(292px, calc(100% - 24px));
-  max-height: min(48dvh, 420px);
+  width: min(280px, calc(100% - 24px));
+  max-height: min(42dvh, 340px);
   display: flex;
   flex-direction: column;
   background: var(--card);
