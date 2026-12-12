@@ -60,9 +60,9 @@ window.__EXTRA = (function () {
     ad_loading: "Opening",
     book_kicker: "Private charter",
     book_title: "Charter inquiry",
-    book_sub: "Share your week and guest count. A coordinator replies within one business day.",
+    book_sub: "Share your week and guest count. A coordinator replies in 1–3 days (10am–6pm).",
     book_contact_title: "Charter desk",
-    book_contact_body: "Prefer to write us directly? Use the desk email below—your inquiry destination for this brand.",
+    book_contact_body: "Prefer to write us directly? Use the desk email below—we reply in 1–3 days, 10am–6pm.",
     book_contact_reply: "Reply destination:",
     book_sec_you: "Your details",
     book_sec_trip: "Charter week",
@@ -79,8 +79,8 @@ window.__EXTRA = (function () {
     ph_note: "Pace, cuisine, celebrations, or a bay you want to see.",
     send: "Send inquiry",
     sent_title: "Inquiry received",
-    sent_body: "Thank you. Please also email the desk below with your dates so we can confirm the week—we reply within a day.",
-    footer: "Solenne Charter · charter@solenne.com · inquiries replied within a day"
+    sent_body: "Thank you. Please also email the desk below with your dates so we can confirm the week—we reply in 1–3 days.",
+    footer: "Solenne Charter · charter@solenne.com · inquiries replied in 1–3 days · 10am–6pm"
   };
 
   const pack = {
@@ -140,9 +140,9 @@ window.__EXTRA = (function () {
       fleet_sub: "十五艘私人游艇，32 米至 70 米，8 至 12 位客人，船员随船。",
       book_kicker: "私人包船",
       book_title: "包船询价",
-      book_sub: "告诉我们行程周次与人数。协调员会在一个工作日内回复。",
+      book_sub: "告诉我们行程周次与人数。协调员会在 1–3 天内回复（10am–6pm）。",
       book_contact_title: "包船柜台",
-      book_contact_body: "也可直接写信给我们。以下邮箱是本品牌的询价收件地址。",
+      book_contact_body: "也可直接写信给我们。以下邮箱是询价收件地址——通常 1–3 天内回复，营业时间 10am–6pm。",
       book_contact_reply: "回复邮箱：",
       book_sec_you: "联系人",
       book_sec_trip: "行程周次",
@@ -159,8 +159,8 @@ window.__EXTRA = (function () {
       ph_note: "节奏、餐饮、庆祝活动，或想去的海湾。",
       send: "发送询价",
       sent_title: "已收到询价",
-      sent_body: "感谢你的询价。请同时将行程日期发至下方邮箱，包船柜台会确认你的行程周——通常一日内回复。",
-      footer: "Solenne Charter · charter@solenne.com · 询价通常于一日内回复"
+      sent_body: "感谢你的询价。请同时将行程日期发至下方邮箱，包船柜台会确认你的行程周——通常 1–3 天内回复。",
+      footer: "Solenne Charter · charter@solenne.com · 询价通常于 1–3 天内回复 · 10am–6pm"
     },
     "zh-TW": {
       region_adriatic: "亞得里亞海",
@@ -207,9 +207,9 @@ window.__EXTRA = (function () {
       fleet_sub: "十五艘私人遊艇，32 公尺至 70 公尺，8 至 12 位客人，船員隨船。",
       book_kicker: "私人包船",
       book_title: "包船洽詢",
-      book_sub: "告訴我們行程週次與人數。協調員會在一個工作日內回覆。",
+      book_sub: "告訴我們行程週次與人數。協調員會在 1–3 天內回覆（10am–6pm）。",
       book_contact_title: "包船櫃檯",
-      book_contact_body: "也可直接寫信給我們。以下信箱是本品牌的洽詢收件地址。",
+      book_contact_body: "也可直接寫信給我們。以下信箱是洽詢收件地址——通常 1–3 天內回覆，營業時間 10am–6pm。",
       book_contact_reply: "回覆信箱：",
       book_sec_you: "聯絡人",
       book_sec_trip: "行程週次",
@@ -226,8 +226,8 @@ window.__EXTRA = (function () {
       ph_note: "節奏、餐飲、慶祝活動，或想去的海灣。",
       send: "送出洽詢",
       sent_title: "已收到洽詢",
-      sent_body: "感謝你的洽詢。請同時將行程日期寄至下方信箱，包船櫃檯會確認你的行程週——通常一日內回覆。",
-      footer: "Solenne Charter · charter@solenne.com · 洽詢通常於一日內回覆"
+      sent_body: "感謝你的洽詢。請同時將行程日期寄至下方信箱，包船櫃檯會確認你的行程週——通常 1–3 天內回覆。",
+      footer: "Solenne Charter · charter@solenne.com · 洽詢通常於 1–3 天內回覆 · 10am–6pm"
     },
     ja: {
       region_adriatic: "アドリア海",
@@ -571,9 +571,9 @@ window.__EXTRA = (function () {
       fleet_sub: "Lima belas yat persendirian, 32 hingga 70 meter, untuk 8 hingga 12 tetamu, anak kapal disertakan.",
       book_kicker: "Carter peribadi",
       book_title: "Pertanyaan carter",
-      book_sub: "Kongsi minggu dan bilangan tetamu. Penyelaras membalas dalam satu hari bekerja.",
+      book_sub: "Kongsi minggu dan bilangan tetamu. Penyelaras membalas dalam 1–3 hari (10am–6pm).",
       book_contact_title: "Meja carter",
-      book_contact_body: "Lebih suka tulis terus? Gunakan e-mel meja di bawah—destinasi pertanyaan untuk jenama ini.",
+      book_contact_body: "Lebih suka tulis terus? Gunakan e-mel meja di bawah—kami membalas dalam 1–3 hari, 10am–6pm.",
       book_contact_reply: "Destinasi balasan:",
       book_sec_you: "Butiran anda",
       book_sec_trip: "Minggu carter",
@@ -590,8 +590,8 @@ window.__EXTRA = (function () {
       ph_note: "Rentak, masakan, perayaan, atau teluk yang ingin dilihat.",
       send: "Hantar pertanyaan",
       sent_title: "Pertanyaan diterima",
-      sent_body: "Terima kasih. Sila juga e-mel meja di bawah dengan tarikh anda supaya kami dapat mengesahkan minggu itu—kami membalas dalam sehari.",
-      footer: "Solenne Charter · charter@solenne.com · pertanyaan dibalas dalam sehari"
+      sent_body: "Terima kasih. Sila juga e-mel meja di bawah dengan tarikh anda supaya kami dapat mengesahkan minggu itu—kami membalas dalam 1–3 hari.",
+      footer: "Solenne Charter · charter@solenne.com · pertanyaan dibalas dalam 1–3 hari · 10am–6pm"
     }
   };
 

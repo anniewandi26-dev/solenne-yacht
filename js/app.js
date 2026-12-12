@@ -219,7 +219,6 @@
     return `<footer class="foot">
       <p class="foot-mail"><a href="mailto:${CHARTER_EMAIL}">${CHARTER_EMAIL}</a></p>
       <p>${te("footer")}</p>
-      <p>${te("photo_by")}</p>
     </footer>`;
   }
 
