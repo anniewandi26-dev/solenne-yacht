@@ -3,6 +3,8 @@
   --ad-muted: rgba(246, 241, 232, 0.78);
   --ad-sea: #0c2c30;
   --ad-accent: #d8c4a2;
+  /* Mobile-first promo column — size only, no phone chrome */
+  --ad-phone: 430px;
   color-scheme: dark;
   font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
 }
@@ -11,21 +13,45 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  background: #0a1f24;
+  background: #050d0f;
   color: var(--ad-ink);
   -webkit-text-size-adjust: 100%;
 }
 [hidden] { display: none !important; }
 
-/* Full-bleed promo stage — edge-to-edge, no phone chrome */
+/* Mobile-first stage: portrait column, full-bleed on phone, no bezel */
 .ad-stage {
   position: relative;
-  width: 100%;
+  width: min(var(--ad-phone), 100%);
+  margin: 0 auto;
   min-height: 100dvh;
   height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background: #0a1f24;
+}
+
+@media (max-width: 480px) {
+  html, body {
+    background: #0a1f24;
+  }
+  .ad-stage {
+    width: 100%;
+  }
+}
+
+@media (min-width: 481px) {
+  body {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+  }
+  .ad-stage {
+    /* Tall phone-sized panel, sharp edges — not a fake device frame */
+    width: var(--ad-phone);
+    height: 100dvh;
+    min-height: 100dvh;
+  }
 }
 
 .ad-media {
@@ -43,8 +69,8 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Keep yacht hull in the open mid band between copy and Enter */
-  object-position: center 38%;
+  /* Portrait crop: keep yacht hull in the open mid band between copy and Enter */
+  object-position: 52% 38%;
 }
 
 .ad-video {
@@ -113,7 +139,8 @@ html[dir="rtl"] .ad-copy {
 .ad-brand {
   margin: 0 0 10px;
   font-family: Fraunces, "Times New Roman", serif;
-  font-size: clamp(2.35rem, 11vw, 3.4rem);
+  /* Cap for phone-sized column (not stretched desktop type) */
+  font-size: clamp(2.2rem, 11vw, 2.85rem);
   font-weight: 640;
   letter-spacing: 0.08em;
   line-height: 0.95;
@@ -135,7 +162,7 @@ html[dir="rtl"] .ad-copy {
   margin: 0 0 10px;
   max-width: 14ch;
   font-family: Fraunces, "Times New Roman", serif;
-  font-size: clamp(1.35rem, 5.2vw, 1.85rem);
+  font-size: clamp(1.3rem, 5.2vw, 1.65rem);
   font-weight: 560;
   line-height: 1.18;
   letter-spacing: -0.01em;
@@ -197,7 +224,7 @@ html[dir="rtl"] .ad-copy {
 }
 
 .ad-progress {
-  width: min(220px, 68vw);
+  width: min(220px, 72%);
 }
 .ad-bar {
   height: 3px;
