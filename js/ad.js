@@ -205,7 +205,7 @@
   }
 
   function goMain() {
-    const dest = "index.html#/fleet";
+    const dest = "index.html#/";
     window.location.href = dest;
   }
 
