@@ -53,6 +53,11 @@ html, body {
   z-index: 0;
   animation: adDrift 28s ease-in-out infinite alternate;
   transform-origin: 55% 45%;
+  transition: opacity 0.8s ease;
+}
+.ad-poster.is-hidden {
+  opacity: 0;
+  animation: none;
 }
 
 .ad-waves {

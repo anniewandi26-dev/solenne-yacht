@@ -98,19 +98,28 @@
 
   function setupVideo() {
     const video = document.getElementById("seaVideo");
+    const poster = document.getElementById("seaPoster");
     if (!video) return;
-    const markReady = () => video.classList.add("is-ready");
+    const markReady = () => {
+      video.classList.add("is-ready");
+      if (poster) poster.classList.add("is-hidden");
+    };
+    video.addEventListener("playing", markReady, { once: true });
     video.addEventListener("loadeddata", markReady, { once: true });
     video.addEventListener("canplay", markReady, { once: true });
     video.addEventListener("error", () => {
-      video.removeAttribute("src");
-      video.load();
+      video.classList.remove("is-ready");
+      if (poster) poster.classList.remove("is-hidden");
     });
+    video.muted = true;
+    video.setAttribute("muted", "");
+    video.playsInline = true;
     const tryPlay = () => {
       const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
     tryPlay();
+    document.addEventListener("pointerdown", tryPlay, { once: true });
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) tryPlay();
     });
@@ -205,6 +214,7 @@
     state.loading = true;
     const btn = document.getElementById("enterBtn");
     const wrap = document.getElementById("progressWrap");
+    const bar = document.getElementById("progressBar");
     const fill = document.getElementById("progressFill");
     const pct = document.getElementById("progressPct");
     if (btn) btn.hidden = true;
@@ -220,10 +230,12 @@
       const n = Math.min(100, Math.round(eased * 100));
       if (fill) fill.style.width = n + "%";
       if (pct) pct.textContent = n + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(n));
       if (p < 1) requestAnimationFrame(tick);
       else {
         if (fill) fill.style.width = "100%";
         if (pct) pct.textContent = "100%";
+        if (bar) bar.setAttribute("aria-valuenow", "100");
         setTimeout(goMain, 180);
       }
     }
