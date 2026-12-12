@@ -60,6 +60,12 @@
   }
   function te(key, vars) { return esc(t(key, vars)); }
 
+  // Keep stats bar numbers tied to live data so i18n hardcodes cannot drift.
+  function statText(key, count) {
+    const raw = t(key);
+    return esc(String(raw).replace(/[0-9\u0660-\u0669\u06F0-\u06F9\u09E6-\u09EF]+/, String(count)));
+  }
+
   function money(n) {
     try {
       return new Intl.NumberFormat(LOCALE[state.lang] || "en-GB", {
@@ -265,8 +271,8 @@
     </section>
     <section class="block">
       <div class="stats">
-        <div><strong>${te("stat_yachts")}</strong></div>
-        <div><strong>${te("stat_coasts")}</strong></div>
+        <div><strong>${statText("stat_yachts", window.YACHTS.length)}</strong></div>
+        <div><strong>${statText("stat_coasts", window.DESTS.length)}</strong></div>
         <div><strong>${te("stat_crew")}</strong></div>
       </div>
     </section>
