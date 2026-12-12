@@ -173,7 +173,7 @@ html[dir="rtl"] .ad-copy {
 .ad-actions {
   display: grid;
   gap: 12px;
-  justify-items: start;
+  justify-items: center;
   margin-top: auto;
   min-height: 0;
   animation: adRise 1.3s ease 0.28s both;
