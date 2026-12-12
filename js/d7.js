@@ -80,7 +80,7 @@ window.__EXTRA = (function () {
     send: "Send inquiry",
     sent_title: "Inquiry received",
     sent_body: "Thank you. Please also email the desk below with your dates so we can confirm the week—we reply in 1–3 days.",
-    footer: "Solenne Charter · charter@solenne.com · inquiries replied in 1–3 days · 10am–6pm"
+    footer: "VelaMarine Charter · charter@velamarine.com · inquiries replied in 1–3 days · 10am–6pm"
   };
 
   const pack = {
@@ -160,7 +160,7 @@ window.__EXTRA = (function () {
       send: "发送询价",
       sent_title: "已收到询价",
       sent_body: "感谢你的询价。请同时将行程日期发至下方邮箱，包船柜台会确认你的行程周——通常 1–3 天内回复。",
-      footer: "Solenne Charter · charter@solenne.com · 询价通常于 1–3 天内回复 · 10am–6pm"
+      footer: "VelaMarine Charter · charter@velamarine.com · 询价通常于 1–3 天内回复 · 10am–6pm"
     },
     "zh-TW": {
       region_adriatic: "亞得里亞海",
@@ -227,7 +227,7 @@ window.__EXTRA = (function () {
       send: "送出洽詢",
       sent_title: "已收到洽詢",
       sent_body: "感謝你的洽詢。請同時將行程日期寄至下方信箱，包船櫃檯會確認你的行程週——通常 1–3 天內回覆。",
-      footer: "Solenne Charter · charter@solenne.com · 洽詢通常於 1–3 天內回覆 · 10am–6pm"
+      footer: "VelaMarine Charter · charter@velamarine.com · 洽詢通常於 1–3 天內回覆 · 10am–6pm"
     },
     ja: {
       region_adriatic: "アドリア海",
@@ -591,7 +591,7 @@ window.__EXTRA = (function () {
       send: "Hantar pertanyaan",
       sent_title: "Pertanyaan diterima",
       sent_body: "Terima kasih. Sila juga e-mel meja di bawah dengan tarikh anda supaya kami dapat mengesahkan minggu itu—kami membalas dalam 1–3 hari.",
-      footer: "Solenne Charter · charter@solenne.com · pertanyaan dibalas dalam 1–3 hari · 10am–6pm"
+      footer: "VelaMarine Charter · charter@velamarine.com · pertanyaan dibalas dalam 1–3 hari · 10am–6pm"
     }
   };
 

@@ -245,7 +245,7 @@
   async function boot() {
     if (!window.I18N || !window.I18N.en) return;
 
-    const pref = localStorage.getItem("solenne-lang");
+    const pref = localStorage.getItem("velamarine-lang");
     if (pref && pref !== "auto" && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
@@ -253,7 +253,7 @@
     } else {
       state.mode = "auto";
       let cached = null;
-      try { cached = JSON.parse(sessionStorage.getItem("solenne-geo") || "null"); } catch (e) { cached = null; }
+      try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
       if (cached && cached.code) {
         applyGeo(cached);
         applyCopy();
@@ -265,13 +265,13 @@
           new Promise((resolve) => setTimeout(() => resolve(null), 3200))
         ]);
         if (state.mode === "auto" && geo) {
-          sessionStorage.setItem("solenne-geo", JSON.stringify(geo));
+          sessionStorage.setItem("velamarine-geo", JSON.stringify(geo));
           applyGeo(geo);
           applyCopy();
         } else if (state.mode === "auto") {
           detectCountry().then((late) => {
             if (late && state.mode === "auto") {
-              sessionStorage.setItem("solenne-geo", JSON.stringify(late));
+              sessionStorage.setItem("velamarine-geo", JSON.stringify(late));
               applyGeo(late);
               applyCopy();
             }

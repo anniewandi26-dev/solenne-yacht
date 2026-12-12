@@ -34,7 +34,7 @@
     return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
   }
   const ICON = {
-    mark: svg('<circle cx="12" cy="12" r="8.2"/><path d="M4.6 14.6c2.3-2.3 4.4-2 7.4-.5 3.1 1.5 5.3 1.4 7.4-.9"/>'),
+    mark: svg('<circle cx="12" cy="12" r="8.2"/><path d="M10 6.8v10.4"/><path d="M10 6.8c3.9 1.7 6.4 4.4 6.7 7.6H10"/>'),
     home: svg('<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-5.2v-6.2H10.2V21H5a1 1 0 0 1-1-1z"/>'),
     fleet: svg('<path d="M4 15.5 12 12l8 3.5"/><path d="M5 16.2 12 20l7-3.8"/><path d="M12 12V4.5"/><path d="M12 4.5 16.5 8"/>'),
     pin: svg('<path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="1.7"/>'),
@@ -213,7 +213,7 @@
     </a>`;
   }
 
-  const CHARTER_EMAIL = "charter@solenne.com";
+  const CHARTER_EMAIL = "charter@velamarine.com";
 
   function footer() {
     return `<footer class="foot">
@@ -518,7 +518,7 @@
   function topbar(dark) {
     const meta = langMeta();
     return `<header class="top ${dark ? "on-dark" : "on-light"}">
-      <a class="brand" href="#/">${ICON.mark}<span>SOLENNE</span></a>
+      <a class="brand" href="#/">${ICON.mark}<span>VelaMarine</span></a>
       <button class="langbtn" type="button" data-act="lang">
         <b>${esc(meta.native)}</b>
       </button>
@@ -543,7 +543,7 @@
   function applyDir() {
     document.documentElement.lang = state.lang === "zh-TW" ? "zh-Hant" : state.lang;
     document.documentElement.dir = RTL.has(state.lang) ? "rtl" : "ltr";
-    document.title = "SOLENNE · " + t("tagline");
+    document.title = "VelaMarine · " + t("tagline");
     const theme = document.querySelector('meta[name="theme-color"]');
     if (theme) theme.setAttribute("content", parseRoute().name === "home" ? "#10211e" : "#f3eee4");
   }
@@ -626,7 +626,7 @@
     state.lang = lang;
     state.sheet = null;
     state.langQuery = "";
-    localStorage.setItem("solenne-lang", lang);
+    localStorage.setItem("velamarine-lang", lang);
     render();
   }
 
@@ -634,9 +634,9 @@
     state.mode = "auto";
     state.sheet = null;
     state.langQuery = "";
-    localStorage.setItem("solenne-lang", "auto");
+    localStorage.setItem("velamarine-lang", "auto");
     let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem("solenne-geo") || "null"); } catch (e) { cached = null; }
+    try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
     if (cached && cached.code) applyGeo(cached);
     else state.lang = fromNavigator();
     render();
@@ -740,7 +740,7 @@
       if (bootEl) bootEl.insertAdjacentHTML("beforeend", "<p>Translations did not load.</p>");
       return;
     }
-    const pref = localStorage.getItem("solenne-lang");
+    const pref = localStorage.getItem("velamarine-lang");
     if (pref && pref !== "auto" && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
@@ -749,7 +749,7 @@
     }
     state.mode = "auto";
     let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem("solenne-geo") || "null"); } catch (e) { cached = null; }
+    try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
     if (cached && cached.code) {
       applyGeo(cached);
       render();
@@ -761,14 +761,14 @@
     ]);
     if (state.mode !== "auto") return;
     if (geo) {
-      sessionStorage.setItem("solenne-geo", JSON.stringify(geo));
+      sessionStorage.setItem("velamarine-geo", JSON.stringify(geo));
       applyGeo(geo);
     } else {
       state.geoStatus = "fail";
       state.lang = fromNavigator();
       detectCountry().then((late) => {
         if (late && state.mode === "auto" && state.geoStatus === "fail") {
-          sessionStorage.setItem("solenne-geo", JSON.stringify(late));
+          sessionStorage.setItem("velamarine-geo", JSON.stringify(late));
           applyGeo(late);
           render();
         }
