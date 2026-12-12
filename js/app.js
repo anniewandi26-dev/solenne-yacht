@@ -468,13 +468,18 @@
   }
 
   function langSheet() {
-    return `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
-      <div class="sheet-h">
-        <h2 id="langTitle">${te("lang_title")}</h2>
-        <button class="iconbtn" type="button" data-act="close-sheet" aria-label="${te("close")}">×</button>
+    return `<div class="lang-layer">
+      <button class="lang-scrim" type="button" data-act="close-sheet" aria-label="${te("close")}"></button>
+      <div class="lang-pop" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+        <div class="sheet-h">
+          <h2 id="langTitle">${te("lang_title")}</h2>
+          <button class="iconbtn" type="button" data-act="close-sheet" aria-label="${te("close")}">×</button>
+        </div>
+        <p class="langstatus">${langStatus()}</p>
+        <input id="langq" type="search" placeholder="${te("lang_search")}" value="${esc(state.langQuery)}" autocomplete="off">
+        <button type="button" class="auto-btn${state.mode === "auto" ? " on" : ""}" data-act="auto">${te("lang_auto")}</button>
+        <div class="langlist" id="langList">${langItems()}</div>
       </div>
-      <input id="langq" type="search" placeholder="${te("lang_search")}" value="${esc(state.langQuery)}" autocomplete="off">
-      <div class="langlist" id="langList">${langItems()}</div>
     </div>`;
   }
 

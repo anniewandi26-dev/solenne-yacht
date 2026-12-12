@@ -57,7 +57,7 @@ a { color: inherit; }
   padding: 16px;
 }
 
-.top, .tab, .sheet {
+.top, .tab, .lang-layer {
   position: fixed;
   z-index: 30;
   width: min(480px, 100%);
@@ -305,7 +305,7 @@ h1, h2, h3 {
   color: var(--muted);
   min-width: 0;
 }
-.finder select, .field input, .field select, .field textarea, .filters select, #langq {
+.finder select, .field input, .field select, .field textarea, .filters select {
   width: 100%;
   font-size: 16px;
   border-radius: 10px;
@@ -566,51 +566,144 @@ h1, h2, h3 {
 .foot { padding: 22px 16px 8px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .foot p { margin: 0 0 6px; }
 
-.sheet {
+.lang-layer {
   top: 0;
   bottom: 0;
   z-index: 40;
-  background: var(--paper);
+  pointer-events: none;
+}
+.lang-scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: rgba(20, 63, 59, 0.28);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.lang-pop {
+  position: absolute;
+  top: calc(var(--top-h) + 2px);
+  inset-inline-end: 12px;
+  width: min(292px, calc(100% - 24px));
+  max-height: min(48dvh, 420px);
   display: flex;
   flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 18px 42px rgba(26, 36, 32, 0.16);
+  overflow: hidden;
+  pointer-events: auto;
 }
 .sheet-h {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: calc(10px + env(safe-area-inset-top)) 8px 8px 16px;
+  gap: 8px;
+  padding: 10px 6px 4px 14px;
+  flex-shrink: 0;
 }
-.sheet-h h2 { margin: 0; font-size: 26px; }
+.sheet-h h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", serif;
+}
 .iconbtn {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border: 0;
   background: transparent;
-  font-size: 28px;
+  font-size: 22px;
   line-height: 1;
   cursor: pointer;
-  color: var(--ink);
+  color: var(--muted);
+  flex-shrink: 0;
 }
-.langstatus { margin: 0 16px 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
-#langq { margin: 0 16px 8px; width: calc(100% - 32px); }
-.auto-btn, .langlist button {
-  width: calc(100% - 20px);
-  margin-inline: 10px;
+.iconbtn:hover { color: var(--ink); }
+.langstatus {
+  margin: 0 14px 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+#langq {
+  margin: 0 12px 8px;
+  width: calc(100% - 24px);
+  font-size: 14px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  flex-shrink: 0;
+}
+#langq:focus,
+#langq:focus-visible {
+  border-color: rgba(20, 63, 59, 0.45);
+  outline: 2px solid rgba(20, 63, 59, 0.18);
+  outline-offset: 0;
+  box-shadow: none;
+}
+.auto-btn {
+  width: calc(100% - 24px);
+  margin: 0 12px 6px;
+  text-align: start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-height: 34px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 7px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.auto-btn.on {
+  color: var(--sea);
+  border-color: rgba(20, 63, 59, 0.28);
+  background: rgba(20, 63, 59, 0.06);
+}
+.langlist button {
+  width: 100%;
+  margin: 0;
   text-align: start;
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line);
-  min-height: 48px;
-  font-size: 16px;
-  padding: 10px 8px;
+  min-height: 36px;
+  font-size: 14px;
+  padding: 8px 14px;
   cursor: pointer;
+  color: var(--ink);
 }
-.auto-btn.on, .langlist button.on { color: var(--sea); font-weight: 750; }
-.langlist { overflow: auto; flex: 1; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.langlist button:last-child { border-bottom: 0; }
+.langlist button.on {
+  color: var(--sea);
+  font-weight: 650;
+  background: rgba(20, 63, 59, 0.06);
+}
+.langlist {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
 
 body.lock { overflow: hidden; }
 
-:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+#langq:focus-visible { outline: 2px solid rgba(20, 63, 59, 0.18); }
 @media (hover: hover) {
   .ycard:hover, .place:hover { transform: translateY(-2px); }
   .ycard, .place { transition: transform 0.18s ease; }
