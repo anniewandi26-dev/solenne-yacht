@@ -3,6 +3,7 @@
   --ad-muted: rgba(246, 241, 232, 0.78);
   --ad-sea: #0c2c30;
   --ad-accent: #d8c4a2;
+  --ad-phone: 430px;
   color-scheme: dark;
   font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
 }
@@ -11,17 +12,37 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  background: #071416;
+  background: #050d0f;
   color: var(--ad-ink);
   -webkit-text-size-adjust: 100%;
 }
 [hidden] { display: none !important; }
 
+/* Phone-first stage: never stretch to desktop widescreen */
 .ad-stage {
   position: relative;
+  width: min(var(--ad-phone), 100%);
+  margin: 0 auto;
   min-height: 100dvh;
+  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
+  background: #0a1f24;
+}
+
+@media (min-width: 520px) {
+  body {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 16px 0;
+  }
+  .ad-stage {
+    min-height: min(920px, calc(100dvh - 32px));
+    height: min(920px, calc(100dvh - 32px));
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .ad-media {
@@ -39,7 +60,8 @@ html, body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  /* Keep yacht hull in the open mid band between copy and Enter */
+  object-position: center 38%;
 }
 
 .ad-video {
@@ -52,7 +74,7 @@ html, body {
 .ad-poster {
   z-index: 0;
   animation: adDrift 28s ease-in-out infinite alternate;
-  transform-origin: 55% 45%;
+  transform-origin: 50% 42%;
   transition: opacity 0.8s ease;
 }
 .ad-poster.is-hidden {
@@ -67,7 +89,7 @@ html, body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.45;
   mix-blend-mode: soft-light;
 }
 
@@ -76,8 +98,8 @@ html, body {
   inset: 0;
   z-index: 3;
   background:
-    linear-gradient(180deg, rgba(4, 16, 18, 0.55) 0%, rgba(4, 16, 18, 0.18) 38%, rgba(4, 16, 18, 0.28) 62%, rgba(4, 16, 18, 0.72) 100%),
-    radial-gradient(ellipse 80% 55% at 70% 40%, rgba(20, 90, 100, 0.18), transparent 70%);
+    linear-gradient(180deg, rgba(4, 16, 18, 0.62) 0%, rgba(4, 16, 18, 0.12) 26%, rgba(4, 16, 18, 0.08) 48%, rgba(4, 16, 18, 0.22) 68%, rgba(4, 16, 18, 0.78) 100%),
+    radial-gradient(ellipse 90% 50% at 50% 42%, rgba(20, 90, 100, 0.12), transparent 70%);
   pointer-events: none;
 }
 
@@ -85,30 +107,31 @@ html, body {
   position: absolute;
   inset: 0;
   z-index: 4;
-  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.4);
   pointer-events: none;
+  border-radius: inherit;
 }
 
 .ad-copy {
   position: relative;
   z-index: 5;
-  min-height: 100dvh;
+  min-height: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: calc(28px + env(safe-area-inset-top)) 24px calc(36px + env(safe-area-inset-bottom));
-  max-width: 720px;
-  width: min(100%, 720px);
+  justify-content: flex-start;
+  padding: calc(22px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  width: 100%;
 }
 
 html[dir="rtl"] .ad-copy {
-  margin-inline-start: auto;
+  text-align: right;
 }
 
 .ad-brand {
-  margin: 0 0 18px;
+  margin: 0 0 10px;
   font-family: Fraunces, "Times New Roman", serif;
-  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  font-size: clamp(2.35rem, 11vw, 3.4rem);
   font-weight: 640;
   letter-spacing: 0.08em;
   line-height: 0.95;
@@ -117,8 +140,8 @@ html[dir="rtl"] .ad-copy {
 }
 
 .ad-kicker {
-  margin: 0 0 10px;
-  font-size: 0.78rem;
+  margin: 0 0 8px;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -127,10 +150,10 @@ html[dir="rtl"] .ad-copy {
 }
 
 .ad-title {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   max-width: 14ch;
   font-family: Fraunces, "Times New Roman", serif;
-  font-size: clamp(1.55rem, 4.8vw, 2.35rem);
+  font-size: clamp(1.35rem, 5.2vw, 1.85rem);
   font-weight: 560;
   line-height: 1.18;
   letter-spacing: -0.01em;
@@ -139,49 +162,55 @@ html[dir="rtl"] .ad-copy {
 }
 
 .ad-sub {
-  margin: 0 0 28px;
-  max-width: 34ch;
-  font-size: 1rem;
-  line-height: 1.55;
+  margin: 0;
+  max-width: 30ch;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--ad-muted);
   animation: adRise 1.25s ease 0.2s both;
 }
 
 .ad-actions {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   justify-items: start;
-  min-height: 74px;
+  margin-top: auto;
+  min-height: 0;
   animation: adRise 1.3s ease 0.28s both;
 }
 
+/* Small circular Enter — kept compact on phone */
 .ad-enter {
   appearance: none;
-  border: 1px solid rgba(246, 241, 232, 0.42);
-  background: rgba(246, 241, 232, 0.1);
+  width: 4.35rem;
+  height: 4.35rem;
+  padding: 0;
+  border: 1px solid rgba(246, 241, 232, 0.55);
+  border-radius: 50%;
+  background: rgba(246, 241, 232, 0.08);
   color: var(--ad-ink);
-  padding: 0.55rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   cursor: pointer;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  display: inline-grid;
+  place-items: center;
   transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 .ad-enter:hover {
-  background: rgba(246, 241, 232, 0.18);
-  border-color: rgba(246, 241, 232, 0.7);
+  background: rgba(246, 241, 232, 0.16);
+  border-color: rgba(246, 241, 232, 0.8);
 }
-.ad-enter:active { transform: scale(0.98); }
+.ad-enter:active { transform: scale(0.97); }
 .ad-enter:focus-visible {
   outline: 2px solid var(--ad-accent);
   outline-offset: 3px;
 }
 
 .ad-progress {
-  width: min(240px, 72vw);
+  width: min(220px, 68vw);
 }
 .ad-bar {
   height: 3px;
@@ -217,21 +246,13 @@ html[dir="rtl"] .ad-copy {
 }
 
 @keyframes adRise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes adDrift {
-  from { transform: scale(1.04) translate3d(-1.2%, 0.6%, 0); }
-  to { transform: scale(1.1) translate3d(1.4%, -0.8%, 0); }
-}
-
-@media (min-width: 900px) {
-  .ad-copy {
-    justify-content: center;
-    padding-inline: 56px;
-  }
-  .ad-brand { margin-bottom: 22px; }
+  from { transform: scale(1.05) translate3d(-0.8%, 0.4%, 0); }
+  to { transform: scale(1.1) translate3d(1%, -0.6%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

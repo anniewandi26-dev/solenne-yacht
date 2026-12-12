@@ -1,150 +1,24 @@
 (function () {
-  // Distinct luxury private motor yacht exteriors (varied profiles / settings).
-  const COVERS = [
-    "images/fleet/yacht-01.jpg",
-    "images/fleet/yacht-02.jpg",
-    "images/fleet/yacht-03.jpg",
-    "images/fleet/yacht-04.jpg",
-    "images/fleet/yacht-05.jpg",
-    "images/fleet/yacht-06.jpg",
-    "images/fleet/yacht-07.jpg",
-    "images/fleet/yacht-08.jpg",
-    "images/fleet/yacht-09.jpg",
-    "images/fleet/yacht-10.jpg",
-    "images/fleet/yacht-11.jpg",
-    "images/fleet/yacht-12.jpg",
-    "images/fleet/yacht-13.jpg",
-    "images/fleet/yacht-14.jpg",
-    "images/fleet/yacht-15.jpg"
+  // Each yacht gallery is exclusive to images/fleet/{id}/ — no shared FACILITIES pool.
+  window.YACHTS = [
+    { id:"amberline", name:"Amberline", model:"Flybridge 35", m:35, guests:12, cabins:6, crew:7, price:75000, day:10700, region:"med", desc:"y1", img:"images/fleet/amberline/00-cover.jpg", imgs:["images/fleet/amberline/00-cover.jpg", "images/fleet/amberline/01-bow.jpg", "images/fleet/amberline/02-mid.jpg", "images/fleet/amberline/03-stern.jpg", "images/fleet/amberline/04-waterline.jpg", "images/fleet/amberline/05-profile.jpg", "images/fleet/amberline/10-gear-00.jpg", "images/fleet/amberline/10-gear-01.jpg", "images/fleet/amberline/20-cabin.jpg", "images/fleet/amberline/21-deck.jpg", "images/fleet/amberline/22-salon.jpg", "images/fleet/amberline/23-helm.jpg", "images/fleet/amberline/24-twin.jpg", "images/fleet/amberline/25-dining.jpg", "images/fleet/amberline/30-detail-00.jpg", "images/fleet/amberline/30-detail-01.jpg", "images/fleet/amberline/30-detail-02.jpg", "images/fleet/amberline/30-detail-03.jpg", "images/fleet/amberline/30-detail-04.jpg", "images/fleet/amberline/30-detail-05.jpg"] },
+    { id:"northglass", name:"Northglass", model:"Motor 42", m:42, guests:12, cabins:6, crew:8, price:110000, day:15700, region:"indian", desc:"y2", img:"images/fleet/northglass/00-cover.jpg", imgs:["images/fleet/northglass/00-cover.jpg", "images/fleet/northglass/01-bow.jpg", "images/fleet/northglass/02-mid.jpg", "images/fleet/northglass/03-stern.jpg", "images/fleet/northglass/04-waterline.jpg", "images/fleet/northglass/05-profile.jpg", "images/fleet/northglass/10-gear-00.jpg", "images/fleet/northglass/10-gear-01.jpg", "images/fleet/northglass/10-gear-02.jpg", "images/fleet/northglass/10-gear-03.jpg", "images/fleet/northglass/20-aft.jpg", "images/fleet/northglass/21-cabin.jpg", "images/fleet/northglass/22-salon.jpg", "images/fleet/northglass/23-helm.jpg", "images/fleet/northglass/30-detail-00.jpg", "images/fleet/northglass/30-detail-01.jpg", "images/fleet/northglass/30-detail-02.jpg", "images/fleet/northglass/30-detail-03.jpg", "images/fleet/northglass/30-detail-04.jpg", "images/fleet/northglass/30-detail-05.jpg", "images/fleet/northglass/30-detail-06.jpg"] },
+    { id:"paper-kite", name:"Paper Kite", model:"Tri-Deck 48", m:48, guests:14, cabins:7, crew:10, price:145000, day:20700, region:"caribbean", desc:"y3", img:"images/fleet/paper-kite/00-cover.jpg", imgs:["images/fleet/paper-kite/00-cover.jpg", "images/fleet/paper-kite/01-bow.jpg", "images/fleet/paper-kite/02-mid.jpg", "images/fleet/paper-kite/03-stern.jpg", "images/fleet/paper-kite/04-waterline.jpg", "images/fleet/paper-kite/05-profile.jpg", "images/fleet/paper-kite/10-gear-00.jpg", "images/fleet/paper-kite/10-gear-01.jpg", "images/fleet/paper-kite/10-gear-02.jpg", "images/fleet/paper-kite/10-gear-03.jpg", "images/fleet/paper-kite/20-cabin.jpg", "images/fleet/paper-kite/21-deck.jpg", "images/fleet/paper-kite/22-salon.jpg", "images/fleet/paper-kite/30-detail-00.jpg", "images/fleet/paper-kite/30-detail-01.jpg", "images/fleet/paper-kite/30-detail-02.jpg", "images/fleet/paper-kite/30-detail-03.jpg", "images/fleet/paper-kite/30-detail-04.jpg", "images/fleet/paper-kite/30-detail-05.jpg", "images/fleet/paper-kite/30-detail-06.jpg", "images/fleet/paper-kite/30-detail-07.jpg", "images/fleet/paper-kite/30-detail-08.jpg"] },
+    { id:"coral-circlet", name:"Coral Circlet", model:"Flagship 55", m:55, guests:16, cabins:8, crew:12, price:185000, day:26400, region:"caribbean", desc:"y4", img:"images/fleet/coral-circlet/00-cover.jpg", imgs:["images/fleet/coral-circlet/00-cover.jpg", "images/fleet/coral-circlet/01-bow.jpg", "images/fleet/coral-circlet/02-mid.jpg", "images/fleet/coral-circlet/03-stern.jpg", "images/fleet/coral-circlet/04-waterline.jpg", "images/fleet/coral-circlet/05-profile.jpg", "images/fleet/coral-circlet/10-gear-00.jpg", "images/fleet/coral-circlet/10-gear-01.jpg", "images/fleet/coral-circlet/10-gear-02.jpg", "images/fleet/coral-circlet/10-gear-03.jpg", "images/fleet/coral-circlet/20-aft.jpg", "images/fleet/coral-circlet/21-cabin.jpg", "images/fleet/coral-circlet/22-salon.jpg", "images/fleet/coral-circlet/30-detail-00.jpg", "images/fleet/coral-circlet/30-detail-01.jpg", "images/fleet/coral-circlet/30-detail-02.jpg", "images/fleet/coral-circlet/30-detail-03.jpg", "images/fleet/coral-circlet/30-detail-04.jpg", "images/fleet/coral-circlet/30-detail-05.jpg", "images/fleet/coral-circlet/30-detail-06.jpg", "images/fleet/coral-circlet/30-detail-07.jpg", "images/fleet/coral-circlet/30-detail-08.jpg"] },
+    { id:"windward-reed", name:"Windward Reed", model:"Explorer 60", m:60, guests:18, cabins:9, crew:14, price:220000, day:31450, region:"pacific", desc:"y5", img:"images/fleet/windward-reed/00-cover.jpg", imgs:["images/fleet/windward-reed/00-cover.jpg", "images/fleet/windward-reed/01-bow.jpg", "images/fleet/windward-reed/02-mid.jpg", "images/fleet/windward-reed/03-stern.jpg", "images/fleet/windward-reed/04-waterline.jpg", "images/fleet/windward-reed/05-profile.jpg", "images/fleet/windward-reed/10-gear-00.jpg", "images/fleet/windward-reed/10-gear-01.jpg", "images/fleet/windward-reed/10-gear-02.jpg", "images/fleet/windward-reed/10-gear-03.jpg", "images/fleet/windward-reed/20-bridge.jpg", "images/fleet/windward-reed/21-cabin.jpg", "images/fleet/windward-reed/30-detail-00.jpg", "images/fleet/windward-reed/30-detail-01.jpg", "images/fleet/windward-reed/30-detail-02.jpg", "images/fleet/windward-reed/30-detail-03.jpg", "images/fleet/windward-reed/30-detail-04.jpg", "images/fleet/windward-reed/30-detail-05.jpg", "images/fleet/windward-reed/30-detail-06.jpg", "images/fleet/windward-reed/30-detail-07.jpg", "images/fleet/windward-reed/30-detail-08.jpg", "images/fleet/windward-reed/30-detail-09.jpg"] },
+    { id:"adria-lane", name:"Adria Lane", model:"Express 40", m:40, guests:12, cabins:6, crew:8, price:98000, day:14000, region:"adriatic", desc:"y6", img:"images/fleet/adria-lane/00-cover.jpg", imgs:["images/fleet/adria-lane/00-cover.jpg", "images/fleet/adria-lane/01-bow.jpg", "images/fleet/adria-lane/02-mid.jpg", "images/fleet/adria-lane/03-stern.jpg", "images/fleet/adria-lane/04-waterline.jpg", "images/fleet/adria-lane/05-profile.jpg", "images/fleet/adria-lane/10-gear-00.jpg", "images/fleet/adria-lane/10-gear-01.jpg", "images/fleet/adria-lane/10-gear-02.jpg", "images/fleet/adria-lane/10-gear-03.jpg", "images/fleet/adria-lane/20-aft.jpg", "images/fleet/adria-lane/21-cabin.jpg", "images/fleet/adria-lane/22-salon.jpg", "images/fleet/adria-lane/30-detail-00.jpg", "images/fleet/adria-lane/30-detail-01.jpg", "images/fleet/adria-lane/30-detail-02.jpg", "images/fleet/adria-lane/30-detail-03.jpg", "images/fleet/adria-lane/30-detail-04.jpg", "images/fleet/adria-lane/30-detail-05.jpg", "images/fleet/adria-lane/30-detail-06.jpg", "images/fleet/adria-lane/30-detail-07.jpg", "images/fleet/adria-lane/30-detail-08.jpg"] },
+    { id:"silver-reach", name:"Silver Reach", model:"Sailing 32", m:32, guests:10, cabins:5, crew:5, price:52000, day:7400, region:"med", desc:"y7", img:"images/fleet/silver-reach/00-cover.jpg", imgs:["images/fleet/silver-reach/00-cover.jpg", "images/fleet/silver-reach/01-bow.jpg", "images/fleet/silver-reach/02-mid.jpg", "images/fleet/silver-reach/03-stern.jpg", "images/fleet/silver-reach/04-waterline.jpg", "images/fleet/silver-reach/05-profile.jpg", "images/fleet/silver-reach/10-gear-00.jpg", "images/fleet/silver-reach/10-gear-01.jpg", "images/fleet/silver-reach/10-gear-02.jpg", "images/fleet/silver-reach/20-cockpit.jpg", "images/fleet/silver-reach/21-cabin.jpg", "images/fleet/silver-reach/22-salon.jpg", "images/fleet/silver-reach/30-detail-00.jpg", "images/fleet/silver-reach/30-detail-01.jpg", "images/fleet/silver-reach/30-detail-02.jpg", "images/fleet/silver-reach/30-detail-03.jpg", "images/fleet/silver-reach/30-detail-04.jpg", "images/fleet/silver-reach/30-detail-05.jpg", "images/fleet/silver-reach/30-detail-06.jpg", "images/fleet/silver-reach/30-detail-07.jpg"] },
+    { id:"lagoon-mirror", name:"Lagoon Mirror", model:"Beach Club 45", m:45, guests:14, cabins:7, crew:9, price:135000, day:19300, region:"indian", desc:"y8", img:"images/fleet/lagoon-mirror/00-cover.jpg", imgs:["images/fleet/lagoon-mirror/00-cover.jpg", "images/fleet/lagoon-mirror/01-bow.jpg", "images/fleet/lagoon-mirror/02-mid.jpg", "images/fleet/lagoon-mirror/03-stern.jpg", "images/fleet/lagoon-mirror/04-waterline.jpg", "images/fleet/lagoon-mirror/05-profile.jpg", "images/fleet/lagoon-mirror/10-gear-00.jpg", "images/fleet/lagoon-mirror/10-gear-01.jpg", "images/fleet/lagoon-mirror/10-gear-02.jpg", "images/fleet/lagoon-mirror/10-gear-03.jpg", "images/fleet/lagoon-mirror/20-aft.jpg", "images/fleet/lagoon-mirror/21-cabin.jpg", "images/fleet/lagoon-mirror/22-salon.jpg", "images/fleet/lagoon-mirror/30-detail-00.jpg", "images/fleet/lagoon-mirror/30-detail-01.jpg", "images/fleet/lagoon-mirror/30-detail-02.jpg", "images/fleet/lagoon-mirror/30-detail-03.jpg", "images/fleet/lagoon-mirror/30-detail-04.jpg", "images/fleet/lagoon-mirror/30-detail-05.jpg", "images/fleet/lagoon-mirror/30-detail-06.jpg", "images/fleet/lagoon-mirror/30-detail-07.jpg"] },
+    { id:"tradewind", name:"Tradewind", model:"Navy Hull 50", m:50, guests:16, cabins:8, crew:11, price:165000, day:23600, region:"caribbean", desc:"y9", img:"images/fleet/tradewind/00-cover.jpg", imgs:["images/fleet/tradewind/00-cover.jpg", "images/fleet/tradewind/01-bow.jpg", "images/fleet/tradewind/02-mid.jpg", "images/fleet/tradewind/03-stern.jpg", "images/fleet/tradewind/04-waterline.jpg", "images/fleet/tradewind/05-profile.jpg", "images/fleet/tradewind/11-extra-09.jpg", "images/fleet/tradewind/11-extra-10.jpg", "images/fleet/tradewind/11-extra-11.jpg", "images/fleet/tradewind/11-extra-12.jpg", "images/fleet/tradewind/20-deck.jpg", "images/fleet/tradewind/21-cabin.jpg", "images/fleet/tradewind/22-salon.jpg", "images/fleet/tradewind/30-detail-00.jpg", "images/fleet/tradewind/30-detail-01.jpg", "images/fleet/tradewind/30-detail-02.jpg", "images/fleet/tradewind/30-detail-03.jpg", "images/fleet/tradewind/30-detail-04.jpg", "images/fleet/tradewind/30-detail-05.jpg", "images/fleet/tradewind/30-detail-06.jpg", "images/fleet/tradewind/30-detail-07.jpg", "images/fleet/tradewind/30-detail-08.jpg"] },
+    { id:"stone-harbour", name:"Stone Harbour", model:"Charcoal 38", m:38, guests:12, cabins:6, crew:7, price:88000, day:12600, region:"adriatic", desc:"y10", img:"images/fleet/stone-harbour/00-cover.jpg", imgs:["images/fleet/stone-harbour/00-cover.jpg", "images/fleet/stone-harbour/01-bow.jpg", "images/fleet/stone-harbour/02-mid.jpg", "images/fleet/stone-harbour/03-stern.jpg", "images/fleet/stone-harbour/04-waterline.jpg", "images/fleet/stone-harbour/05-profile.jpg", "images/fleet/stone-harbour/10-gear-00.jpg", "images/fleet/stone-harbour/10-gear-01.jpg", "images/fleet/stone-harbour/10-gear-02.jpg", "images/fleet/stone-harbour/10-gear-03.jpg", "images/fleet/stone-harbour/20-helm.jpg", "images/fleet/stone-harbour/21-cabin.jpg", "images/fleet/stone-harbour/30-detail-00.jpg", "images/fleet/stone-harbour/30-detail-01.jpg", "images/fleet/stone-harbour/30-detail-02.jpg", "images/fleet/stone-harbour/30-detail-03.jpg", "images/fleet/stone-harbour/30-detail-04.jpg", "images/fleet/stone-harbour/30-detail-05.jpg", "images/fleet/stone-harbour/30-detail-06.jpg", "images/fleet/stone-harbour/30-detail-07.jpg", "images/fleet/stone-harbour/30-detail-08.jpg", "images/fleet/stone-harbour/30-detail-09.jpg"] },
+    { id:"reef-ledger", name:"Reef Ledger", model:"Explorer 28", m:28, guests:10, cabins:5, crew:5, price:45000, day:6400, region:"sea", desc:"y11", img:"images/fleet/reef-ledger/00-cover.jpg", imgs:["images/fleet/reef-ledger/00-cover.jpg", "images/fleet/reef-ledger/01-bow.jpg", "images/fleet/reef-ledger/02-mid.jpg", "images/fleet/reef-ledger/03-stern.jpg", "images/fleet/reef-ledger/04-waterline.jpg", "images/fleet/reef-ledger/05-profile.jpg", "images/fleet/reef-ledger/10-gear-01.jpg", "images/fleet/reef-ledger/10-gear-02.jpg", "images/fleet/reef-ledger/20-helm.jpg", "images/fleet/reef-ledger/21-deck.jpg", "images/fleet/reef-ledger/30-detail-00.jpg", "images/fleet/reef-ledger/30-detail-01.jpg", "images/fleet/reef-ledger/30-detail-02.jpg", "images/fleet/reef-ledger/30-detail-03.jpg", "images/fleet/reef-ledger/30-detail-04.jpg", "images/fleet/reef-ledger/30-detail-05.jpg", "images/fleet/reef-ledger/30-detail-06.jpg", "images/fleet/reef-ledger/30-detail-07.jpg", "images/fleet/reef-ledger/30-detail-08.jpg", "images/fleet/reef-ledger/30-detail-09.jpg", "images/fleet/reef-ledger/30-detail-10.jpg"] },
+    { id:"blue-passage", name:"Blue Passage", model:"Beach Club 65", m:65, guests:24, cabins:10, crew:16, price:280000, day:40000, region:"sea", desc:"y12", img:"images/fleet/blue-passage/00-cover.jpg", imgs:["images/fleet/blue-passage/00-cover.jpg", "images/fleet/blue-passage/01-bow.jpg", "images/fleet/blue-passage/02-mid.jpg", "images/fleet/blue-passage/03-stern.jpg", "images/fleet/blue-passage/04-waterline.jpg", "images/fleet/blue-passage/05-profile.jpg", "images/fleet/blue-passage/10-gear-00.jpg", "images/fleet/blue-passage/10-gear-01.jpg", "images/fleet/blue-passage/20-aft.jpg", "images/fleet/blue-passage/21-salon.jpg", "images/fleet/blue-passage/22-cabin.jpg", "images/fleet/blue-passage/30-detail-00.jpg", "images/fleet/blue-passage/30-detail-01.jpg", "images/fleet/blue-passage/30-detail-02.jpg", "images/fleet/blue-passage/30-detail-03.jpg", "images/fleet/blue-passage/30-detail-04.jpg", "images/fleet/blue-passage/30-detail-05.jpg", "images/fleet/blue-passage/30-detail-06.jpg", "images/fleet/blue-passage/30-detail-07.jpg", "images/fleet/blue-passage/30-detail-08.jpg", "images/fleet/blue-passage/30-detail-09.jpg", "images/fleet/blue-passage/30-detail-10.jpg"] },
+    { id:"opal-sound", name:"Opal Sound", model:"Blackline 36", m:36, guests:12, cabins:6, crew:6, price:78000, day:11100, region:"pacific", desc:"y13", img:"images/fleet/opal-sound/00-cover.jpg", imgs:["images/fleet/opal-sound/00-cover.jpg", "images/fleet/opal-sound/01-bow.jpg", "images/fleet/opal-sound/02-mid.jpg", "images/fleet/opal-sound/03-stern.jpg", "images/fleet/opal-sound/04-waterline.jpg", "images/fleet/opal-sound/05-profile.jpg", "images/fleet/opal-sound/10-gear-00.jpg", "images/fleet/opal-sound/10-gear-01.jpg", "images/fleet/opal-sound/10-gear-02.jpg", "images/fleet/opal-sound/20-cabin.jpg", "images/fleet/opal-sound/21-helm.jpg", "images/fleet/opal-sound/30-detail-00.jpg", "images/fleet/opal-sound/30-detail-01.jpg", "images/fleet/opal-sound/30-detail-02.jpg", "images/fleet/opal-sound/30-detail-03.jpg", "images/fleet/opal-sound/30-detail-04.jpg", "images/fleet/opal-sound/30-detail-05.jpg", "images/fleet/opal-sound/30-detail-06.jpg", "images/fleet/opal-sound/30-detail-07.jpg", "images/fleet/opal-sound/30-detail-08.jpg"] },
+    { id:"citrine-wake", name:"Citrine Wake", model:"Motor 58", m:58, guests:20, cabins:9, crew:13, price:240000, day:34300, region:"med", desc:"y14", img:"images/fleet/citrine-wake/00-cover.jpg", imgs:["images/fleet/citrine-wake/00-cover.jpg", "images/fleet/citrine-wake/01-bow.jpg", "images/fleet/citrine-wake/02-mid.jpg", "images/fleet/citrine-wake/03-stern.jpg", "images/fleet/citrine-wake/04-waterline.jpg", "images/fleet/citrine-wake/05-profile.jpg", "images/fleet/citrine-wake/20-deck.jpg", "images/fleet/citrine-wake/21-cabin.jpg", "images/fleet/citrine-wake/22-salon.jpg", "images/fleet/citrine-wake/30-detail-00.jpg", "images/fleet/citrine-wake/30-detail-01.jpg", "images/fleet/citrine-wake/30-detail-02.jpg", "images/fleet/citrine-wake/30-detail-03.jpg", "images/fleet/citrine-wake/30-detail-04.jpg", "images/fleet/citrine-wake/30-detail-05.jpg", "images/fleet/citrine-wake/30-detail-06.jpg", "images/fleet/citrine-wake/30-detail-07.jpg", "images/fleet/citrine-wake/30-detail-08.jpg", "images/fleet/citrine-wake/30-detail-09.jpg", "images/fleet/citrine-wake/30-detail-10.jpg", "images/fleet/citrine-wake/32-own-00.jpg"] },
+    { id:"harbour-kite", name:"Harbour Kite", model:"Flagship 70", m:70, guests:30, cabins:12, crew:18, price:380000, day:54300, region:"adriatic", desc:"y15", img:"images/fleet/harbour-kite/00-cover.jpg", imgs:["images/fleet/harbour-kite/00-cover.jpg", "images/fleet/harbour-kite/01-bow.jpg", "images/fleet/harbour-kite/02-mid.jpg", "images/fleet/harbour-kite/03-stern.jpg", "images/fleet/harbour-kite/04-waterline.jpg", "images/fleet/harbour-kite/05-profile.jpg", "images/fleet/harbour-kite/11-extra-07.jpg", "images/fleet/harbour-kite/11-extra-08.jpg", "images/fleet/harbour-kite/20-bow.jpg", "images/fleet/harbour-kite/21-cabin.jpg", "images/fleet/harbour-kite/22-salon.jpg", "images/fleet/harbour-kite/23-bath.jpg", "images/fleet/harbour-kite/30-detail-00.jpg", "images/fleet/harbour-kite/30-detail-01.jpg", "images/fleet/harbour-kite/30-detail-02.jpg", "images/fleet/harbour-kite/30-detail-03.jpg", "images/fleet/harbour-kite/30-detail-04.jpg", "images/fleet/harbour-kite/30-detail-05.jpg", "images/fleet/harbour-kite/30-detail-06.jpg", "images/fleet/harbour-kite/30-detail-07.jpg", "images/fleet/harbour-kite/30-detail-08.jpg", "images/fleet/harbour-kite/30-detail-09.jpg"] }
   ];
-
-  // Yacht-true only: cabins with portholes/hull windows, heads, helm, decks, galley, exteriors.
-  // No apartments, hotels, resorts, cruise ships, city skylines, or land interiors.
-  const FACILITIES = [
-    "images/gear/gear-suite-01.jpg",
-    "images/gear/gear-twin-01.jpg",
-    "images/gear/gear-stateroom-01.jpg",
-    "images/gear/gear-cabin.jpg",
-    "images/gear/gear-cabin-05.jpg",
-    "images/gear/gear-cabin-06.jpg",
-    "images/gear/gear-cabin-window-01.jpg",
-    "images/gear/gear-porthole-01.jpg",
-    "images/gear/gear-bath-01.jpg",
-    "images/gear/gear-bath-02.jpg",
-    "images/gear/gear-bath-07.jpg",
-    "images/gear/gear-dining-01.jpg",
-    "images/gear/gear-skylounge-01.jpg",
-    "images/gear/gear-salon-05.jpg",
-    "images/gear/gear-jacuzzi-01.jpg",
-    "images/gear/gear-sundeck.jpg",
-    "images/gear/gear-wetbar-01.jpg",
-    "images/gear/gear-galley-01.jpg",
-    "images/gear/gear-helm-lux-01.jpg",
-    "images/gear/gear-nav-01.jpg",
-    "images/gear/gear-cockpit-01.jpg",
-    "images/gear/gear-bow-01.jpg",
-    "images/gear/gear-platform-01.jpg",
-    "images/gear/gear-deck-04.jpg",
-    "images/gear/gear-deck-08.jpg",
-    "images/gear/gear-deck-09.jpg",
-    "images/gear/gear-deck-10.jpg",
-    "images/gear/gear-aft-02.jpg",
-    "images/gear/gear-ext-01.jpg",
-    "images/gear/gear-ext-02.jpg",
-    "images/gear/gear-ext-03.jpg",
-    "images/gear/gear-ext-06.jpg",
-    "images/gear/gear-ext-07.jpg",
-    "images/gear/gear-ext-12.jpg",
-    "images/gear/gear-bridge-01.jpg",
-    "images/gear/gear-helm-06.jpg",
-    "images/gear/salon-01.jpg",
-    "images/gear/salon-03.jpg",
-    "images/gear/helm-01.jpg",
-    "images/gear/helm-02.jpg",
-    "images/gear/helm-03.jpg",
-    "images/gear/helm-04.jpg",
-    "images/gear/helm-05.jpg",
-    "images/gear/pass-01.jpg",
-    "images/gear/pass-02.jpg",
-    "images/gear/pass-03.jpg",
-    "images/gear/deck-01.jpg",
-    "images/gear/deck-02.jpg",
-    "images/gear/deck-03.jpg",
-    "images/gear/cabin-01.jpg"
-  ];
-
-  // 20–25 unique shots per yacht: cover + secondary exteriors + facility mix.
-  function gallery(cover, index) {
-    const count = 20 + (index % 6); // 20–25
-    const out = [cover];
-    const used = new Set([cover]);
-    // Secondary exteriors from other fleet covers (skip own).
-    for (let i = 1; i <= 3; i++) {
-      const src = COVERS[(index + i * 4) % COVERS.length];
-      if (!used.has(src)) {
-        out.push(src);
-        used.add(src);
-      }
-    }
-    let step = 1 + (index % 5);
-    let cursor = (index * 7) % FACILITIES.length;
-    while (out.length < count) {
-      const src = FACILITIES[cursor % FACILITIES.length];
-      cursor += step;
-      if (used.has(src)) {
-        cursor += 1;
-        continue;
-      }
-      out.push(src);
-      used.add(src);
-      if (used.size > FACILITIES.length + COVERS.length - 2) break;
-    }
-    // If pool exhausted early, fill with unused facilities by offset.
-    let fill = index;
-    while (out.length < count) {
-      const src = FACILITIES[fill % FACILITIES.length];
-      fill += 1;
-      out.push(src);
-    }
-    return out.slice(0, count);
-  }
-
-  function dayPrice(week) {
-    // Market-looking daily: week/7 rounded to nearest 100 (or 50 above €200k/wk).
-    const raw = week / 7;
-    const step = week >= 200000 ? 50 : 100;
-    return Math.round(raw / step) * step;
-  }
-
-  window.HERO = COVERS[0];
-  window.BOAT_POOL = COVERS;
-
-  // Luxury charter models, 10–30 guests, weekly EUR rates in market range.
-  const specs = [
-    { id: "amberline", name: "Amberline", model: "Flybridge 35", m: 35, guests: 12, cabins: 6, crew: 7, price: 75000, region: "med", desc: "y1" },
-    { id: "northglass", name: "Northglass", model: "Motor 42", m: 42, guests: 12, cabins: 6, crew: 8, price: 110000, region: "indian", desc: "y2" },
-    { id: "paper-kite", name: "Paper Kite", model: "Tri-Deck 48", m: 48, guests: 14, cabins: 7, crew: 10, price: 145000, region: "caribbean", desc: "y3" },
-    { id: "coral-circlet", name: "Coral Circlet", model: "Flagship 55", m: 55, guests: 16, cabins: 8, crew: 12, price: 185000, region: "caribbean", desc: "y4" },
-    { id: "windward-reed", name: "Windward Reed", model: "Explorer 60", m: 60, guests: 18, cabins: 9, crew: 14, price: 220000, region: "pacific", desc: "y5" },
-    { id: "adria-lane", name: "Adria Lane", model: "Express 40", m: 40, guests: 12, cabins: 6, crew: 8, price: 98000, region: "adriatic", desc: "y6" },
-    { id: "silver-reach", name: "Silver Reach", model: "Sailing 32", m: 32, guests: 10, cabins: 5, crew: 5, price: 52000, region: "med", desc: "y7" },
-    { id: "lagoon-mirror", name: "Lagoon Mirror", model: "Beach Club 45", m: 45, guests: 14, cabins: 7, crew: 9, price: 135000, region: "indian", desc: "y8" },
-    { id: "tradewind", name: "Tradewind", model: "Navy Hull 50", m: 50, guests: 16, cabins: 8, crew: 11, price: 165000, region: "caribbean", desc: "y9" },
-    { id: "stone-harbour", name: "Stone Harbour", model: "Charcoal 38", m: 38, guests: 12, cabins: 6, crew: 7, price: 88000, region: "adriatic", desc: "y10" },
-    { id: "reef-ledger", name: "Reef Ledger", model: "Explorer 28", m: 28, guests: 10, cabins: 5, crew: 5, price: 45000, region: "sea", desc: "y11" },
-    { id: "blue-passage", name: "Blue Passage", model: "Beach Club 65", m: 65, guests: 24, cabins: 10, crew: 16, price: 280000, region: "sea", desc: "y12" },
-    { id: "opal-sound", name: "Opal Sound", model: "Blackline 36", m: 36, guests: 12, cabins: 6, crew: 6, price: 78000, region: "pacific", desc: "y13" },
-    { id: "citrine-wake", name: "Citrine Wake", model: "Motor 58", m: 58, guests: 20, cabins: 9, crew: 13, price: 240000, region: "med", desc: "y14" },
-    { id: "harbour-kite", name: "Harbour Kite", model: "Flagship 70", m: 70, guests: 30, cabins: 12, crew: 18, price: 380000, region: "adriatic", desc: "y15" }
-  ];
-
-  window.YACHTS = specs.map((y, index) =>
-    Object.assign({}, y, {
-      img: COVERS[index],
-      day: dayPrice(y.price),
-      imgs: gallery(COVERS[index], index)
-    })
-  );
+  window.HERO = "images/ad/solenne-ad-poster.jpg";
+  window.BOAT_POOL = window.YACHTS.map(function (y) { return y.img; });
 
   window.DESTS = [
     { id: "cinque", region: "med", img: "images/11.jpg", name: "dest1_n", desc: "dest1_d" },
@@ -169,5 +43,7 @@
     { id: "raiatea", region: "pacific", img: "images/31.jpg", name: "dest20_n", desc: "dest20_d" }
   ];
 
-  window.GALLERY = FACILITIES.slice(0, 12).map((img, i) => ({ img: img, cap: "g" + ((i % 8) + 1) }));
+  window.GALLERY = window.YACHTS.slice(0, 12).map(function (y, i) {
+    return { img: y.img, cap: "g" + ((i % 8) + 1) };
+  });
 })();
