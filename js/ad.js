@@ -205,8 +205,7 @@
   }
 
   function goMain() {
-    const dest = "index.html#/";
-    window.location.href = dest;
+    window.location.href = "app.html#/";
   }
 
   function startProgress() {
