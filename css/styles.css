@@ -508,11 +508,30 @@ h1, h2, h3 {
 .back {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  color: var(--coral);
-  font-weight: 700;
+  gap: 6px;
+  width: auto;
+  min-height: 40px;
+  padding: 0 14px 0 10px;
+  margin: 0 0 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 58, 82, 0.22);
+  background: var(--ivory);
+  color: var(--sea);
+  font-weight: 650;
   font-size: 14px;
   text-decoration: none;
+  box-shadow: 0 1px 0 rgba(14, 28, 42, 0.04);
+}
+.back svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+[dir="rtl"] .back {
+  padding: 0 10px 0 14px;
+}
+[dir="rtl"] .back svg {
+  transform: scaleX(-1);
 }
 .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
 .spec { background: white; border-radius: 14px; padding: 12px; }

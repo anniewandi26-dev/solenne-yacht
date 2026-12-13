@@ -39,8 +39,13 @@
     fleet: svg('<path d="M4 15.5 12 12l8 3.5"/><path d="M5 16.2 12 20l7-3.8"/><path d="M12 12V4.5"/><path d="M12 4.5 16.5 8"/>'),
     pin: svg('<path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="1.7"/>'),
     image: svg('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="m8 15 2.2-2.2a1 1 0 0 1 1.4 0L14 15"/><circle cx="9" cy="9" r="1"/>'),
-    book: svg('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>')
+    book: svg('<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>'),
+    back: svg('<path d="M15 6 9 12l6 6"/><path d="M9 12h10"/>')
   };
+
+  function backLink(href) {
+    return `<a class="back" href="${esc(href)}">${ICON.back}<span>${te("back")}</span></a>`;
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
@@ -348,11 +353,11 @@
   function placePage(id) {
     const d = window.DESTS.find((item) => item.id === id);
     if (!d) {
-      return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/places">${te("back")}</a></p></header>`;
+      return `<header class="page-h"><h1>${te("missing")}</h1><p>${backLink("#/places")}</p></header>`;
     }
     return `<div class="coast-hero">${imgTag(d.img, t(d.name), "cover")}</div>
       <div class="detail">
-        <a class="back" href="#/places">${te("back")}</a>
+        ${backLink("#/places")}
         <p class="pill-row"><span class="pill">${te("region_" + d.region)}</span></p>
         <h1>${te(d.name)}</h1>
         <p class="coast-lede">${te(d.desc)}</p>
@@ -373,7 +378,7 @@
   function yachtPage(id) {
     const y = window.YACHTS.find((item) => item.id === id);
     if (!y) {
-      return `<header class="page-h"><h1>${te("missing")}</h1><p><a class="back" href="#/fleet">${te("back")}</a></p></header>`;
+      return `<header class="page-h"><h1>${te("missing")}</h1><p>${backLink("#/fleet")}</p></header>`;
     }
     const photos = y.imgs && y.imgs.length ? y.imgs : [y.img];
     const modelLine = y.model ? `<p class="model">${esc(y.model)}</p>` : "";
@@ -385,7 +390,7 @@
         <button type="button" class="gal-nav next" data-act="gal-next" aria-label="${te("see_all")}">›</button>
       </div>
       <div class="detail">
-        <a class="back" href="#/fleet">${te("back")}</a>
+        ${backLink("#/fleet")}
         <h1>${esc(y.name)}</h1>
         ${modelLine}
         <p class="meta">${te("region_" + y.region)} · ${photos.length} ${te("photos")}</p>
