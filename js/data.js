@@ -27,27 +27,18 @@
   window.HERO = "images/ad/solenne-ad-poster.jpg";
   window.BOAT_POOL = window.YACHTS.map(function (y) { return y.img; });
 
+  // Ten real charter coasts — keep detail copy for these ids only in listings/stats.
   window.DESTS = [
-    { id: "cinque", region: "med", img: "images/11.jpg", name: "dest1_n", desc: "dest1_d" },
-    { id: "santorini", region: "med", img: "images/19.jpg", name: "dest2_n", desc: "dest2_d" },
     { id: "amalfi", region: "med", img: "images/26.jpg", name: "dest6_n", desc: "dest6_d" },
     { id: "riviera", region: "med", img: "images/10.jpg", name: "dest7_n", desc: "dest7_d" },
     { id: "mykonos", region: "med", img: "images/28.jpg", name: "dest16_n", desc: "dest16_d" },
     { id: "dubrovnik", region: "adriatic", img: "images/25.jpg", name: "dest8_n", desc: "dest8_d" },
     { id: "hvar", region: "adriatic", img: "images/04.jpg", name: "dest9_n", desc: "dest9_d" },
-    { id: "split", region: "adriatic", img: "images/30.jpg", name: "dest17_n", desc: "dest17_d" },
-    { id: "phangnga", region: "sea", img: "images/21.jpg", name: "dest3_n", desc: "dest3_d" },
-    { id: "nusa", region: "sea", img: "images/23.jpg", name: "dest5_n", desc: "dest5_d" },
-    { id: "komodo", region: "sea", img: "images/29.jpg", name: "dest10_n", desc: "dest10_d" },
     { id: "phuket", region: "sea", img: "images/02.jpg", name: "dest18_n", desc: "dest18_d" },
+    { id: "komodo", region: "sea", img: "images/29.jpg", name: "dest10_n", desc: "dest10_d" },
     { id: "maldives", region: "indian", img: "images/12.jpg", name: "dest4_n", desc: "dest4_d" },
-    { id: "seychelles", region: "indian", img: "images/27.jpg", name: "dest11_n", desc: "dest11_d" },
     { id: "bvi", region: "caribbean", img: "images/33.jpg", name: "dest12_n", desc: "dest12_d" },
-    { id: "antigua", region: "caribbean", img: "images/34.jpg", name: "dest13_n", desc: "dest13_d" },
-    { id: "stbarths", region: "caribbean", img: "images/03.jpg", name: "dest19_n", desc: "dest19_d" },
-    { id: "fiji", region: "pacific", img: "images/17.jpg", name: "dest14_n", desc: "dest14_d" },
-    { id: "bora", region: "pacific", img: "images/20.jpg", name: "dest15_n", desc: "dest15_d" },
-    { id: "raiatea", region: "pacific", img: "images/31.jpg", name: "dest20_n", desc: "dest20_d" }
+    { id: "bora", region: "pacific", img: "images/20.jpg", name: "dest15_n", desc: "dest15_d" }
   ];
 
   window.GALLERY = window.YACHTS.slice(0, 12).map(function (y, i) {

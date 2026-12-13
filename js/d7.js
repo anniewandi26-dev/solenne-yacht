@@ -50,7 +50,7 @@ window.__EXTRA = (function () {
     g7: "Yacht at anchor",
     g8: "Boats in clear water",
     date_ph: "YYYY-MM-DD",
-    stat_coasts: "20 coasts",
+    stat_coasts: "10 coasts",
     stat_yachts: "15 yachts",
     fleet_sub: "Fifteen luxury private yachts, 32 to 70 metres, for 8 to 12 guests, crew included.",
     ad_kicker: "Private charter",
@@ -135,7 +135,7 @@ window.__EXTRA = (function () {
       photos: "张照片",
       g7: "游艇抛锚",
       g8: "清澈水面上的船",
-      stat_coasts: "20 处海岸",
+      stat_coasts: "10 处海岸",
       stat_yachts: "15 艘游艇",
       fleet_sub: "十五艘私人游艇，32 米至 70 米，8 至 12 位客人，船员随船。",
       book_kicker: "私人包船",
@@ -202,7 +202,7 @@ window.__EXTRA = (function () {
       y6: "亞得里亞海機動遊艇，適合島鏈與石砌港口小鎮。",
       g7: "淺色沙灘的早晨",
       g8: "開闊的加勒比海岸",
-      stat_coasts: "20 處海岸",
+      stat_coasts: "10 處海岸",
       stat_yachts: "15 yachts",
       fleet_sub: "十五艘私人遊艇，32 公尺至 70 公尺，8 至 12 位客人，船員隨船。",
       book_kicker: "私人包船",
@@ -258,7 +258,7 @@ window.__EXTRA = (function () {
       y6: "島々と石造りの港の町のためのアドリア海のモーターヨット。",
       g7: "白い砂浜の朝",
       g8: "開けたカリブの岸",
-      stat_coasts: "海岸20か所",
+      stat_coasts: "海岸10か所",
       stat_yachts: "ヨット15隻",
       fleet_sub: "32メートルから70メートルのプライベートヨット15隻。ゲスト8〜12名、乗組員付き。"
     },
@@ -291,7 +291,7 @@ window.__EXTRA = (function () {
       y6: "섬 사슬과 돌로 된 항구 마을을 위한 아드리아해 모터 요트.",
       g7: "하얀 해변의 아침",
       g8: "열린 카리브 해안",
-      stat_coasts: "해안 20곳",
+      stat_coasts: "해안 10곳",
       stat_yachts: "요트 15척",
       fleet_sub: "32미터에서 70미터, 게스트 8–12명, 승무원이 함께하는 프라이빗 요트 열다섯 척."
     },
@@ -324,7 +324,7 @@ window.__EXTRA = (function () {
       y6: "Un yate a motor adriático para cadenas de islas y pueblos de puerto de piedra.",
       g7: "Mañana en una playa clara",
       g8: "Una costa caribeña abierta",
-      stat_coasts: "20 costas",
+      stat_coasts: "10 costas",
       stat_yachts: "15 yates",
       fleet_sub: "Quince yates privados, de 32 a 70 metros, para 8 a 12 huéspedes, con tripulación."
     },
@@ -357,7 +357,7 @@ window.__EXTRA = (function () {
       y6: "Un yacht à moteur adriatique pour les chaînes d'îles et les ports de pierre.",
       g7: "Matin sur une plage pâle",
       g8: "Une côte caraïbe ouverte",
-      stat_coasts: "20 côtes",
+      stat_coasts: "10 côtes",
       stat_yachts: "15 yachts",
       fleet_sub: "Quinze yachts privés, de 32 à 70 mètres, pour 8 à 12 invités, équipage compris."
     },
@@ -390,7 +390,7 @@ window.__EXTRA = (function () {
       y6: "Eine Adria-Motoryacht für Inselketten und steinerne Hafenorte.",
       g7: "Morgen an einem hellen Strand",
       g8: "Eine offene Karibikküste",
-      stat_coasts: "20 Küsten",
+      stat_coasts: "10 Küsten",
       stat_yachts: "15 yachts",
       fleet_sub: "Fünfzehn private Yachten, 32 bis 70 Meter, für 8 bis 12 Gäste, mit Crew."
     },
@@ -423,7 +423,7 @@ window.__EXTRA = (function () {
       y6: "Uno yacht a motore adriatico per catene di isole e paesi di porto in pietra.",
       g7: "Mattina su una spiaggia chiara",
       g8: "Una costa caraibica aperta",
-      stat_coasts: "20 coste",
+      stat_coasts: "10 coste",
       stat_yachts: "15 yachts",
       fleet_sub: "Quindici yacht privati, da 32 a 70 metri, per 8–12 ospiti, equipaggio incluso."
     },
@@ -456,7 +456,7 @@ window.__EXTRA = (function () {
       y6: "Um iate a motor do Adriático para cadeias de ilhas e vilas portuárias de pedra.",
       g7: "Manhã numa praia clara",
       g8: "Uma costa caribenha aberta",
-      stat_coasts: "20 costas",
+      stat_coasts: "10 costas",
       stat_yachts: "15 iates",
       fleet_sub: "Quinze iates privados, de 32 a 70 metros, para 8 a 12 hóspedes, com tripulação."
     },
@@ -489,7 +489,7 @@ window.__EXTRA = (function () {
       y6: "Адриатическая моторная яхта для островных цепочек и каменных портовых городов.",
       g7: "Утро на светлом пляже",
       g8: "Открытый карибский берег",
-      stat_coasts: "20 берегов",
+      stat_coasts: "10 берегов",
       stat_yachts: "15 yachts",
       fleet_sub: "Пятнадцать частных яхт, от 32 до 70 метров, на 8–12 гостей, с экипажем."
     },
@@ -522,7 +522,7 @@ window.__EXTRA = (function () {
       y6: "يخت بمحرك أدرياتيكي لسلاسل الجزر ومدن الموانئ الحجرية.",
       g7: "صباح على شاطئ فاتح",
       g8: "ساحل كاريبي مفتوح",
-      stat_coasts: "20 ساحلًا",
+      stat_coasts: "10 ساحلًا",
       stat_yachts: "15 yachts",
       fleet_sub: "خمسة عشر يختًا خاصًا، من 32 إلى 70 مترًا، لـ8 إلى 12 ضيفًا، مع الطاقم."
     },
@@ -566,7 +566,7 @@ window.__EXTRA = (function () {
       y6: "Yat motor Adriatik untuk rantaian pulau dan bandar pelabuhan batu.",
       g7: "Pagi di pantai pucat",
       g8: "Pantai Caribbean yang terbuka",
-      stat_coasts: "20 pantai",
+      stat_coasts: "10 pantai",
       stat_yachts: "15 yachts",
       fleet_sub: "Lima belas yat persendirian, 32 hingga 70 meter, untuk 8 hingga 12 tetamu, anak kapal disertakan.",
       book_kicker: "Carter peribadi",
@@ -635,7 +635,7 @@ window.__EXTRA = (function () {
     y6: "Yacht motor Adriatik untuk rantai pulau dan kota pelabuhan batu.",
     g7: "Pagi di pantai pucat",
     g8: "Pantai Karibia yang terbuka",
-    stat_coasts: "20 pantai",
+    stat_coasts: "10 pantai",
     stat_yachts: "15 yachts",
     fleet_sub: "Lima belas yacht pribadi, 32 sampai 70 meter, untuk 8 sampai 12 tamu, awak termasuk."
   });
@@ -669,7 +669,7 @@ window.__EXTRA = (function () {
     y6: "เรือยนต์เอเดรียติกสำหรับสายเกาะและเมืองท่าหิน",
     g7: "เช้าบนหาดสีซีด",
     g8: "ชายฝั่งแคริบเบียนที่เปิดโล่ง",
-    stat_coasts: "20 ชายฝั่ง",
+    stat_coasts: "10 ชายฝั่ง",
     stat_yachts: "เรือ 15 ลำ",
     fleet_sub: "เรือยอชต์ส่วนตัว 15 ลำ 32 ถึง 70 เมตร สำหรับ 8–12 ท่าน พร้อมลูกเรือ"
   });
@@ -703,7 +703,7 @@ window.__EXTRA = (function () {
     y6: "Du thuyền động cơ Adriatic cho chuỗi đảo và thị trấn cảng đá.",
     g7: "Buổi sáng trên bãi cát nhạt",
     g8: "Bờ Caribbean mở",
-    stat_coasts: "20 bờ biển",
+    stat_coasts: "10 bờ biển",
     stat_yachts: "15 yachts",
     fleet_sub: "Mười lăm du thuyền riêng, 32 đến 70 mét, cho 8–12 khách, có thủy thủ đoàn."
   });
@@ -737,7 +737,7 @@ window.__EXTRA = (function () {
     y6: "Ada zincirleri ve taş liman kasabaları için Adriyatik motor yatı.",
     g7: "Açık bir plajda sabah",
     g8: "Açık bir Karayip sahili",
-    stat_coasts: "20 kıyı",
+    stat_coasts: "10 kıyı",
     stat_yachts: "15 yachts",
     fleet_sub: "On beş özel yat, 32 ile 70 metre, 8–12 misafir, mürettebat dahil."
   });
@@ -771,7 +771,7 @@ window.__EXTRA = (function () {
     y6: "Een Adriatisch motorjacht voor eilandketens en stenen havenplaatsen.",
     g7: "Ochtend op een licht strand",
     g8: "Een open Caraïbische kust",
-    stat_coasts: "20 kusten",
+    stat_coasts: "10 kusten",
     stat_yachts: "15 yachts",
     fleet_sub: "Vijftien privéjachten, 32 tot 70 meter, voor 8–12 gasten, bemanning inbegrepen."
   });
@@ -805,7 +805,7 @@ window.__EXTRA = (function () {
     y6: "Adriatycki jacht motorowy na łańcuchy wysp i kamienne portowe miasteczka.",
     g7: "Poranek na jasnej plaży",
     g8: "Otwarte karaibskie wybrzeże",
-    stat_coasts: "20 wybrzeży",
+    stat_coasts: "10 wybrzeży",
     stat_yachts: "15 yachts",
     fleet_sub: "Piętnaście prywatnych jachtów, od 32 do 70 metrów, dla 8–12 gości, z załogą."
   });
@@ -839,7 +839,7 @@ window.__EXTRA = (function () {
     y6: "En adriatisk motoryacht för ökedjor och steniga hamnstäder.",
     g7: "Morgon på en ljus strand",
     g8: "En öppen karibisk kust",
-    stat_coasts: "20 kuster",
+    stat_coasts: "10 kuster",
     stat_yachts: "15 yachts",
     fleet_sub: "Femton privata yachter, 32 till 70 meter, för 8–12 gäster, med besättning."
   });
@@ -873,7 +873,7 @@ window.__EXTRA = (function () {
     y6: "יאכטת מנוע אדריאטית לשרשרות איים ועיירות נמל מאבן.",
     g7: "בוקר בחוף בהיר",
     g8: "חוף קריבי פתוח",
-    stat_coasts: "20 חופים",
+    stat_coasts: "10 חופים",
     stat_yachts: "15 yachts",
     fleet_sub: "חמש עשרה יאכטות פרטיות, 32 עד 70 מטר, ל־8–12 אורחים, עם צוות."
   });
@@ -907,7 +907,7 @@ window.__EXTRA = (function () {
     y6: "Jadranska motorna jahta za lance otoka i kamene lučke gradove.",
     g7: "Jutro na svijetloj plaži",
     g8: "Otvorena karipska obala",
-    stat_coasts: "20 obala",
+    stat_coasts: "10 obala",
     stat_yachts: "15 yachts",
     fleet_sub: "Petnaest privatnih jahti, od 32 do 70 metara, za 8–12 gostiju, s posadom."
   });
@@ -943,7 +943,7 @@ window.__EXTRA = (function () {
     y6: "Adrianmeren moottorijahti saariketjuille ja kivisille satamakaupungeille.",
     g7: "Aamu vaalealla rannalla",
     g8: "Avoin karibialainen ranta",
-    stat_coasts: "20 rannikkoa",
+    stat_coasts: "10 rannikkoa",
     stat_yachts: "15 yachts",
     fleet_sub: "Viisitoista yksityistä jahtia, 32–70 metriä, 8–12 vieraalle, miehistö mukana."
   });
@@ -976,7 +976,7 @@ window.__EXTRA = (function () {
     y6: "Μηχανοκίνητο γιοτ της Αδριατικής για αλυσίδες νησιών και πέτρινα λιμάνια.",
     g7: "Πρωί σε ανοιχτή παραλία",
     g8: "Ανοιχτή ακτή της Καραϊβικής",
-    stat_coasts: "20 ακτές",
+    stat_coasts: "10 ακτές",
     stat_yachts: "15 yachts",
     fleet_sub: "Δεκαπέντε ιδιωτικά γιοτ, 32 έως 70 μέτρα, για 8–12 επισκέπτες, με πλήρωμα."
   });
@@ -1009,7 +1009,7 @@ window.__EXTRA = (function () {
     y6: "Jaderská motorová jachta na řetězce ostrovů a kamenná přístavní města.",
     g7: "Ráno na světlé pláži",
     g8: "Otevřené karibské pobřeží",
-    stat_coasts: "20 pobřeží",
+    stat_coasts: "10 pobřeží",
     stat_yachts: "15 yachts",
     fleet_sub: "Patnáct soukromých jachet, 32 až 70 metrů, pro 8–12 hostů, s posádkou."
   });
@@ -1042,7 +1042,7 @@ window.__EXTRA = (function () {
     y6: "Adriai motoros jacht a szigetláncokhoz és kő kikötővárosokhoz.",
     g7: "Reggel egy világos strandon",
     g8: "Nyílt karibi part",
-    stat_coasts: "20 part",
+    stat_coasts: "10 part",
     stat_yachts: "15 yachts",
     fleet_sub: "Tizenöt privát jacht, 32-től 70 méterig, 8–12 vendégnek, személyzettel."
   });
@@ -1075,7 +1075,7 @@ window.__EXTRA = (function () {
     y6: "Un iaht cu motor adriatic pentru lanțuri de insule și orașe-port de piatră.",
     g7: "Dimineață pe o plajă deschisă",
     g8: "O coastă caraibiană deschisă",
-    stat_coasts: "20 coaste",
+    stat_coasts: "10 coaste",
     stat_yachts: "15 yachts",
     fleet_sub: "Cincisprezece iahturi private, de la 32 la 70 de metri, pentru 8–12 oaspeți, cu echipaj."
   });
@@ -1108,7 +1108,7 @@ window.__EXTRA = (function () {
     y6: "قایق موتوری آدریاتیک برای زنجیره جزایر و شهرک‌های بندری سنگی.",
     g7: "صبح در ساحلی روشن",
     g8: "ساحل باز کارائیب",
-    stat_coasts: "۲۰ ساحل",
+    stat_coasts: "۱۰ ساحل",
     stat_yachts: "۱۵ قایق",
     fleet_sub: "پانزده قایق خصوصی، از ۳۲ تا ۷۰ متر، برای ۸ تا ۱۲ مهمان، با خدمه."
   });
@@ -1141,7 +1141,7 @@ window.__EXTRA = (function () {
     y6: "द्वीप श्रृंखलाओं और पत्थर के बंदरगाह कस्बों के लिए एड्रियाटिक मोटर याट।",
     g7: "हल्के समुद्र तट पर सुबह",
     g8: "खुला कैरिबियन किनारा",
-    stat_coasts: "20 तट",
+    stat_coasts: "10 तट",
     stat_yachts: "15 yachts",
     fleet_sub: "पंद्रह निजी याट, 32 से 70 मीटर, 8–12 अतिथियों के लिए, चालक दल सहित।"
   });
@@ -1174,7 +1174,7 @@ window.__EXTRA = (function () {
     y6: "দ্বীপশৃঙ্খল ও পাথরের বন্দর শহরের জন্য অ্যাড্রিয়াটিক মোটর ইয়ট।",
     g7: "ফ্যাকাশে সমুদ্রতটে সকাল",
     g8: "খোলা ক্যারিবিয়ান উপকূল",
-    stat_coasts: "২০ উপকূল",
+    stat_coasts: "১০ উপকূল",
     stat_yachts: "১৫ ইয়ট",
     fleet_sub: "পনেরোটি ব্যক্তিগত ইয়ট, ৩২ থেকে ৭০ মিটার, ৮–১২ অতিথির জন্য, নাবিকসহ।"
   });
@@ -1207,7 +1207,7 @@ window.__EXTRA = (function () {
     y6: "جزیرہ زنجیروں اور پتھر کی بندرگاہ بستیوں کے لیے ایڈریاٹک موٹر یاٹ۔",
     g7: "ہلکے ساحل پر صبح",
     g8: "کھلا کیریبین ساحل",
-    stat_coasts: "20 ساحل",
+    stat_coasts: "10 ساحل",
     stat_yachts: "15 yachts",
     fleet_sub: "پندرہ نجی یاٹ، 32 سے 70 میٹر، 8–12 مہمانوں کے لیے، عملے سمیت۔"
   });
@@ -1240,7 +1240,7 @@ window.__EXTRA = (function () {
     y6: "Motor yacht sa Adriatic para sa mga tanikala ng isla at batong bayan-pantalan.",
     g7: "Umaga sa maputlang beach",
     g8: "Bukas na baybayin ng Caribbean",
-    stat_coasts: "20 baybayin",
+    stat_coasts: "10 baybayin",
     stat_yachts: "15 yachts",
     fleet_sub: "Labinlimang pribadong yate, 32 hanggang 70 metro, para sa 8–12 bisita, kasama ang tauhan."
   });
@@ -1273,7 +1273,7 @@ window.__EXTRA = (function () {
     y6: "Адріатична моторна яхта для острівних ланцюгів і кам'яних портових міст.",
     g7: "Ранок на світлому пляжі",
     g8: "Відкритий карибський берег",
-    stat_coasts: "20 берегів",
+    stat_coasts: "10 берегів",
     stat_yachts: "15 yachts",
     fleet_sub: "П'ятнадцять приватних яхт, від 32 до 70 метрів, на 8–12 гостей, з екіпажем."
   });
@@ -1306,7 +1306,7 @@ window.__EXTRA = (function () {
     y6: "Адриатическа моторна яхта за островни вериги и каменни пристанищни градове.",
     g7: "Сутрин на светъл плаж",
     g8: "Отворен карибски бряг",
-    stat_coasts: "20 брега",
+    stat_coasts: "10 брега",
     stat_yachts: "15 yachts",
     fleet_sub: "Петнадесет частни яхти, от 32 до 70 метра, за 8–12 гости, с екипаж."
   });
@@ -1325,20 +1325,20 @@ window.__EXTRA = (function () {
     if (/^[0-9]*\s*yachts?$/i.test(String(row.stat_yachts || "")) || /6\s/.test(String(row.stat_yachts || ""))) {
       if (lang === "en" || String(row.stat_yachts).toLowerCase().includes("yacht")) row.stat_yachts = en.stat_yachts;
     }
-    // Align coast count copy to DESTS.length (20). Stats bar also rewrites via app.js.
-    const coastTpl = String(row.stat_coasts || en.stat_coasts || "20 coasts");
-    row.stat_coasts = coastTpl.replace(/[0-9\u0660-\u0669\u06F0-\u06F9\u09E6-\u09EF]+/, "20");
+    // Align coast count copy to DESTS.length (10). Stats bar also rewrites via app.js.
+    const coastTpl = String(row.stat_coasts || en.stat_coasts || "10 coasts");
+    row.stat_coasts = coastTpl.replace(/[0-9\u0660-\u0669\u06F0-\u06F9\u09E6-\u09EF]+/, "10");
     if (!row.stat_coasts) row.stat_coasts = en.stat_coasts;
   });
   pack.zh.stat_yachts = "15 艘游艇";
-  pack.zh.stat_coasts = "20 处海岸";
+  pack.zh.stat_coasts = "10 处海岸";
   pack.zh.fleet_sub = "十五艘豪华私人游艇，28 米至 70 米，可接待 10 至 30 位客人，船员随船。";
   pack.zh.photos = "张照片";
   pack.zh.per_day = "天";
   pack.zh.date_ph = "YYYY-MM-DD";
   if (pack["zh-TW"]) {
     pack["zh-TW"].stat_yachts = "15 艘遊艇";
-    pack["zh-TW"].stat_coasts = "20 處海岸";
+    pack["zh-TW"].stat_coasts = "10 處海岸";
     pack["zh-TW"].fleet_sub = "十五艘豪華私人遊艇，28 公尺至 70 公尺，可接待 10 至 30 位客人，船員隨船。";
     pack["zh-TW"].photos = "張照片";
     pack["zh-TW"].per_day = "天";
@@ -1346,7 +1346,7 @@ window.__EXTRA = (function () {
   }
   if (pack.ms) {
     pack.ms.stat_yachts = "15 yat";
-    pack.ms.stat_coasts = "20 pantai";
+    pack.ms.stat_coasts = "10 pantai";
     pack.ms.fleet_sub = "Lima belas yat mewah persendirian, 28 hingga 70 meter, untuk 10 hingga 30 tetamu, anak kapal disertakan.";
     pack.ms.photos = "foto";
     pack.ms.per_day = "hari";
