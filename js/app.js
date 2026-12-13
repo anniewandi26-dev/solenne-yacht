@@ -30,6 +30,13 @@
     lastKey: ""
   };
 
+  function storageGet(store, key) {
+    try { return store.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(store, key, value) {
+    try { store.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
   function svg(body) {
     return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
   }
@@ -242,14 +249,12 @@
           id="heroSea"
           class="hero-video"
           poster="${esc(poster)}"
-          autoplay
           muted
           loop
           playsinline
-          preload="metadata"
-        >
-          <source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">
-        </video>
+          webkit-playsinline
+          preload="none"
+        ></video>
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -564,24 +569,36 @@
     if (!video) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      video.removeAttribute("autoplay");
       video.pause();
       video.classList.remove("is-ready");
       return;
     }
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "metadata";
+    if (!video.querySelector("source") && !video.getAttribute("src")) {
+      const source = document.createElement("source");
+      source.src = "images/ad/solenne-ad-sea.mp4";
+      source.type = "video/mp4";
+      video.appendChild(source);
+    }
     const markReady = () => video.classList.add("is-ready");
+    video.addEventListener("playing", markReady, { once: true });
     video.addEventListener("loadeddata", markReady, { once: true });
     video.addEventListener("canplay", markReady, { once: true });
     video.addEventListener("error", () => {
       video.classList.remove("is-ready");
-      video.removeAttribute("src");
-      video.load();
     }, { once: true });
     const tryPlay = () => {
       const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
     tryPlay();
+    document.addEventListener("pointerdown", tryPlay, { once: true });
   }
 
   function render() {
@@ -637,7 +654,7 @@
     state.lang = lang;
     state.sheet = null;
     state.langQuery = "";
-    localStorage.setItem("velamarine-lang", lang);
+    storageSet(localStorage, "velamarine-lang", lang);
     render();
   }
 
@@ -645,9 +662,9 @@
     state.mode = "auto";
     state.sheet = null;
     state.langQuery = "";
-    localStorage.setItem("velamarine-lang", "auto");
+    storageSet(localStorage, "velamarine-lang", "auto");
     let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
+    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
     if (cached && cached.code) applyGeo(cached);
     else state.lang = fromNavigator();
     render();
@@ -751,7 +768,7 @@
       if (bootEl) bootEl.insertAdjacentHTML("beforeend", "<p>Translations did not load.</p>");
       return;
     }
-    const pref = localStorage.getItem("velamarine-lang");
+    const pref = storageGet(localStorage, "velamarine-lang");
     if (pref && pref !== "auto" && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
@@ -760,7 +777,7 @@
     }
     state.mode = "auto";
     let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
+    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
     if (cached && cached.code) {
       applyGeo(cached);
       render();
@@ -772,14 +789,14 @@
     ]);
     if (state.mode !== "auto") return;
     if (geo) {
-      sessionStorage.setItem("velamarine-geo", JSON.stringify(geo));
+      storageSet(sessionStorage, "velamarine-geo", JSON.stringify(geo));
       applyGeo(geo);
     } else {
       state.geoStatus = "fail";
       state.lang = fromNavigator();
       detectCountry().then((late) => {
         if (late && state.mode === "auto" && state.geoStatus === "fail") {
-          sessionStorage.setItem("velamarine-geo", JSON.stringify(late));
+          storageSet(sessionStorage, "velamarine-geo", JSON.stringify(late));
           applyGeo(late);
           render();
         }

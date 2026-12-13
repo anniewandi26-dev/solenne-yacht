@@ -1,14 +1,13 @@
 (function () {
   const RTL = new Set(["ar", "he", "fa", "ur"]);
-  const LOCALE = {
-    en: "en-GB", zh: "zh-CN", "zh-TW": "zh-TW", ja: "ja-JP", ko: "ko-KR",
-    es: "es-ES", fr: "fr-FR", de: "de-DE", it: "it-IT", pt: "pt-PT",
-    ru: "ru-RU", ar: "ar", hi: "hi-IN", tr: "tr-TR", nl: "nl-NL", pl: "pl-PL",
-    sv: "sv-SE", da: "da-DK", no: "nb-NO", fi: "fi-FI", el: "el-GR", cs: "cs-CZ",
-    hu: "hu-HU", ro: "ro-RO", th: "th-TH", vi: "vi-VN", id: "id-ID", ms: "ms-MY",
-    he: "he-IL", uk: "uk-UA", fa: "fa-IR", bn: "bn-BD", ur: "ur-PK", tl: "fil-PH",
-    hr: "hr-HR", bg: "bg-BG"
+  const FALLBACK = {
+    ad_kicker: "Private charter",
+    ad_title: "A week on the water, arranged properly.",
+    ad_sub: "Crewed luxury yachts. You choose the coast. We arrange the rest.",
+    ad_cta: "Enter",
+    ad_loading: "Opening"
   };
+  const VIDEO_SRC = "images/ad/solenne-ad-sea.mp4";
 
   const COUNTRY = {};
   (window.LANGS || []).forEach((lang) => {
@@ -21,10 +20,17 @@
     loading: false
   };
 
+  function storageGet(store, key) {
+    try { return store.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(store, key, value) {
+    try { store.setItem(key, value); return true; } catch (e) { return false; }
+  }
+
   function t(key, vars) {
     const pack = (window.I18N && window.I18N[state.lang]) || {};
     const en = (window.I18N && window.I18N.en) || {};
-    let s = pack[key] || en[key] || key;
+    let s = pack[key] || en[key] || FALLBACK[key] || key;
     if (vars) {
       Object.keys(vars).forEach((k) => {
         s = s.split("{" + k + "}").join(String(vars[k]));
@@ -100,6 +106,7 @@
     const video = document.getElementById("seaVideo");
     const poster = document.getElementById("seaPoster");
     if (!video) return;
+
     const markReady = () => {
       video.classList.add("is-ready");
       if (poster) poster.classList.add("is-hidden");
@@ -111,15 +118,35 @@
       video.classList.remove("is-ready");
       if (poster) poster.classList.remove("is-hidden");
     });
+
     video.muted = true;
+    video.defaultMuted = true;
     video.setAttribute("muted", "");
     video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.preload = "none";
+
+    let started = false;
     const tryPlay = () => {
+      if (!started) {
+        started = true;
+        if (!video.getAttribute("src") && !video.querySelector("source")) {
+          const source = document.createElement("source");
+          source.src = VIDEO_SRC;
+          source.type = "video/mp4";
+          video.appendChild(source);
+        }
+        try { video.load(); } catch (e) { /* Safari may throw while detached */ }
+      }
       const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
-    tryPlay();
+
+    // Defer the ~15MB sea clip so Safari iOS can paint the splash first.
     document.addEventListener("pointerdown", tryPlay, { once: true });
+    document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+    setTimeout(tryPlay, 900);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) tryPlay();
     });
@@ -150,7 +177,6 @@
       const t = (now - t0) / 1000;
       ctx.clearRect(0, 0, w, h);
 
-      // Soft horizon shimmer over the sea band
       const bands = [
         { y: 0.58, amp: 7, len: 0.018, speed: 0.55, alpha: 0.1 },
         { y: 0.68, amp: 10, len: 0.013, speed: 0.72, alpha: 0.14 },
@@ -178,7 +204,6 @@
         ctx.fill();
       });
 
-      // Specular sparkle lines on water
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < 18; i++) {
         const x = ((Math.sin(t * 0.3 + i * 1.7) * 0.5 + 0.5) * w);
@@ -205,7 +230,8 @@
   }
 
   function goMain() {
-    window.location.href = "app.html#/";
+    const base = location.pathname.replace(/[^/]*$/, "");
+    window.location.assign(base + "app.html#/");
   }
 
   function startProgress() {
@@ -219,12 +245,11 @@
     if (btn) btn.hidden = true;
     if (wrap) wrap.hidden = false;
 
-    const duration = 10000;
+    const duration = 2200;
     const start = performance.now();
 
     function tick(now) {
       const p = Math.min(1, (now - start) / duration);
-      // Ease slightly so it doesn't feel linear-mechanical
       const eased = p < 0.85 ? (p / 0.85) * 0.92 : 0.92 + ((p - 0.85) / 0.15) * 0.08;
       const n = Math.min(100, Math.round(eased * 100));
       if (fill) fill.style.width = n + "%";
@@ -235,56 +260,67 @@
         if (fill) fill.style.width = "100%";
         if (pct) pct.textContent = "100%";
         if (bar) bar.setAttribute("aria-valuenow", "100");
-        setTimeout(goMain, 180);
+        setTimeout(goMain, 120);
       }
     }
     requestAnimationFrame(tick);
   }
 
-  async function boot() {
-    if (!window.I18N || !window.I18N.en) return;
+  function wireEnter() {
+    const btn = document.getElementById("enterBtn");
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", startProgress);
+    }
+  }
 
-    const pref = localStorage.getItem("velamarine-lang");
-    if (pref && pref !== "auto" && window.I18N[pref]) {
+  async function boot() {
+    // Always paint + wire CTA first so Safari still works if i18n/storage fail.
+    state.lang = fromNavigator();
+    applyCopy();
+    setupVideo();
+    setupWaves();
+    wireEnter();
+
+    const pref = storageGet(localStorage, "velamarine-lang");
+    if (pref && pref !== "auto" && window.I18N && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
       applyCopy();
-    } else {
-      state.mode = "auto";
-      let cached = null;
-      try { cached = JSON.parse(sessionStorage.getItem("velamarine-geo") || "null"); } catch (e) { cached = null; }
-      if (cached && cached.code) {
-        applyGeo(cached);
-        applyCopy();
-      } else {
-        state.lang = fromNavigator();
-        applyCopy();
-        const geo = await Promise.race([
-          detectCountry(),
-          new Promise((resolve) => setTimeout(() => resolve(null), 3200))
-        ]);
-        if (state.mode === "auto" && geo) {
-          sessionStorage.setItem("velamarine-geo", JSON.stringify(geo));
-          applyGeo(geo);
-          applyCopy();
-        } else if (state.mode === "auto") {
-          detectCountry().then((late) => {
-            if (late && state.mode === "auto") {
-              sessionStorage.setItem("velamarine-geo", JSON.stringify(late));
-              applyGeo(late);
-              applyCopy();
-            }
-          });
-        }
-      }
+      return;
     }
 
-    setupVideo();
-    setupWaves();
+    state.mode = "auto";
+    let cached = null;
+    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
+    if (cached && cached.code) {
+      applyGeo(cached);
+      applyCopy();
+      return;
+    }
 
-    const btn = document.getElementById("enterBtn");
-    if (btn) btn.addEventListener("click", startProgress);
+    const geo = await Promise.race([
+      detectCountry(),
+      new Promise((resolve) => setTimeout(() => resolve(null), 3200))
+    ]);
+    if (state.mode === "auto" && geo) {
+      storageSet(sessionStorage, "velamarine-geo", JSON.stringify(geo));
+      applyGeo(geo);
+      applyCopy();
+    } else if (state.mode === "auto") {
+      detectCountry().then((late) => {
+        if (late && state.mode === "auto") {
+          storageSet(sessionStorage, "velamarine-geo", JSON.stringify(late));
+          applyGeo(late);
+          applyCopy();
+        }
+      });
+    }
   }
 
-  boot();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { boot(); }, { once: true });
+  } else {
+    boot();
+  }
 })();

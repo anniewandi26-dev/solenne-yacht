@@ -27,6 +27,7 @@ a { color: inherit; }
 .app {
   width: min(480px, 100%);
   margin: 0 auto;
+  min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
   position: relative;
@@ -39,6 +40,7 @@ a { color: inherit; }
 @media (min-width: 520px) {
   body { padding: 16px 0 24px; }
   .app {
+    min-height: calc(100vh - 40px);
     min-height: calc(100dvh - 40px);
     border-radius: 28px;
     box-shadow: 0 18px 50px rgba(14, 28, 42, 0.16);
@@ -46,6 +48,7 @@ a { color: inherit; }
 }
 
 .boot {
+  min-height: 100vh;
   min-height: 100dvh;
   display: grid;
   place-items: center;
@@ -153,7 +156,9 @@ a { color: inherit; }
 .tab svg { width: 22px; height: 22px; }
 
 .hero {
+  min-height: 100vh;
   min-height: 100dvh;
+  height: 100vh;
   height: 100dvh;
   background-color: var(--deep);
   color: var(--ivory);

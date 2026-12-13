@@ -24,7 +24,9 @@ html, body {
   position: relative;
   width: min(var(--ad-phone), 100%);
   margin: 0 auto;
+  min-height: 100vh;
   min-height: 100dvh;
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   isolation: isolate;
@@ -42,6 +44,7 @@ html, body {
 
 @media (min-width: 481px) {
   body {
+    min-height: 100vh;
     min-height: 100dvh;
     display: grid;
     place-items: center;
@@ -49,7 +52,9 @@ html, body {
   .ad-stage {
     /* Tall phone-sized panel, sharp edges — not a fake device frame */
     width: var(--ad-phone);
+    height: 100vh;
     height: 100dvh;
+    min-height: 100vh;
     min-height: 100dvh;
   }
 }
