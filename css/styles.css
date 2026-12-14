@@ -407,13 +407,26 @@ h1, h2, h3 {
 
 .scroller {
   display: flex;
-  gap: 12px;
+  gap: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding: 0 16px 8px;
   scrollbar-width: none;
 }
 .scroller::-webkit-scrollbar { display: none; }
+/* Home fleet rail: one centered card per step */
+.scroller.fleet-rail {
+  gap: 0;
+  padding: 0 0 8px;
+  scroll-padding-inline: 16px;
+}
+.scroller.fleet-rail .ycard {
+  flex: 0 0 calc(100% - 32px);
+  width: calc(100% - 32px);
+  margin-inline: 16px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
 .ycard {
   flex: 0 0 78%;
   scroll-snap-align: start;

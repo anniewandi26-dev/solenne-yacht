@@ -562,7 +562,7 @@
         </div>
       </div>
       <p class="subhead">${te("fleet_sub")}</p>
-      <div class="scroller" id="fleet-scroll">${window.YACHTS.slice(0, 8).map(yachtCard).join("")}</div>
+      <div class="scroller fleet-rail" id="fleet-scroll">${window.YACHTS.slice(0, 8).map(yachtCard).join("")}</div>
     </section>
     <section class="block">
       <div class="sec-h"><h2>${te("places_title")}</h2><a href="#/places">${te("see_all")}</a></div>
@@ -1032,10 +1032,25 @@
     } else if (el.dataset.act === "scroll-prev" || el.dataset.act === "scroll-next") {
       const rail = document.getElementById(el.dataset.target || "");
       if (!rail) return;
-      const card = rail.querySelector(".ycard");
-      const step = card ? card.getBoundingClientRect().width + 12 : rail.clientWidth * 0.8;
-      const dir = el.dataset.act === "scroll-next" ? 1 : -1;
-      rail.scrollBy({ left: step * dir, behavior: "smooth" });
+      const cards = Array.from(rail.querySelectorAll(".ycard"));
+      if (!cards.length) return;
+      const mid = rail.scrollLeft + rail.clientWidth / 2;
+      let cur = 0;
+      let best = Infinity;
+      cards.forEach((card, i) => {
+        const center = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(center - mid);
+        if (dist < best) {
+          best = dist;
+          cur = i;
+        }
+      });
+      const next = el.dataset.act === "scroll-next"
+        ? Math.min(cards.length - 1, cur + 1)
+        : Math.max(0, cur - 1);
+      const target = cards[next];
+      const left = target.offsetLeft - (rail.clientWidth - target.offsetWidth) / 2;
+      rail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
     }
   });
 
