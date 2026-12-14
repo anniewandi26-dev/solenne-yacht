@@ -326,8 +326,30 @@
     const link = document.createElement("link");
     link.id = "safari-gate-css";
     link.rel = "stylesheet";
-    link.href = "css/safari-gate.css?v=59";
+    link.href = "css/safari-gate.css?v=60";
     document.head.appendChild(link);
+  }
+
+  function setupGateVideo(root) {
+    const video = root.querySelector("#safariGateVideo");
+    if (!video) return;
+    const markReady = function () { video.classList.add("is-ready"); };
+    video.addEventListener("playing", markReady, { once: true });
+    video.addEventListener("loadeddata", markReady, { once: true });
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
+    video.playsInline = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+    video.loop = true;
+    const tryPlay = function () {
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    };
+    tryPlay();
+    document.addEventListener("pointerdown", tryPlay, { once: true });
+    document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
   }
 
   function showModal(lang) {
@@ -343,16 +365,27 @@
     root.setAttribute("aria-labelledby", "safariGateTitle");
     if (rtl) root.setAttribute("dir", "rtl");
     root.innerHTML =
-      '<div class="safari-gate-card">' +
-        '<p class="safari-gate-brand">VelaMarine</p>' +
-        '<h2 id="safariGateTitle">' + escapeHtml(t.title) + "</h2>" +
-        '<p class="safari-gate-body">' + escapeHtml(t.body) + "</p>" +
-        '<p class="safari-gate-note">' + escapeHtml(t.note) + "</p>" +
-        '<button type="button" class="safari-gate-btn" id="safariGateBtn">' + escapeHtml(t.btn) + "</button>" +
+      '<div class="safari-gate-media" aria-hidden="true">' +
+        '<img src="images/ad/solenne-ad-poster.jpg" alt="">' +
+        '<video id="safariGateVideo" poster="images/ad/solenne-ad-poster.jpg" muted loop playsinline webkit-playsinline preload="metadata">' +
+          '<source src="images/ad/safari-gate-yacht.mp4" type="video/mp4">' +
+          '<source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">' +
+        "</video>" +
+        '<div class="safari-gate-haze"></div>' +
+      "</div>" +
+      '<div class="safari-gate-shell">' +
+        '<div class="safari-gate-card">' +
+          '<p class="safari-gate-brand">VelaMarine</p>' +
+          '<h2 id="safariGateTitle">' + escapeHtml(t.title) + "</h2>" +
+          '<p class="safari-gate-body">' + escapeHtml(t.body) + "</p>" +
+          '<p class="safari-gate-note">' + escapeHtml(t.note) + "</p>" +
+          '<button type="button" class="safari-gate-btn" id="safariGateBtn">' + escapeHtml(t.btn) + "</button>" +
+        "</div>" +
       "</div>";
     document.body.appendChild(root);
     document.documentElement.classList.add("safari-gate-lock");
     document.body.classList.add("safari-gate-lock");
+    setupGateVideo(root);
 
     // Non-dismissible: block backdrop interaction and Escape.
     root.addEventListener("click", function (e) {

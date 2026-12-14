@@ -1,4 +1,4 @@
-/* Blocking Safari preference gate — matches VelaMarine navy / ivory / gold. */
+/* Blocking Safari gate — phone-sized, translucent card, yacht video background. */
 html.safari-gate-lock,
 body.safari-gate-lock {
   overflow: hidden !important;
@@ -11,69 +11,116 @@ body.safari-gate-lock {
   z-index: 100000;
   display: grid;
   place-items: center;
-  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
-  background:
-    radial-gradient(120% 80% at 50% 0%, rgba(246, 240, 228, 0.22), transparent 55%),
-    linear-gradient(165deg, rgba(10, 30, 48, 0.94), rgba(18, 58, 82, 0.96) 55%, rgba(8, 22, 36, 0.98));
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #0a1e30;
   font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
   color: #f3f0e8;
 }
 
+.safari-gate-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.safari-gate-media video,
+.safari-gate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.safari-gate-media video {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.safari-gate-media video.is-ready {
+  opacity: 1;
+}
+
+.safari-gate-haze {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 30, 48, 0.35), rgba(10, 30, 48, 0.55) 45%, rgba(8, 22, 36, 0.72)),
+    radial-gradient(90% 60% at 50% 100%, rgba(166, 124, 82, 0.18), transparent 55%);
+}
+
+/* Phone-width column */
+.safari-gate-shell {
+  position: relative;
+  z-index: 1;
+  width: min(390px, 100%);
+  max-height: min(844px, 100dvh);
+  display: grid;
+  place-items: center;
+}
+
 .safari-gate-card {
-  width: min(400px, 100%);
-  padding: 28px 24px 24px;
-  border-radius: 20px;
-  background: linear-gradient(165deg, rgba(243, 240, 232, 0.98), rgba(238, 243, 245, 0.96));
-  border: 1px solid rgba(166, 124, 82, 0.35);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 22px 18px 18px;
+  border-radius: 22px;
+  /* Semi-transparent frosted frame */
+  background: rgba(243, 240, 232, 0.42);
+  border: 1px solid rgba(243, 240, 232, 0.55);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
   color: #0e1c2a;
 }
 
 .safari-gate-brand {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: Fraunces, "Noto Sans SC", serif;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 560;
   letter-spacing: -0.02em;
   color: #123a52;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .safari-gate-card h2 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", serif;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 560;
   letter-spacing: -0.03em;
   line-height: 1.2;
-  color: #123a52;
+  color: #0a1e30;
 }
 
 .safari-gate-body {
-  margin: 0 0 12px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #0e1c2a;
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(14, 28, 42, 0.92);
 }
 
 .safari-gate-note {
-  margin: 0 0 20px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: #5b6c79;
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(91, 108, 121, 0.95);
 }
 
 .safari-gate-btn {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 14px 18px;
+  padding: 13px 16px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #123a52, #0a1e30);
+  background: linear-gradient(135deg, rgba(18, 58, 82, 0.95), rgba(10, 30, 48, 0.98));
   color: #f3f0e8;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
@@ -82,4 +129,10 @@ body.safari-gate-lock {
 
 .safari-gate-btn:active {
   transform: scale(0.985);
+}
+
+@media (min-width: 520px) {
+  .safari-gate-shell {
+    width: 390px;
+  }
 }
