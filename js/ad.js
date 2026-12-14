@@ -191,18 +191,26 @@
 
   function badManualConflict(manualLang, geo) {
     if (!manualLang || manualLang === "auto" || !geo || !geo.code) return false;
-    const allowed = regionLangs(geo.code);
-    if (!allowed.length) return false;
-    return allowed.indexOf(manualLang) === -1;
+    const ipLang = langFromCountry(geo.code);
+    if (!ipLang) return false;
+    // Strict IP: any manual language that is not the country default is cleared.
+    return manualLang !== ipLang;
   }
 
   function migrateLangStorage() {
-    const flag = "velamarine-ip-v48";
+    const flag = "velamarine-ip-v56";
     if (storageGet(localStorage, flag)) return;
     storageSet(localStorage, flag, "1");
     storageRemove(localStorage, LANG_KEY);
     storageRemove(localStorage, LEGACY_LANG);
     clearGeoCache();
+  }
+
+  function bootLangGuess() {
+    // Prefer timezone country over browser UI language (Chinese browser in MY must not force 华语).
+    const tz = countryFromTimezone();
+    if (tz) return pickLangForCountry(tz);
+    return "en";
   }
 
   function clearGeoCache() {
@@ -489,14 +497,14 @@
   }
 
   async function boot() {
-    // Always paint + wire CTA first so Safari still works if i18n/storage fail.
-    state.lang = fromNavigator();
+    // Paint from timezone/IP guess first — never browser Chinese while geo is pending.
+    migrateLangStorage();
+    state.lang = bootLangGuess();
     applyCopy();
     setupVideo();
     setupWaves();
     wireEnter();
 
-    migrateLangStorage();
     const pref = readLangPref();
     if (pref && pref !== "auto" && window.I18N && window.I18N[pref]) {
       state.mode = "manual";
@@ -525,6 +533,7 @@
       applyGeo(geo);
       applyCopy();
     } else if (state.mode === "auto") {
+      // Keep timezone guess; do not fall back to browser Chinese.
       detectCountry().then((late) => {
         const geo2 = late || fallbackGeo();
         if (geo2 && state.mode === "auto") {

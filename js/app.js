@@ -262,17 +262,16 @@
     return c.signal;
   }
 
-  // Manual pick sticks — clear when it cannot belong to the IP region (stuck test language).
+  // Strict IP: clear manual pick when it is not the country default language.
   function badManualConflict(manualLang, geo) {
     if (!manualLang || manualLang === "auto" || !geo || !geo.code) return false;
-    const allowed = regionLangs(geo.code);
-    if (!allowed.length) return false;
-    if (allowed.indexOf(manualLang) !== -1) return false;
-    return true;
+    const ipLang = langFromCountry(geo.code);
+    if (!ipLang) return false;
+    return manualLang !== ipLang;
   }
 
   function migrateLangStorage() {
-    const flag = "velamarine-ip-v48";
+    const flag = "velamarine-ip-v56";
     if (storageGet(localStorage, flag)) return;
     storageSet(localStorage, flag, "1");
     storageRemove(localStorage, LANG_KEY);
@@ -405,7 +404,8 @@
       return true;
     }
     state.geoStatus = "fail";
-    state.lang = fromNavigator();
+    const tzGeo = fallbackGeo();
+    state.lang = tzGeo ? pickLangForCountry(tzGeo.code) : "en";
     detectCountry().then((late) => {
       if (state.mode !== "auto" || state.geoStatus !== "fail") return;
       const geo2 = late || fallbackGeo();
@@ -984,7 +984,8 @@
     storageRemove(localStorage, LEGACY_LANG);
     clearGeoCache();
     state.geoStatus = "pending";
-    state.lang = fromNavigator();
+    const tzGeo = fallbackGeo();
+    state.lang = tzGeo ? pickLangForCountry(tzGeo.code) : "en";
     render();
     resolveAutoLang({ preferCache: false }).then(() => {
       if (state.mode === "auto") render();
