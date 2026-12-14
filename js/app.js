@@ -235,14 +235,9 @@
     return def ? [def] : [];
   }
 
+  // Strict rule: language follows the IP country map only (MY → ms, CN → zh, JP → ja…).
   function pickLangForCountry(code) {
-    const c = String(code || "").toUpperCase();
-    const allowed = regionLangs(c);
-    const navList = navigatorLangs();
-    for (const nav of navList) {
-      if (allowed.indexOf(nav) !== -1) return nav;
-    }
-    return langFromCountry(c) || fromNavigator();
+    return langFromCountry(code) || fromNavigator();
   }
 
   function countryFromTimezone() {
@@ -277,7 +272,7 @@
   }
 
   function migrateLangStorage() {
-    const flag = "velamarine-ip-v47";
+    const flag = "velamarine-ip-v48";
     if (storageGet(localStorage, flag)) return;
     storageSet(localStorage, flag, "1");
     storageRemove(localStorage, LANG_KEY);
