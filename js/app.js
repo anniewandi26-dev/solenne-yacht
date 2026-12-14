@@ -534,10 +534,6 @@
           <p class="lede">${te("hero_sub")}</p>
         </div>
         <div class="hero-actions">
-          <div class="cta-row">
-            <a class="btn solid" href="#/book">${te("cta_book")}</a>
-            <a class="btn ghost" href="#/fleet">${te("cta_fleet")}</a>
-          </div>
           <form class="finder" data-act="search">
             <label>${te("field_coast")}
               <select name="region">${regionOptions(state.filters.region)}</select>
@@ -558,9 +554,15 @@
       </div>
     </section>
     <section class="block">
-      <div class="sec-h"><h2>${te("fleet_title")}</h2><a href="#/fleet">${te("see_all")}</a></div>
+      <div class="sec-h">
+        <h2>${te("fleet_title")}</h2>
+        <div class="scroll-btns">
+          <button type="button" class="scroll-btn" data-act="scroll-prev" data-target="fleet-scroll" aria-label="Prev">‹</button>
+          <button type="button" class="scroll-btn" data-act="scroll-next" data-target="fleet-scroll" aria-label="Next">›</button>
+        </div>
+      </div>
       <p class="subhead">${te("fleet_sub")}</p>
-      <div class="scroller">${window.YACHTS.slice(0, 8).map(yachtCard).join("")}</div>
+      <div class="scroller" id="fleet-scroll">${window.YACHTS.slice(0, 8).map(yachtCard).join("")}</div>
     </section>
     <section class="block">
       <div class="sec-h"><h2>${te("places_title")}</h2><a href="#/places">${te("see_all")}</a></div>
@@ -1027,6 +1029,13 @@
         ? Math.min(max, cur + 1)
         : Math.max(0, cur - 1);
       shots.scrollTo({ left: w * next, behavior: "smooth" });
+    } else if (el.dataset.act === "scroll-prev" || el.dataset.act === "scroll-next") {
+      const rail = document.getElementById(el.dataset.target || "");
+      if (!rail) return;
+      const card = rail.querySelector(".ycard");
+      const step = card ? card.getBoundingClientRect().width + 12 : rail.clientWidth * 0.8;
+      const dir = el.dataset.act === "scroll-next" ? 1 : -1;
+      rail.scrollBy({ left: step * dir, behavior: "smooth" });
     }
   });
 

@@ -371,6 +371,26 @@ h1, h2, h3 {
 }
 .sec-h h2 { margin: 0; font-size: 28px; }
 .sec-h a { color: var(--coral); font-size: 13px; font-weight: 700; text-decoration: none; }
+.scroll-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.scroll-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 58, 82, 0.18);
+  background: #fff;
+  color: var(--sea);
+  font-size: 22px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(14, 28, 42, 0.06);
+}
+.scroll-btn:active { transform: scale(0.96); }
 .subhead { margin: -4px 16px 12px; color: var(--muted); font-size: 14px; line-height: 1.4; }
 
 .stats {
