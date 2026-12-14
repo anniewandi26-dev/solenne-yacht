@@ -858,18 +858,30 @@
     </header>`;
   }
 
+  function appPageUrl(hashPath) {
+    // Same SPA file, different hash — opens as a new browser tab without a new HTML file.
+    let base = String(location.href || "").split("#")[0];
+    if (!/app\.html$/i.test(base)) {
+      base = base.replace(/[^/]*$/, "") + "app.html";
+    }
+    return base + hashPath;
+  }
+
   function tabbar(name) {
     const current = name === "yacht" ? "fleet" : name === "place" ? "places" : name;
     const items = [
-      ["home", "nav_home", "#/", ICON.home],
-      ["fleet", "nav_fleet", "#/fleet", ICON.fleet],
-      ["places", "nav_places", "#/places", ICON.pin],
-      ["gallery", "nav_gallery", "#/gallery", ICON.image],
-      ["book", "nav_book", "#/book", ICON.book]
+      ["home", "nav_home", "#/", false],
+      ["fleet", "nav_fleet", "#/fleet", true],
+      ["places", "nav_places", "#/places", true],
+      ["gallery", "nav_gallery", "#/gallery", true],
+      ["book", "nav_book", "#/book", true]
     ];
-    return `<nav class="tab">${items.map(([id, key, href, icon]) => {
+    const icons = { home: ICON.home, fleet: ICON.fleet, places: ICON.pin, gallery: ICON.image, book: ICON.book };
+    return `<nav class="tab">${items.map(([id, key, hash, newTab]) => {
       const on = current === id ? ' aria-current="page"' : "";
-      return `<a href="${href}"${on}>${icon}<span>${te(key)}</span></a>`;
+      const href = newTab ? appPageUrl(hash) : hash;
+      const blank = newTab ? ' target="_blank" rel="noopener"' : "";
+      return `<a href="${esc(href)}"${blank}${on}>${icons[id]}<span>${te(key)}</span></a>`;
     }).join("")}</nav>`;
   }
 
