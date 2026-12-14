@@ -565,6 +565,7 @@
     <section class="block">
       <div class="sec-h"><h2>${te("places_title")}</h2><a href="#/places">${te("see_all")}</a></div>
       <p class="subhead">${te("places_sub")}</p>
+      <p class="trip-hint">${te("places_trip_hint")} <a href="#/places">${te("trip_teaser")}</a></p>
       ${window.DESTS.slice(0, 5).map(placeCard).join("")}
     </section>
     <section class="block">
@@ -602,7 +603,8 @@
 
   function placesPage() {
     // Always list every destination—no region filter on this page.
-    return `<header class="page-h"><h1>${te("places_title")}</h1><p>${te("places_sub")}</p></header>
+    return `<header class="page-h"><h1>${te("places_title")}</h1><p>${te("places_sub")}</p>
+      <p class="trip-hint">${te("places_trip_hint")}</p></header>
       ${window.DESTS.map(placeCard).join("")}
       ${footer()}`;
   }
@@ -626,6 +628,47 @@
     }).join("");
   }
 
+  function formatTripDays(raw) {
+    return String(raw || "")
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => `<p class="trip-day">${esc(line)}</p>`)
+      .join("");
+  }
+
+  function tripSection(d) {
+    const p = destPrefix(d);
+    const trip3 = t(p + "_trip3");
+    const trip5 = t(p + "_trip5");
+    const trip7 = t(p + "_trip7");
+    const highs = t(p + "_highlights");
+    if (!trip3 || trip3 === p + "_trip3") return "";
+    const plans = [
+      ["trip_3d", trip3],
+      ["trip_5d", trip5],
+      ["trip_7d", trip7]
+    ].map(([labelKey, body]) => {
+      if (!body) return "";
+      return `<article class="trip-plan">
+        <h3>${te(labelKey)}</h3>
+        ${formatTripDays(body)}
+      </article>`;
+    }).join("");
+    const list = String(highs || "")
+      .split("|")
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .map((item) => `<li>${esc(item)}</li>`)
+      .join("");
+    return `<section class="coast-sec trip-block">
+      <h2>${te("trip_title")}</h2>
+      <p class="prose">${te("trip_sub")}</p>
+      <div class="trip-plans">${plans}</div>
+      ${list ? `<h3 class="trip-hi-title">${te("trip_highlights")}</h3><ul class="trip-hi">${list}</ul>` : ""}
+    </section>`;
+  }
+
   function placePage(id) {
     const d = window.DESTS.find((item) => item.id === id);
     if (!d) {
@@ -637,6 +680,7 @@
         <p class="pill-row"><span class="pill">${te("region_" + d.region)}</span></p>
         <h1>${te(d.name)}</h1>
         <p class="coast-lede">${te(d.desc)}</p>
+        ${tripSection(d)}
         ${coastSections(d)}
         <a class="btn coral" href="#/fleet" data-region="${esc(d.region)}">${te("see_yachts_here")}</a>
       </div>

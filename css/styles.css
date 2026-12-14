@@ -601,6 +601,60 @@ h1, h2, h3 {
 }
 .coast-sec .prose { margin: 0; }
 
+.trip-hint {
+  margin: 8px 16px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.page-h .trip-hint { margin: 8px 0 0; }
+.trip-hint a {
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration: none;
+}
+.trip-block { margin-top: 4px; }
+.trip-plans {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+.trip-plan {
+  padding: 12px 0 2px;
+  border-top: 1px solid rgba(18, 58, 82, 0.12);
+}
+.trip-plan h3 {
+  margin: 0 0 8px;
+  font-family: Outfit, "Noto Sans SC", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sea);
+}
+.trip-day {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.trip-day:last-child { margin-bottom: 0; }
+.trip-hi-title {
+  margin: 16px 0 8px;
+  font-family: Fraunces, "Noto Sans SC", serif;
+  font-size: 16px;
+  font-weight: 560;
+}
+.trip-hi {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 .page-kicker {
   margin: 0 0 6px;
   color: var(--sea);
