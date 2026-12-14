@@ -437,11 +437,16 @@
   }
 
   function regionOptions(current) {
-    const have = new Set(window.YACHTS.map((y) => y.region).concat(window.DESTS.map((d) => d.region)));
-    const opts = [`<option value="all"${current === "all" ? " selected" : ""}>${te("all")}</option>`];
-    ["med", "adriatic", "caribbean", "indian", "sea", "pacific"].forEach((r) => {
-      if (!have.has(r)) return;
-      opts.push(`<option value="${r}"${current === r ? " selected" : ""}>${te("region_" + r)}</option>`);
+    // List every coast destination (same count as "10 pantai"), not just region buckets.
+    const opts = [`<option value="all"${!current || current === "all" ? " selected" : ""}>${te("all")}</option>`];
+    let regionHit = false;
+    (window.DESTS || []).forEach((d) => {
+      let isOn = current === d.id;
+      if (!isOn && current === d.region && !(window.DESTS || []).some((x) => x.id === current) && !regionHit) {
+        isOn = true;
+        regionHit = true;
+      }
+      opts.push(`<option value="${esc(d.id)}"${isOn ? " selected" : ""}>${te(d.name)}</option>`);
     });
     return opts.join("");
   }
@@ -461,9 +466,18 @@
     return html;
   }
 
+  function filterRegionCode() {
+    const raw = state.filters.region;
+    if (!raw || raw === "all") return "all";
+    const dest = (window.DESTS || []).find((d) => d.id === raw);
+    if (dest) return dest.region;
+    return raw;
+  }
+
   function filteredYachts() {
+    const region = filterRegionCode();
     return window.YACHTS.filter((y) => {
-      if (state.filters.region !== "all" && y.region !== state.filters.region) return false;
+      if (region !== "all" && y.region !== region) return false;
       if (state.filters.guests && y.guests < state.filters.guests) return false;
       return true;
     });
