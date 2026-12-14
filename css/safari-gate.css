@@ -1,0 +1,85 @@
+/* Blocking Safari preference gate — matches VelaMarine navy / ivory / gold. */
+html.safari-gate-lock,
+body.safari-gate-lock {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+.safari-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(246, 240, 228, 0.22), transparent 55%),
+    linear-gradient(165deg, rgba(10, 30, 48, 0.94), rgba(18, 58, 82, 0.96) 55%, rgba(8, 22, 36, 0.98));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
+  color: #f3f0e8;
+}
+
+.safari-gate-card {
+  width: min(400px, 100%);
+  padding: 28px 24px 24px;
+  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(243, 240, 232, 0.98), rgba(238, 243, 245, 0.96));
+  border: 1px solid rgba(166, 124, 82, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  color: #0e1c2a;
+}
+
+.safari-gate-brand {
+  margin: 0 0 14px;
+  font-family: Fraunces, "Noto Sans SC", serif;
+  font-size: 22px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: #123a52;
+}
+
+.safari-gate-card h2 {
+  margin: 0 0 12px;
+  font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", serif;
+  font-size: 26px;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #123a52;
+}
+
+.safari-gate-body {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0e1c2a;
+}
+
+.safari-gate-note {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #5b6c79;
+}
+
+.safari-gate-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #123a52, #0a1e30);
+  color: #f3f0e8;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(18, 58, 82, 0.28);
+}
+
+.safari-gate-btn:active {
+  transform: scale(0.985);
+}

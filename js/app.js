@@ -1152,6 +1152,7 @@
     storageSet(localStorage, LANG_KEY, "auto");
     await resolveAutoLang({ preferCache: false });
     if (state.mode === "auto") render();
+    if (typeof window.__velaRefreshSafariGate === "function") window.__velaRefreshSafariGate();
   }
 
   boot();

@@ -541,8 +541,10 @@
           applyGeo(geo2);
           applyCopy();
         }
+        if (typeof window.__velaRefreshSafariGate === "function") window.__velaRefreshSafariGate();
       });
     }
+    if (typeof window.__velaRefreshSafariGate === "function") window.__velaRefreshSafariGate();
   }
 
   if (document.readyState === "loading") {
