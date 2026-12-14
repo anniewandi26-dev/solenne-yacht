@@ -14,6 +14,11 @@
     (lang.countries || []).forEach((code) => { COUNTRY[code] = lang.id; });
   });
 
+  const LANG_KEY = "velamarine-lang";
+  const GEO_KEY = "velamarine-geo";
+  const LEGACY_LANG = "solenne-lang";
+  const LEGACY_GEO = "solenne-geo";
+
   const state = {
     lang: "en",
     mode: "auto",
@@ -25,6 +30,44 @@
   }
   function storageSet(store, key, value) {
     try { store.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function storageRemove(store, key) {
+    try { store.removeItem(key); } catch (e) { /* private mode */ }
+  }
+
+  function readLangPref() {
+    let pref = storageGet(localStorage, LANG_KEY);
+    if (!pref) {
+      pref = storageGet(localStorage, LEGACY_LANG);
+      if (pref) {
+        storageSet(localStorage, LANG_KEY, pref);
+        storageRemove(localStorage, LEGACY_LANG);
+      }
+    }
+    return pref;
+  }
+
+  function readGeoCache() {
+    let raw = storageGet(sessionStorage, GEO_KEY);
+    if (!raw) {
+      raw = storageGet(sessionStorage, LEGACY_GEO);
+      if (raw) {
+        storageSet(sessionStorage, GEO_KEY, raw);
+        storageRemove(sessionStorage, LEGACY_GEO);
+      }
+    }
+    if (!raw) return null;
+    try {
+      const geo = JSON.parse(raw);
+      return geo && geo.code ? geo : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeGeoCache(geo) {
+    storageSet(sessionStorage, GEO_KEY, JSON.stringify(geo));
+    storageRemove(sessionStorage, LEGACY_GEO);
   }
 
   function t(key, vars) {
@@ -67,31 +110,58 @@
     return c.signal;
   }
 
+  function badManualConflict(manualLang, geo) {
+    if (!manualLang || manualLang === "auto" || !geo || !geo.code) return false;
+    const ipLang = langFromCountry(geo.code);
+    if (!ipLang || ipLang === manualLang) return false;
+    return manualLang === "ja" && geo.code !== "JP";
+  }
+
   async function detectCountry() {
     const jobs = [
       async () => {
-        const r = await fetch("https://ipwho.is/", { signal: abortAfter(3500) });
+        const r = await fetch("https://ipwho.is/", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || d.success === false || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
       },
       async () => {
-        const r = await fetch("https://api.country.is/", { signal: abortAfter(3500) });
+        const r = await fetch("https://api.country.is/", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || !d.country) throw new Error("no");
         return { code: String(d.country).toUpperCase(), place: "" };
       },
       async () => {
-        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(3500) });
+        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
+      },
+      async () => {
+        const r = await fetch("https://ipapi.co/json/", { signal: abortAfter(2800) });
+        const d = await r.json();
+        if (!d || d.error || !d.country_code) throw new Error("no");
+        return { code: String(d.country_code).toUpperCase(), place: d.country_name || "" };
       }
     ];
-    for (const job of jobs) {
-      try { return await job(); } catch (e) { /* next lookup */ }
-    }
-    return null;
+    return await new Promise((resolve) => {
+      let left = jobs.length;
+      let settled = false;
+      const finish = (geo) => {
+        if (settled) return;
+        settled = true;
+        resolve(geo);
+      };
+      jobs.forEach((job) => {
+        job().then((geo) => {
+          if (geo && geo.code) finish(geo);
+        }).catch(() => { /* next provider may win */ }).then(() => {
+          left -= 1;
+          if (left <= 0) finish(null);
+        });
+      });
+      setTimeout(() => finish(null), 3200);
+    });
   }
 
   function applyCopy() {
@@ -282,35 +352,52 @@
     setupWaves();
     wireEnter();
 
-    const pref = storageGet(localStorage, "velamarine-lang");
+    const pref = readLangPref();
     if (pref && pref !== "auto" && window.I18N && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
       applyCopy();
+      detectCountry().then((geo) => {
+        if (!geo) return;
+        writeGeoCache(geo);
+        if (badManualConflict(pref, geo) && state.mode === "manual" && state.lang === pref) {
+          state.mode = "auto";
+          storageSet(localStorage, LANG_KEY, "auto");
+          storageRemove(localStorage, LEGACY_LANG);
+          applyGeo(geo);
+          applyCopy();
+        }
+      });
       return;
     }
 
     state.mode = "auto";
-    let cached = null;
-    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
-    if (cached && cached.code) {
+    storageSet(localStorage, LANG_KEY, "auto");
+    const cached = readGeoCache();
+    if (cached) {
       applyGeo(cached);
       applyCopy();
+      detectCountry().then((fresh) => {
+        if (!fresh || state.mode !== "auto") return;
+        writeGeoCache(fresh);
+        const next = langFromCountry(fresh.code) || state.lang;
+        if (next !== state.lang) {
+          applyGeo(fresh);
+          applyCopy();
+        }
+      });
       return;
     }
 
-    const geo = await Promise.race([
-      detectCountry(),
-      new Promise((resolve) => setTimeout(() => resolve(null), 3200))
-    ]);
+    const geo = await detectCountry();
     if (state.mode === "auto" && geo) {
-      storageSet(sessionStorage, "velamarine-geo", JSON.stringify(geo));
+      writeGeoCache(geo);
       applyGeo(geo);
       applyCopy();
     } else if (state.mode === "auto") {
       detectCountry().then((late) => {
         if (late && state.mode === "auto") {
-          storageSet(sessionStorage, "velamarine-geo", JSON.stringify(late));
+          writeGeoCache(late);
           applyGeo(late);
           applyCopy();
         }

@@ -10,7 +10,7 @@
   --ivory: #f3f0e8;
   --mist: #c5d0d8;
   --deep: #0a1e30;
-  --top-h: calc(56px + env(safe-area-inset-top));
+  --top-h: calc(68px + env(safe-area-inset-top));
   --nav-h: calc(62px + env(safe-area-inset-bottom));
   color-scheme: light;
   font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
@@ -79,7 +79,7 @@ a { color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: calc(8px + env(safe-area-inset-top)) 14px 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 12px;
 }
 .top.on-dark {
   color: var(--ivory);
@@ -94,36 +94,40 @@ a { color: inherit; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
-  letter-spacing: 0.03em;
-  font-size: 17px;
+  letter-spacing: 0.02em;
+  font-size: 26px;
   font-weight: 700;
   font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", serif;
   line-height: 1;
 }
 .brand span { font-size: inherit; }
 .brand svg {
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  stroke-width: 1.85;
+  stroke-width: 2;
 }
 .top.on-dark .brand {
-  color: #f8f0dc;
+  color: #fff4d6;
   text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.55),
-    0 0 20px rgba(232, 213, 168, 0.28);
+    0 1px 3px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(255, 230, 160, 0.45),
+    0 0 36px rgba(236, 200, 110, 0.28);
 }
 .top.on-dark .brand svg {
-  color: #ecd9a6;
-  filter: drop-shadow(0 0 7px rgba(236, 217, 166, 0.45));
+  color: #f3d78a;
+  filter: drop-shadow(0 0 10px rgba(243, 215, 138, 0.7));
 }
 .top.on-light .brand {
   color: var(--deep);
+  font-size: 24px;
 }
 .top.on-light .brand svg {
-  color: #1a5a7a;
+  width: 36px;
+  height: 36px;
+  color: #154d6b;
 }
 .langbtn {
   max-width: 46%;

@@ -15,6 +15,11 @@
     (lang.countries || []).forEach((code) => { COUNTRY[code] = lang.id; });
   });
 
+  const LANG_KEY = "velamarine-lang";
+  const GEO_KEY = "velamarine-geo";
+  const LEGACY_LANG = "solenne-lang";
+  const LEGACY_GEO = "solenne-geo";
+
   const state = {
     lang: "en",
     mode: "auto",
@@ -35,6 +40,49 @@
   }
   function storageSet(store, key, value) {
     try { store.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function storageRemove(store, key) {
+    try { store.removeItem(key); } catch (e) { /* private mode */ }
+  }
+
+  function readLangPref() {
+    let pref = storageGet(localStorage, LANG_KEY);
+    if (!pref) {
+      pref = storageGet(localStorage, LEGACY_LANG);
+      if (pref) {
+        storageSet(localStorage, LANG_KEY, pref);
+        storageRemove(localStorage, LEGACY_LANG);
+      }
+    }
+    return pref;
+  }
+
+  function readGeoCache() {
+    let raw = storageGet(sessionStorage, GEO_KEY);
+    if (!raw) {
+      raw = storageGet(sessionStorage, LEGACY_GEO);
+      if (raw) {
+        storageSet(sessionStorage, GEO_KEY, raw);
+        storageRemove(sessionStorage, LEGACY_GEO);
+      }
+    }
+    if (!raw) return null;
+    try {
+      const geo = JSON.parse(raw);
+      return geo && geo.code ? geo : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeGeoCache(geo) {
+    storageSet(sessionStorage, GEO_KEY, JSON.stringify(geo));
+    storageRemove(sessionStorage, LEGACY_GEO);
+  }
+
+  function clearGeoCache() {
+    storageRemove(sessionStorage, GEO_KEY);
+    storageRemove(sessionStorage, LEGACY_GEO);
   }
 
   function svg(body) {
@@ -133,31 +181,96 @@
     return c.signal;
   }
 
+  // Manual pick sticks — unless it conflicts badly with IP (e.g. ja outside Japan).
+  function badManualConflict(manualLang, geo) {
+    if (!manualLang || manualLang === "auto" || !geo || !geo.code) return false;
+    const ipLang = langFromCountry(geo.code);
+    if (!ipLang || ipLang === manualLang) return false;
+    return manualLang === "ja" && geo.code !== "JP";
+  }
+
   async function detectCountry() {
     const jobs = [
       async () => {
-        const r = await fetch("https://ipwho.is/", { signal: abortAfter(3500) });
+        const r = await fetch("https://ipwho.is/", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || d.success === false || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
       },
       async () => {
-        const r = await fetch("https://api.country.is/", { signal: abortAfter(3500) });
+        const r = await fetch("https://api.country.is/", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || !d.country) throw new Error("no");
         return { code: String(d.country).toUpperCase(), place: "" };
       },
       async () => {
-        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(3500) });
+        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(2800) });
         const d = await r.json();
         if (!d || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
+      },
+      async () => {
+        const r = await fetch("https://ipapi.co/json/", { signal: abortAfter(2800) });
+        const d = await r.json();
+        if (!d || d.error || !d.country_code) throw new Error("no");
+        return { code: String(d.country_code).toUpperCase(), place: d.country_name || "" };
       }
     ];
-    for (const job of jobs) {
-      try { return await job(); } catch (e) { /* try the next lookup */ }
+    // Race providers in parallel — sequential lookups used to burn the boot timeout.
+    return await new Promise((resolve) => {
+      let left = jobs.length;
+      let settled = false;
+      const finish = (geo) => {
+        if (settled) return;
+        settled = true;
+        resolve(geo);
+      };
+      jobs.forEach((job) => {
+        job().then((geo) => {
+          if (geo && geo.code) finish(geo);
+        }).catch(() => { /* next provider may win */ }).then(() => {
+          left -= 1;
+          if (left <= 0) finish(null);
+        });
+      });
+      setTimeout(() => finish(null), 3200);
+    });
+  }
+
+  async function resolveAutoLang(opts) {
+    const preferCache = !opts || opts.preferCache !== false;
+    if (preferCache) {
+      const cached = readGeoCache();
+      if (cached) {
+        applyGeo(cached);
+        // Refresh quietly; replace language if cache was wrong.
+        detectCountry().then((fresh) => {
+          if (!fresh || state.mode !== "auto") return;
+          writeGeoCache(fresh);
+          const next = langFromCountry(fresh.code) || state.lang;
+          const changed = fresh.code !== state.countryCode || next !== state.lang;
+          applyGeo(fresh);
+          if (changed) render();
+        });
+        return true;
+      }
     }
-    return null;
+    const geo = await detectCountry();
+    if (geo) {
+      writeGeoCache(geo);
+      applyGeo(geo);
+      return true;
+    }
+    state.geoStatus = "fail";
+    state.lang = fromNavigator();
+    detectCountry().then((late) => {
+      if (late && state.mode === "auto" && state.geoStatus === "fail") {
+        writeGeoCache(late);
+        applyGeo(late);
+        render();
+      }
+    });
+    return false;
   }
 
   function parseRoute() {
@@ -654,7 +767,8 @@
     state.lang = lang;
     state.sheet = null;
     state.langQuery = "";
-    storageSet(localStorage, "velamarine-lang", lang);
+    storageSet(localStorage, LANG_KEY, lang);
+    storageRemove(localStorage, LEGACY_LANG);
     render();
   }
 
@@ -662,12 +776,15 @@
     state.mode = "auto";
     state.sheet = null;
     state.langQuery = "";
-    storageSet(localStorage, "velamarine-lang", "auto");
-    let cached = null;
-    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
-    if (cached && cached.code) applyGeo(cached);
-    else state.lang = fromNavigator();
+    storageSet(localStorage, LANG_KEY, "auto");
+    storageRemove(localStorage, LEGACY_LANG);
+    clearGeoCache();
+    state.geoStatus = "pending";
+    state.lang = fromNavigator();
     render();
+    resolveAutoLang({ preferCache: false }).then(() => {
+      if (state.mode === "auto") render();
+    });
   }
 
   document.body.addEventListener("click", (e) => {
@@ -768,41 +885,32 @@
       if (bootEl) bootEl.insertAdjacentHTML("beforeend", "<p>Translations did not load.</p>");
       return;
     }
-    const pref = storageGet(localStorage, "velamarine-lang");
+    const pref = readLangPref();
     if (pref && pref !== "auto" && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
       render();
-      return;
-    }
-    state.mode = "auto";
-    let cached = null;
-    try { cached = JSON.parse(storageGet(sessionStorage, "velamarine-geo") || "null"); } catch (e) { cached = null; }
-    if (cached && cached.code) {
-      applyGeo(cached);
-      render();
-      return;
-    }
-    const geo = await Promise.race([
-      detectCountry(),
-      new Promise((resolve) => setTimeout(() => resolve(null), 3200))
-    ]);
-    if (state.mode !== "auto") return;
-    if (geo) {
-      storageSet(sessionStorage, "velamarine-geo", JSON.stringify(geo));
-      applyGeo(geo);
-    } else {
-      state.geoStatus = "fail";
-      state.lang = fromNavigator();
-      detectCountry().then((late) => {
-        if (late && state.mode === "auto" && state.geoStatus === "fail") {
-          storageSet(sessionStorage, "velamarine-geo", JSON.stringify(late));
-          applyGeo(late);
+      // Still geo-check: clear stuck Japanese (etc.) when IP country disagrees badly.
+      detectCountry().then((geo) => {
+        if (!geo) return;
+        writeGeoCache(geo);
+        state.countryCode = geo.code || "";
+        state.countryName = geo.place || "";
+        state.geoStatus = "ok";
+        if (badManualConflict(pref, geo) && state.mode === "manual" && state.lang === pref) {
+          state.mode = "auto";
+          storageSet(localStorage, LANG_KEY, "auto");
+          storageRemove(localStorage, LEGACY_LANG);
+          applyGeo(geo);
           render();
         }
       });
+      return;
     }
-    render();
+    state.mode = "auto";
+    storageSet(localStorage, LANG_KEY, "auto");
+    await resolveAutoLang({ preferCache: true });
+    if (state.mode === "auto") render();
   }
 
   boot();
