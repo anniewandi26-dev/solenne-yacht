@@ -459,7 +459,7 @@
     if (btn) btn.hidden = true;
     if (wrap) wrap.hidden = false;
 
-    const duration = 2200;
+    const duration = 10000;
     const start = performance.now();
 
     function tick(now) {
