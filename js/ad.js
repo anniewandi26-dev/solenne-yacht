@@ -82,6 +82,48 @@
     return s;
   }
 
+  const REGION_LANGS = {
+    MY: ["ms", "zh", "zh-TW", "en"],
+    SG: ["en", "zh", "zh-TW", "ms"],
+    BN: ["ms", "zh", "en"],
+    CA: ["en", "fr"],
+    BE: ["nl", "fr", "de"],
+    CH: ["de", "fr", "it"],
+    LU: ["fr", "de", "en"],
+    HK: ["zh-TW", "en", "zh"],
+    MO: ["zh-TW", "zh", "pt", "en"],
+    TW: ["zh-TW", "zh"],
+    CN: ["zh"],
+    AE: ["ar", "en"],
+    QA: ["ar", "en"],
+    BH: ["ar", "en"],
+    KW: ["ar", "en"],
+    SA: ["ar", "en"],
+    IN: ["hi", "en"],
+    PH: ["tl", "en"],
+    ID: ["id", "en"],
+    TH: ["th", "en"],
+    VN: ["vi", "en"],
+    JP: ["ja"],
+    KR: ["ko"],
+    US: ["en", "es", "zh", "zh-TW"],
+    GB: ["en"],
+    AU: ["en"],
+    NZ: ["en"]
+  };
+
+  const TZ_COUNTRY = {
+    "Asia/Shanghai": "CN", "Asia/Chongqing": "CN", "Asia/Harbin": "CN", "Asia/Urumqi": "CN",
+    "Asia/Hong_Kong": "HK", "Asia/Macau": "MO", "Asia/Taipei": "TW",
+    "Asia/Tokyo": "JP", "Asia/Seoul": "KR",
+    "Asia/Kuala_Lumpur": "MY", "Asia/Kuching": "MY", "Asia/Singapore": "SG",
+    "Asia/Jakarta": "ID", "Asia/Makassar": "ID", "Asia/Jayapura": "ID",
+    "Asia/Bangkok": "TH", "Asia/Ho_Chi_Minh": "VN", "Asia/Manila": "PH",
+    "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Kolkata": "IN",
+    "Europe/London": "GB", "America/New_York": "US", "America/Los_Angeles": "US",
+    "Australia/Sydney": "AU", "Pacific/Auckland": "NZ"
+  };
+
   function fromNavigator() {
     const list = navigator.languages || [navigator.language || "en"];
     for (const raw of list) {
@@ -95,13 +137,55 @@
     return "en";
   }
 
+  function navigatorLangs() {
+    const out = [];
+    const list = navigator.languages || [navigator.language || "en"];
+    for (const raw of list) {
+      const tag = String(raw || "").toLowerCase();
+      if (tag.startsWith("zh-tw") || tag.startsWith("zh-hk") || tag.startsWith("zh-mo") || tag === "zh-hant") out.push("zh-TW");
+      else if (tag.startsWith("zh")) out.push("zh");
+      else {
+        const primary = tag.split("-")[0];
+        const id = (primary === "nb" || primary === "nn") ? "no" : primary;
+        if (window.I18N && window.I18N[id]) out.push(id);
+      }
+    }
+    return out;
+  }
+
   function langFromCountry(code) {
     if (!code) return null;
     return COUNTRY[String(code).toUpperCase()] || null;
   }
 
+  function regionLangs(code) {
+    const c = String(code || "").toUpperCase();
+    if (REGION_LANGS[c]) return REGION_LANGS[c].slice();
+    const def = langFromCountry(c);
+    return def ? [def] : [];
+  }
+
+  function pickLangForCountry(code) {
+    const c = String(code || "").toUpperCase();
+    const allowed = regionLangs(c);
+    const navList = navigatorLangs();
+    for (const nav of navList) {
+      if (allowed.indexOf(nav) !== -1) return nav;
+    }
+    return langFromCountry(c) || fromNavigator();
+  }
+
+  function countryFromTimezone() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      return TZ_COUNTRY[tz] || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   function applyGeo(geo) {
-    state.lang = langFromCountry(geo.code) || fromNavigator();
+    state.lang = pickLangForCountry(geo.code);
   }
 
   function abortAfter(ms) {
@@ -112,39 +196,94 @@
 
   function badManualConflict(manualLang, geo) {
     if (!manualLang || manualLang === "auto" || !geo || !geo.code) return false;
-    const ipLang = langFromCountry(geo.code);
-    if (!ipLang || ipLang === manualLang) return false;
-    return manualLang === "ja" && geo.code !== "JP";
+    const allowed = regionLangs(geo.code);
+    if (!allowed.length) return false;
+    return allowed.indexOf(manualLang) === -1;
+  }
+
+  function migrateLangStorage() {
+    const flag = "velamarine-ip-v47";
+    if (storageGet(localStorage, flag)) return;
+    storageSet(localStorage, flag, "1");
+    storageRemove(localStorage, LANG_KEY);
+    storageRemove(localStorage, LEGACY_LANG);
+    clearGeoCache();
+  }
+
+  function clearGeoCache() {
+    storageRemove(sessionStorage, GEO_KEY);
+    storageRemove(sessionStorage, LEGACY_GEO);
+  }
+
+  function voteCountry(results) {
+    const tally = {};
+    const places = {};
+    results.forEach((g) => {
+      if (!g || !g.code) return;
+      const code = String(g.code).toUpperCase();
+      tally[code] = (tally[code] || 0) + 1;
+      if (g.place && !places[code]) places[code] = g.place;
+    });
+    let best = null;
+    let bestN = 0;
+    Object.keys(tally).forEach((code) => {
+      if (tally[code] > bestN) {
+        bestN = tally[code];
+        best = code;
+      }
+    });
+    if (!best) return null;
+    return { code: best, place: places[best] || "" };
+  }
+
+  function fallbackGeo() {
+    const code = countryFromTimezone();
+    if (!code) return null;
+    return { code: code, place: "" };
   }
 
   async function detectCountry() {
     const jobs = [
       async () => {
-        const r = await fetch("https://ipwho.is/", { signal: abortAfter(2800) });
+        const r = await fetch("https://ipwho.is/", { signal: abortAfter(4500) });
         const d = await r.json();
         if (!d || d.success === false || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
       },
       async () => {
-        const r = await fetch("https://api.country.is/", { signal: abortAfter(2800) });
+        const r = await fetch("https://api.country.is/", { signal: abortAfter(4500) });
         const d = await r.json();
         if (!d || !d.country) throw new Error("no");
         return { code: String(d.country).toUpperCase(), place: "" };
       },
       async () => {
-        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(2800) });
+        const r = await fetch("https://get.geojs.io/v1/ip/geo.json", { signal: abortAfter(4500) });
         const d = await r.json();
         if (!d || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
       },
       async () => {
-        const r = await fetch("https://ipapi.co/json/", { signal: abortAfter(2800) });
+        const r = await fetch("https://ipapi.co/json/", { signal: abortAfter(4500) });
         const d = await r.json();
         if (!d || d.error || !d.country_code) throw new Error("no");
         return { code: String(d.country_code).toUpperCase(), place: d.country_name || "" };
+      },
+      async () => {
+        const r = await fetch("https://api.ip.sb/geoip", { signal: abortAfter(4500) });
+        const d = await r.json();
+        if (!d || !d.country_code) throw new Error("no");
+        return { code: String(d.country_code).toUpperCase(), place: d.country || "" };
+      },
+      async () => {
+        const r = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: abortAfter(4500) });
+        const txt = await r.text();
+        const m = /(?:^|\n)loc=([A-Z]{2})(?:\n|$)/i.exec(txt);
+        if (!m) throw new Error("no");
+        return { code: String(m[1]).toUpperCase(), place: "" };
       }
     ];
     return await new Promise((resolve) => {
+      const hits = [];
       let left = jobs.length;
       let settled = false;
       const finish = (geo) => {
@@ -152,15 +291,25 @@
         settled = true;
         resolve(geo);
       };
+      const consider = () => {
+        const voted = voteCountry(hits);
+        if (!voted) return;
+        if (hits.length >= 2 && hits.filter((h) => h.code === voted.code).length >= 2) {
+          finish(voted);
+        }
+      };
       jobs.forEach((job) => {
         job().then((geo) => {
-          if (geo && geo.code) finish(geo);
-        }).catch(() => { /* next provider may win */ }).then(() => {
+          if (geo && geo.code) {
+            hits.push(geo);
+            consider();
+          }
+        }).catch(() => { /* try others */ }).then(() => {
           left -= 1;
-          if (left <= 0) finish(null);
+          if (left <= 0) finish(voteCountry(hits));
         });
       });
-      setTimeout(() => finish(null), 3200);
+      setTimeout(() => finish(voteCountry(hits)), 5000);
     });
   }
 
@@ -352,12 +501,14 @@
     setupWaves();
     wireEnter();
 
+    migrateLangStorage();
     const pref = readLangPref();
     if (pref && pref !== "auto" && window.I18N && window.I18N[pref]) {
       state.mode = "manual";
       state.lang = pref;
       applyCopy();
-      detectCountry().then((geo) => {
+      detectCountry().then((ip) => {
+        const geo = ip || fallbackGeo();
         if (!geo) return;
         writeGeoCache(geo);
         if (badManualConflict(pref, geo) && state.mode === "manual" && state.lang === pref) {
@@ -373,32 +524,17 @@
 
     state.mode = "auto";
     storageSet(localStorage, LANG_KEY, "auto");
-    const cached = readGeoCache();
-    if (cached) {
-      applyGeo(cached);
-      applyCopy();
-      detectCountry().then((fresh) => {
-        if (!fresh || state.mode !== "auto") return;
-        writeGeoCache(fresh);
-        const next = langFromCountry(fresh.code) || state.lang;
-        if (next !== state.lang) {
-          applyGeo(fresh);
-          applyCopy();
-        }
-      });
-      return;
-    }
-
-    const geo = await detectCountry();
+    const geo = (await detectCountry()) || fallbackGeo();
     if (state.mode === "auto" && geo) {
       writeGeoCache(geo);
       applyGeo(geo);
       applyCopy();
     } else if (state.mode === "auto") {
       detectCountry().then((late) => {
-        if (late && state.mode === "auto") {
-          writeGeoCache(late);
-          applyGeo(late);
+        const geo2 = late || fallbackGeo();
+        if (geo2 && state.mode === "auto") {
+          writeGeoCache(geo2);
+          applyGeo(geo2);
           applyCopy();
         }
       });
