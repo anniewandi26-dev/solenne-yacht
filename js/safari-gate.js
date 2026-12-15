@@ -8,45 +8,59 @@
 
   const COPY = {
     en: {
+      kicker: "Private yacht charter",
+      tagline: "A week at sea—crewed luxury yachts, arranged properly.",
       title: "Open in Safari",
-      body: "Using Safari for this page gives smoother control and a richer, more colourful look for VelaMarine’s seas and yachts.",
-      note: "Once this site is opened in Safari it will run normally, and this notice will stay hidden.",
+      body: "Safari gives smoother control and a richer, more colourful view of VelaMarine’s seas and charter yachts.",
+      note: "Once opened in Safari the charter site runs normally, and this notice stays hidden.",
       btn: "Open with Safari"
     },
     zh: {
+      kicker: "私人游艇包船",
+      tagline: "海上一周，配备船员的豪华游艇，由我们妥善安排。",
       title: "请使用 Safari 打开",
-      body: "使用 Safari 打开本页，操作更顺畅，也能更好呈现 VelaMarine 的海面与游艇色彩观感。",
-      note: "在 Safari 中打开后，网站即可正常运行，并且此提示会保持隐藏。",
+      body: "使用 Safari 打开，操作更顺畅，也能更好呈现 VelaMarine 租游艇的海面与色彩观感。",
+      note: "在 Safari 中打开后，包船网站即可正常运行，并且此提示会保持隐藏。",
       btn: "使用 Safari 打开"
     },
     "zh-TW": {
+      kicker: "私人遊艇包船",
+      tagline: "海上一週，配備船員的豪華遊艇，由我們妥善安排。",
       title: "請使用 Safari 打開",
-      body: "使用 Safari 打開本頁，操作更順暢，也能更好呈現 VelaMarine 的海面與遊艇色彩觀感。",
-      note: "在 Safari 中打開後，網站即可正常運行，並且此提示會保持隱藏。",
+      body: "使用 Safari 打開，操作更順暢，也能更好呈現 VelaMarine 租遊艇的海面與色彩觀感。",
+      note: "在 Safari 中打開後，包船網站即可正常運行，並且此提示會保持隱藏。",
       btn: "使用 Safari 打開"
     },
     ja: {
+      kicker: "プライベートヨットチャーター",
+      tagline: "海上の1週間。クルー付きラグジュアリーヨットをきちんと手配します。",
       title: "Safariで開く",
-      body: "Safariでこのページを開くと操作がスムーズになり、VelaMarineの海とヨットの色彩もより豊かに見えます。",
-      note: "Safariで開いた後はサイトが正常に動作し、この案内は表示されなくなります。",
+      body: "Safariで開くと操作がスムーズになり、VelaMarineのチャーターヨットと海の色彩もより豊かに見えます。",
+      note: "Safariで開いた後はチャーターサイトが正常に動作し、この案内は表示されなくなります。",
       btn: "Safariで開く"
     },
     ko: {
+      kicker: "프라이빗 요트 전세",
+      tagline: "바다에서의 일주일. 승무원이 있는 럭셔리 요트를 제대로 준비합니다.",
       title: "Safari로 열기",
-      body: "Safari로 이 페이지를 열면 조작이 더 매끄럽고 VelaMarine의 바다와 요트 색감도 더 선명하게 보입니다.",
-      note: "Safari에서 열면 사이트가 정상 작동하며, 이 안내는 더 이상 표시되지 않습니다.",
+      body: "Safari로 열면 조작이 더 매끄럽고 VelaMarine 요트 렌탈의 바다와 색감도 더 선명합니다.",
+      note: "Safari에서 열면 전세 사이트가 정상 작동하며, 이 안내는 더 이상 표시되지 않습니다.",
       btn: "Safari로 열기"
     },
     ms: {
+      kicker: "Carter yat persendirian",
+      tagline: "Seminggu di laut—yat mewah dengan anak kapal, diatur dengan sempurna.",
       title: "Buka dalam Safari",
-      body: "Menggunakan Safari untuk halaman ini memberi kawalan lebih lancar dan rupa berwarna yang lebih kaya untuk laut serta yat VelaMarine.",
-      note: "Selepas dibuka dalam Safari, laman akan berjalan seperti biasa dan notis ini kekal tersembunyi.",
+      body: "Safari memberi kawalan lebih lancar dan rupa berwarna yang lebih kaya untuk laut serta sewa yat VelaMarine.",
+      note: "Selepas dibuka dalam Safari, laman carter berjalan seperti biasa dan notis ini kekal tersembunyi.",
       btn: "Buka dengan Safari"
     },
     id: {
+      kicker: "Carter yacht pribadi",
+      tagline: "Seminggu di laut—yacht mewah berawak, diatur dengan baik.",
       title: "Buka di Safari",
-      body: "Menggunakan Safari untuk halaman ini memberi kontrol lebih mulus dan tampilan warna yang lebih kaya untuk laut serta yacht VelaMarine.",
-      note: "Setelah dibuka di Safari, situs berjalan normal dan pemberitahuan ini tetap tersembunyi.",
+      body: "Safari memberi kontrol lebih mulus dan tampilan warna lebih kaya untuk laut serta sewa yacht VelaMarine.",
+      note: "Setelah dibuka di Safari, situs carter berjalan normal dan pemberitahuan ini tetap tersembunyi.",
       btn: "Buka dengan Safari"
     },
     es: {
@@ -284,7 +298,7 @@
   }
 
   function text(lang) {
-    return COPY[lang] || COPY.en;
+    return Object.assign({}, COPY.en, COPY[lang] || {});
   }
 
   function absoluteUrl() {
@@ -326,7 +340,7 @@
     const link = document.createElement("link");
     link.id = "safari-gate-css";
     link.rel = "stylesheet";
-    link.href = "css/safari-gate.css?v=60";
+    link.href = "css/safari-gate.css?v=61";
     document.head.appendChild(link);
   }
 
@@ -365,17 +379,22 @@
     root.setAttribute("aria-labelledby", "safariGateTitle");
     if (rtl) root.setAttribute("dir", "rtl");
     root.innerHTML =
-      '<div class="safari-gate-media" aria-hidden="true">' +
-        '<img src="images/ad/solenne-ad-poster.jpg" alt="">' +
-        '<video id="safariGateVideo" poster="images/ad/solenne-ad-poster.jpg" muted loop playsinline webkit-playsinline preload="metadata">' +
-          '<source src="images/ad/safari-gate-yacht.mp4" type="video/mp4">' +
-          '<source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">' +
-        "</video>" +
-        '<div class="safari-gate-haze"></div>' +
-      "</div>" +
       '<div class="safari-gate-shell">' +
-        '<div class="safari-gate-card">' +
+        '<div class="safari-gate-media" aria-hidden="true">' +
+          '<img class="safari-gate-still" src="images/ad/solenne-ad-poster.jpg" alt="">' +
+          '<video id="safariGateVideo" poster="images/ad/solenne-ad-poster.jpg" muted loop playsinline webkit-playsinline preload="metadata">' +
+            '<source src="images/ad/safari-gate-yacht.mp4" type="video/mp4">' +
+            '<source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">' +
+          "</video>" +
+          '<div class="safari-gate-haze"></div>' +
+        "</div>" +
+        '<header class="safari-gate-hero">' +
+          '<p class="safari-gate-mark" aria-hidden="true"></p>' +
           '<p class="safari-gate-brand">VelaMarine</p>' +
+          '<p class="safari-gate-kicker" id="safariGateKicker">' + escapeHtml(t.kicker) + "</p>" +
+          '<p class="safari-gate-tagline" id="safariGateTagline">' + escapeHtml(t.tagline) + "</p>" +
+        "</header>" +
+        '<div class="safari-gate-card">' +
           '<h2 id="safariGateTitle">' + escapeHtml(t.title) + "</h2>" +
           '<p class="safari-gate-body">' + escapeHtml(t.body) + "</p>" +
           '<p class="safari-gate-note">' + escapeHtml(t.note) + "</p>" +
@@ -420,10 +439,14 @@
     if (!gate) return;
     const lang = resolveLang();
     const t = text(lang);
+    const kicker = gate.querySelector("#safariGateKicker");
+    const tagline = gate.querySelector("#safariGateTagline");
     const title = gate.querySelector("#safariGateTitle");
     const body = gate.querySelector(".safari-gate-body");
     const note = gate.querySelector(".safari-gate-note");
     const btn = gate.querySelector("#safariGateBtn");
+    if (kicker) kicker.textContent = t.kicker;
+    if (tagline) tagline.textContent = t.tagline;
     if (title) title.textContent = t.title;
     if (body) body.textContent = t.body;
     if (note) note.textContent = t.note;
