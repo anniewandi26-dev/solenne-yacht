@@ -340,7 +340,7 @@
     const link = document.createElement("link");
     link.id = "safari-gate-css";
     link.rel = "stylesheet";
-    link.href = "css/safari-gate.css?v=61";
+    link.href = "css/safari-gate.css?v=62";
     document.head.appendChild(link);
   }
 
@@ -376,7 +376,7 @@
     root.className = "safari-gate";
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "true");
-    root.setAttribute("aria-labelledby", "safariGateTitle");
+    root.setAttribute("aria-label", t.title);
     if (rtl) root.setAttribute("dir", "rtl");
     root.innerHTML =
       '<div class="safari-gate-shell">' +
@@ -395,10 +395,7 @@
           '<p class="safari-gate-tagline" id="safariGateTagline">' + escapeHtml(t.tagline) + "</p>" +
         "</header>" +
         '<div class="safari-gate-card">' +
-          '<h2 id="safariGateTitle">' + escapeHtml(t.title) + "</h2>" +
-          '<p class="safari-gate-body">' + escapeHtml(t.body) + "</p>" +
-          '<p class="safari-gate-note">' + escapeHtml(t.note) + "</p>" +
-          '<button type="button" class="safari-gate-btn" id="safariGateBtn">' + escapeHtml(t.btn) + "</button>" +
+          '<button type="button" class="safari-gate-btn" id="safariGateBtn" aria-label="' + escapeHtml(t.title) + '">' + escapeHtml(t.btn) + "</button>" +
         "</div>" +
       "</div>";
     document.body.appendChild(root);
@@ -441,16 +438,13 @@
     const t = text(lang);
     const kicker = gate.querySelector("#safariGateKicker");
     const tagline = gate.querySelector("#safariGateTagline");
-    const title = gate.querySelector("#safariGateTitle");
-    const body = gate.querySelector(".safari-gate-body");
-    const note = gate.querySelector(".safari-gate-note");
     const btn = gate.querySelector("#safariGateBtn");
     if (kicker) kicker.textContent = t.kicker;
     if (tagline) tagline.textContent = t.tagline;
-    if (title) title.textContent = t.title;
-    if (body) body.textContent = t.body;
-    if (note) note.textContent = t.note;
-    if (btn) btn.textContent = t.btn;
+    if (btn) {
+      btn.textContent = t.btn;
+      btn.setAttribute("aria-label", t.title);
+    }
     if (/^(ar|he|fa|ur)$/.test(lang)) gate.setAttribute("dir", "rtl");
     else gate.removeAttribute("dir");
   }

@@ -69,7 +69,7 @@ body.safari-gate-lock {
   max-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding:
     max(28px, calc(18px + env(safe-area-inset-top)))
     20px
@@ -145,9 +145,9 @@ body.safari-gate-lock {
 
 .safari-gate-card {
   width: 100%;
-  margin: 0 auto;
-  padding: 20px 18px 16px;
-  border-radius: 24px;
+  margin: 5cm auto 0; /* lift Safari button ~5cm from bottom stack */
+  padding: 12px;
+  border-radius: 999px;
   background: rgba(243, 240, 232, 0.34);
   border: 1px solid rgba(255, 255, 255, 0.42);
   box-shadow:
@@ -157,30 +157,6 @@ body.safari-gate-lock {
   -webkit-backdrop-filter: blur(20px) saturate(1.2);
   color: #0e1c2a;
   animation: safariRise 1s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.safari-gate-card h2 {
-  margin: 0 0 10px;
-  font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", serif;
-  font-size: 23px;
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: #0a1e30;
-}
-
-.safari-gate-body {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: rgba(14, 28, 42, 0.92);
-}
-
-.safari-gate-note {
-  margin: 0 0 16px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: rgba(58, 74, 86, 0.92);
 }
 
 .safari-gate-btn {
