@@ -1,4 +1,6 @@
-/* Full-screen mobile Safari gate — fills the real viewport (no tiny phone inset). */
+/* True phone portrait Safari gate.
+   - On real phones: full screen.
+   - On desktop: tall 9:19.5 phone stage (not a wide landscape strip). */
 html.safari-gate-lock,
 body.safari-gate-lock {
   overflow: hidden !important;
@@ -9,11 +11,14 @@ body.safari-gate-lock {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  display: block;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
   min-height: 100dvh;
-  background: #071621;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #050d14;
   font-family: Outfit, "Noto Sans", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Noto Naskh Arabic", "Noto Sans Devanagari", "Noto Sans Hebrew", "Noto Sans Thai", "Noto Sans Bengali", sans-serif;
   color: #f3f0e8;
 }
@@ -23,18 +28,14 @@ body.safari-gate-lock {
   z-index: 1;
   width: 100%;
   height: 100%;
-  min-height: 100dvh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
-  padding:
-    max(36px, calc(24px + env(safe-area-inset-top)))
-    max(22px, env(safe-area-inset-right))
-    max(28px, calc(20px + env(safe-area-inset-bottom)))
-    max(22px, env(safe-area-inset-left));
-  box-sizing: border-box;
   overflow: hidden;
+  box-sizing: border-box;
+  background: #071621;
 }
 
 .safari-gate-media {
@@ -48,11 +49,11 @@ body.safari-gate-lock {
 .safari-gate-media .safari-gate-still,
 .safari-gate-media video {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -6% -8%;
+  width: 116%;
+  height: 112%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: 58% 42%;
   display: block;
   animation: safariKen 18s ease-in-out infinite alternate;
 }
@@ -68,14 +69,14 @@ body.safari-gate-lock {
 
 @keyframes safariKen {
   from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
+  to { transform: scale(1.07) translate3d(-1.2%, -0.8%, 0); }
 }
 
 .safari-gate-haze {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 22, 33, 0.22) 0%, rgba(7, 22, 33, 0.12) 28%, rgba(7, 22, 33, 0.45) 62%, rgba(7, 22, 33, 0.78) 100%),
+    linear-gradient(180deg, rgba(7, 22, 33, 0.28) 0%, rgba(7, 22, 33, 0.14) 30%, rgba(7, 22, 33, 0.42) 62%, rgba(7, 22, 33, 0.8) 100%),
     radial-gradient(120% 70% at 50% 0%, rgba(243, 240, 232, 0.14), transparent 52%);
 }
 
@@ -83,20 +84,19 @@ body.safari-gate-lock {
 .safari-gate-card {
   position: relative;
   z-index: 1;
-  width: min(440px, 100%);
-  margin-inline: auto;
+  width: 100%;
 }
 
 .safari-gate-hero {
   text-align: center;
-  padding-top: 4px;
+  padding: max(28px, env(safe-area-inset-top)) 22px 0;
   animation: safariRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .safari-gate-mark {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
   border-radius: 50%;
   border: 1.5px solid rgba(243, 240, 232, 0.78);
   background:
@@ -109,18 +109,18 @@ body.safari-gate-lock {
 .safari-gate-mark::after {
   content: "";
   position: absolute;
-  inset: 12px 20px 12px 14px;
+  inset: 11px 18px 11px 13px;
   border-left: 2.5px solid rgba(243, 240, 232, 0.95);
   border-bottom: 2px solid transparent;
   border-radius: 0 0 0 40%;
-  box-shadow: 10px 2px 0 -1px rgba(243, 240, 232, 0.85);
+  box-shadow: 9px 2px 0 -1px rgba(243, 240, 232, 0.85);
   transform: skewX(-8deg);
 }
 
 .safari-gate-brand {
   margin: 0;
   font-family: Fraunces, "Noto Sans SC", "Noto Sans TC", serif;
-  font-size: clamp(42px, 11vw, 52px);
+  font-size: clamp(40px, 10.5vw, 50px);
   font-weight: 640;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -139,16 +139,18 @@ body.safari-gate-lock {
 
 .safari-gate-tagline {
   margin: 12px auto 0;
-  max-width: 18em;
-  font-size: 16px;
+  max-width: 17em;
+  font-size: 15px;
   line-height: 1.45;
   color: rgba(243, 240, 232, 0.9);
   text-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
 
 .safari-gate-card {
-  margin: 4.2cm auto 0;
-  padding: 14px;
+  width: calc(100% - 40px);
+  max-width: 360px;
+  margin: 3.2cm auto 0;
+  padding: 12px;
   border-radius: 999px;
   background: rgba(243, 240, 232, 0.36);
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -165,22 +167,20 @@ body.safari-gate-lock {
   display: block;
   width: 100%;
   margin: 0;
-  padding: 16px 18px;
+  padding: 15px 18px;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(135deg, #123a52 0%, #0a1e30 100%);
   color: #f3f0e8;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(10, 30, 48, 0.35);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .safari-gate-btn:active {
   transform: scale(0.985);
-  box-shadow: 0 8px 18px rgba(10, 30, 48, 0.28);
 }
 
 @keyframes safariRise {
@@ -191,6 +191,35 @@ body.safari-gate-lock {
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Real phone: edge-to-edge portrait */
+@media (max-width: 519px) {
+  .safari-gate {
+    padding: 0;
+    place-items: stretch;
+  }
+  .safari-gate-shell {
+    width: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Desktop / wide window: force a tall phone portrait stage */
+@media (min-width: 520px) {
+  .safari-gate-shell {
+    width: min(430px, 92vw);
+    height: min(92dvh, 900px);
+    aspect-ratio: 9 / 19.5;
+    max-width: 430px;
+    border-radius: 36px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 28px 80px rgba(0, 0, 0, 0.55);
   }
 }
 
