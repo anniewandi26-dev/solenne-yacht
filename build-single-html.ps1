@@ -8,15 +8,16 @@ function Get-Text([string]$rel) {
 }
 
 function Fix-Assets([string]$s) {
-  $s = [regex]::Replace($s, 'url\(\s*\.\./images/', ("url(" + $cdn + "images/"))
-  $s = [regex]::Replace($s, 'url\(\s*images/', ("url(" + $cdn + "images/"))
-  $s = [regex]::Replace($s, '(?<=["''])\.\./images/', ($cdn + "images/"))
-  $s = [regex]::Replace($s, '(?<=["''])images/', ($cdn + "images/"))
-  $s = $s.Replace("images/ad/solenne-ad-sea.mp4", ($cdn + "images/ad/solenne-ad-sea.mp4"))
-  $s = $s.Replace("images/ad/safari-gate-yacht.mp4", ($cdn + "images/ad/safari-gate-yacht.mp4"))
-  $s = $s.Replace("images/ad/solenne-ad-poster.jpg", ($cdn + "images/ad/solenne-ad-poster.jpg"))
+  # Rewrite only relative asset paths (never double-prefix absolute CDN URLs).
+  $s = [regex]::Replace($s, 'url\(\s*(?:\.\./)?images/', ("url(" + $cdn + "images/"))
+  $s = [regex]::Replace($s, '(?<!https://anniewandi26-dev\.github\.io/solenne-yacht/)(?<=["''`(])(?:\.\./)?images/', ($cdn + "images/"))
+  $s = [regex]::Replace($s, '(?<!https://anniewandi26-dev\.github\.io/solenne-yacht/)(?<=["''])(?:\.\./)?images/', ($cdn + "images/"))
   $s = $s.Replace('href="css/safari-gate.css', ('href="' + $cdn + "css/safari-gate.css"))
-  $s = [regex]::Replace($s, 'css/safari-gate\.css\?v=\d+', ($cdn + "css/safari-gate.css?v=66"))
+  $s = [regex]::Replace($s, '(?<!https://anniewandi26-dev\.github\.io/solenne-yacht/)css/safari-gate\.css\?v=\d+', ($cdn + "css/safari-gate.css?v=67"))
+  # Collapse any accidental double CDN prefixes from older builds / partial replaces
+  $double = $cdn + "https://anniewandi26-dev.github.io/solenne-yacht/"
+  while ($s.Contains($double)) { $s = $s.Replace($double, $cdn) }
+  while ($s.Contains($cdn + $cdn)) { $s = $s.Replace($cdn + $cdn, $cdn) }
 
   # Single-file: keep splash Enter inside this document
   $s = $s.Replace(
@@ -44,8 +45,10 @@ $jsFiles = @(
 $jsParts = foreach ($f in $jsFiles) { Fix-Assets (Get-Text ("js/" + $f)) }
 $js = $jsParts -join "`n;`n"
 
-$poster = $cdn + "images/ad/solenne-ad-poster.jpg"
+$posterCdn = $cdn + "images/ad/solenne-ad-poster.jpg"
 $sea = $cdn + "images/ad/solenne-ad-sea.mp4"
+$posterBytes = [System.IO.File]::ReadAllBytes((Join-Path $PSScriptRoot "images/ad/solenne-ad-poster.jpg"))
+$posterData = "data:image/jpeg;base64," + [Convert]::ToBase64String($posterBytes)
 
 $html = @"
 <!DOCTYPE html>
@@ -63,13 +66,15 @@ $html = @"
 $css
 #splashStage{min-height:100dvh}
 #app[hidden],#splashStage[hidden],#boot[hidden]{display:none!important}
+.safari-gate-media .safari-gate-still{opacity:1!important;z-index:0}
+.safari-gate-media video.is-ready{z-index:1}
 </style>
 </head>
 <body>
 <div class="ad-stage" id="splashStage">
   <div class="ad-media" aria-hidden="true">
-    <video id="seaVideo" class="ad-video" poster="$poster" muted loop playsinline webkit-playsinline preload="none"></video>
-    <img class="ad-poster" id="seaPoster" src="$poster" alt="">
+    <video id="seaVideo" class="ad-video" poster="$posterData" muted loop playsinline webkit-playsinline preload="none"></video>
+    <img class="ad-poster" id="seaPoster" src="$posterData" alt="">
     <canvas class="ad-waves" id="waveCanvas"></canvas>
     <div class="ad-haze"></div>
     <div class="ad-vignette"></div>
@@ -94,6 +99,7 @@ $css
 <script>
 window.__VELA_SINGLE_HTML__ = true;
 window.__VELA_ASSET_BASE__ = "$cdn";
+window.__VELA_POSTER_DATA__ = "$posterData";
 </script>
 <script>
 $js

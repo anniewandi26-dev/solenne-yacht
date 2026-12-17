@@ -340,7 +340,7 @@
     const link = document.createElement("link");
     link.id = "safari-gate-css";
     link.rel = "stylesheet";
-    link.href = "css/safari-gate.css?v=66";
+    link.href = "css/safari-gate.css?v=67";
     document.head.appendChild(link);
   }
 
@@ -366,11 +366,23 @@
     document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
   }
 
+  function assetUrl(path) {
+    const base = window.__VELA_ASSET_BASE__ || (
+      location.protocol === "file:" ? "https://anniewandi26-dev.github.io/solenne-yacht/" : ""
+    );
+    const clean = String(path || "").replace(/^\.\//, "");
+    if (/^https?:\/\//i.test(clean)) return clean;
+    return base + clean;
+  }
+
   function showModal(lang) {
     if (document.getElementById("safariGate")) return;
     ensureCss();
     const t = text(lang);
     const rtl = /^(ar|he|fa|ur)$/.test(lang);
+    const poster = window.__VELA_POSTER_DATA__ || assetUrl("images/ad/solenne-ad-poster.jpg");
+    const yachtMp4 = assetUrl("images/ad/safari-gate-yacht.mp4");
+    const seaMp4 = assetUrl("images/ad/solenne-ad-sea.mp4");
     const root = document.createElement("div");
     root.id = "safariGate";
     root.className = "safari-gate";
@@ -381,10 +393,10 @@
     root.innerHTML =
       '<div class="safari-gate-shell">' +
         '<div class="safari-gate-media" aria-hidden="true">' +
-          '<img class="safari-gate-still" src="images/ad/solenne-ad-poster.jpg" alt="">' +
-          '<video id="safariGateVideo" poster="images/ad/solenne-ad-poster.jpg" muted loop playsinline webkit-playsinline preload="metadata">' +
-            '<source src="images/ad/safari-gate-yacht.mp4" type="video/mp4">' +
-            '<source src="images/ad/solenne-ad-sea.mp4" type="video/mp4">' +
+          '<img class="safari-gate-still" src="' + poster + '" alt="">' +
+          '<video id="safariGateVideo" poster="' + poster + '" muted loop playsinline webkit-playsinline preload="auto">' +
+            '<source src="' + yachtMp4 + '" type="video/mp4">' +
+            '<source src="' + seaMp4 + '" type="video/mp4">' +
           "</video>" +
           '<div class="safari-gate-haze"></div>' +
         "</div>" +
