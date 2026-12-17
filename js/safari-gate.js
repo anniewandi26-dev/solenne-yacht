@@ -340,7 +340,7 @@
     const link = document.createElement("link");
     link.id = "safari-gate-css";
     link.rel = "stylesheet";
-    link.href = "css/safari-gate.css?v=65";
+    link.href = "css/safari-gate.css?v=66";
     document.head.appendChild(link);
   }
 
